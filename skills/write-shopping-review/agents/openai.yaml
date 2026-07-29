@@ -1,0 +1,4 @@
+interface:
+  display_name: "쇼핑 리뷰 작성"
+  short_description: "상품 URL과 실제 경험으로 쇼핑몰 맞춤 리뷰 작성"
+  default_prompt: "Use $write-shopping-review to turn my product URL and real experience into a marketplace-ready Korean review."
