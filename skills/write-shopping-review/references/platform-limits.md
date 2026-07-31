@@ -9,8 +9,8 @@ Use only a current official source or a limit the user personally checked in the
 | Marketplace | Maximum for review text | Status | Evidence |
 | --- | ---: | --- | --- |
 | Coupang | 3,000 characters | User-confirmed | The user checked and supplied this limit on 2026-07-31. An official public help page stating the maximum was not found. |
-| Naver Shopping / Smart Store | Unverified | Ask the user | Official buyer and seller help pages describe review handling, but the public pages checked do not state a maximum. The buyer review form requires sign-in. |
-| Musinsa | Unverified | Ask the user | The official review FAQ states that text shorter than 20 characters cannot be registered, but it does not state a maximum. The review-writing page requires sign-in. |
+| Naver Shopping / Smart Store | 5,000 characters | User-confirmed | The user checked and supplied this limit on 2026-07-31. The public official help pages checked do not state a maximum. |
+| Musinsa | 500 characters | User-confirmed | The user checked and supplied this limit on 2026-07-31. The official review FAQ states a 20-character minimum but does not state the maximum. |
 | Danggeun | Unverified | Ask the user | Official public help pages explain transaction reviews, but the pages checked do not state a maximum for the app review field. |
 
 Official pages checked:
@@ -31,7 +31,7 @@ Count the text the user will paste into the marketplace review field:
 
 Do not include `검토 메모`, source notes, or the character-count report because those are outside the paste-ready review.
 
-Use Unicode character count after line endings are normalized to `\n`. Keep a 100-character buffer below the maximum unless the user explicitly asks for a near-limit version. The buffer protects against differences in how a marketplace counts line breaks or composed characters.
+Use Unicode character count after line endings are normalized to `\n`. Unless the user explicitly asks for a near-limit version, keep 20 characters free when the maximum is 1,000 characters or less and 100 characters free for a larger field. The buffer protects against differences in how a marketplace counts line breaks or composed characters.
 
 ## Unknown or changed limits
 

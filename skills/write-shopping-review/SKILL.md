@@ -56,7 +56,7 @@ For an unlisted marketplace, inspect its official rules and visible review form,
 
 Read [review-expansion.md](references/review-expansion.md). Unless the user or platform sets a shorter limit, target roughly 900–1,500 Korean characters for a normal product review when the sources contain enough distinct facts.
 
-Apply the verified or user-confirmed character limit to the entire paste-ready block, including the five rating lines, blank lines, and review body. Count Unicode characters after drafting. Stay at least 100 characters below the maximum unless the user asks to use nearly all available space. If the draft is too long, remove the least useful page context first; do not remove a material drawback or alter the user's experience.
+Apply the verified or user-confirmed character limit to the entire paste-ready block, including the five rating lines, blank lines, and review body. Count Unicode characters after drafting. Apply the safety buffer defined in [platform-limits.md](references/platform-limits.md) unless the user asks to use nearly all available space. If the draft is too long, remove the least useful page context first; do not remove a material drawback or alter the user's experience.
 
 Start with this exact shape, replacing labels and scores:
 

@@ -1,6 +1,6 @@
 {
   "name": "shopping-review-writer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "상품 URL과 실제 사용 경험을 엮어 정보가 충분한 쇼핑몰 맞춤 한국어 구매 후기를 작성합니다.",
   "author": {
     "name": "Local developer"
