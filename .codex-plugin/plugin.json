@@ -1,0 +1,22 @@
+{
+  "name": "run-coach-studio",
+  "version": "0.1.0",
+  "description": "Hierarchical multi-agent running plans with safety review and Excel/PDF publishing.",
+  "author": {
+    "name": "Personal Codex Workspace"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Run Coach Studio",
+    "shortDescription": "개인 맞춤 러닝 계획을 Excel과 PDF로 만듭니다.",
+    "longDescription": "현재 체력, 목표, 기간, 일정, 부상 및 회복 상태를 바탕으로 계층형·수평형 전문 에이전트가 훈련, 회복, 영양 계획을 작성하고 독립 안전 검토를 거쳐 Excel과 PDF로 출판합니다.",
+    "developerName": "Personal Codex Workspace",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "현재 상태와 목표를 입력해 개인 러닝 계획을 만들어 주세요.",
+      "내 일정에 맞춘 12주 10K 계획을 Excel과 PDF로 만들어 주세요.",
+      "지난주 수행 결과를 반영해 다음 주 계획을 조정해 주세요."
+    ]
+  }
+}

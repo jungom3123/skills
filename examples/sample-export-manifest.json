@@ -1,0 +1,15 @@
+{
+  "plan_id": "sample-clear-4w-20260824",
+  "schema_version": "1.0",
+  "canonical_sha256": "e4e8d2f1ebdd813895ba5942b03b7bb2728cd7eb067259235bc53a6d613b24ea",
+  "xlsx": {
+    "path": "run-coach-studio-sample-plan.xlsx",
+    "size_bytes": 15903,
+    "sha256": "913d98d9c869a4a0fa2422f7c53497187ccd20a407f66418a2f9e0cd0ffee3a2"
+  },
+  "pdf": {
+    "path": "run-coach-studio-sample-plan.pdf",
+    "size_bytes": 95898,
+    "sha256": "b5d37cde363b39bb41e53d20ca0dc1f3e748125093516b3c0576fa5ce03e0f92"
+  }
+}
