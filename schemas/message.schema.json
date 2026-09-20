@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "open-workflow message v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^MSG-[A-Za-z0-9_-]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[A-Za-z0-9_-]+$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "clarification",
+        "plan",
+        "assignment",
+        "result",
+        "review",
+        "qa_result",
+        "escalation",
+        "decision",
+        "seed_proposal",
+        "seed_adoption",
+        "completion"
+      ]
+    },
+    "sender": {
+      "type": "object",
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "master",
+            "planner",
+            "worker",
+            "plan_reviewer",
+            "code_reviewer",
+            "qa_planner",
+            "qa_reviewer",
+            "qa_executor",
+            "wiki_writer",
+            "docs_reviewer",
+            "seed",
+            "user"
+          ]
+        }
+      },
+      "required": [
+        "actor_id",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "recipient": {
+      "type": "object",
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "master",
+            "planner",
+            "worker",
+            "plan_reviewer",
+            "code_reviewer",
+            "qa_planner",
+            "qa_reviewer",
+            "qa_executor",
+            "wiki_writer",
+            "docs_reviewer",
+            "seed",
+            "user"
+          ]
+        }
+      },
+      "required": [
+        "actor_id",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spec_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifact_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "task_id",
+        "summary",
+        "artifact_refs",
+        "details"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_id",
+    "run_id",
+    "type",
+    "sender",
+    "recipient",
+    "timestamp",
+    "correlation_id",
+    "causation_id",
+    "spec_revision",
+    "artifact_revision",
+    "payload"
+  ],
+  "additionalProperties": false
+}

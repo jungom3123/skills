@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "run_id": "RUN-fictional-demo",
+  "spec_revision": 1,
+  "artifact_revision": 1,
+  "qa_mode": "cli",
+  "request": {
+    "purpose": "가상 인사 CLI의 입력 검증",
+    "audience": "샘플 독자",
+    "scope": [
+      "이름을 받으면 인사",
+      "빈 이름 거부"
+    ],
+    "out_of_scope": [
+      "실제 AI 호출"
+    ],
+    "constraints": [
+      "가상 기록; 실제 프로젝트 승인 아님"
+    ],
+    "questions": [
+      {
+        "id": "Q-001",
+        "question": "완료 기준은 무엇인가요?",
+        "answer": "가상 답변: 이름에는 인사, 빈 입력에는 오류",
+        "blocking": true
+      }
+    ],
+    "approval": {
+      "approved": true,
+      "actor": "user",
+      "spec_revision": 1,
+      "artifact_revision": 1,
+      "reference": "FICTIONAL approval for contract demonstration only"
+    }
+  },
+  "actors": [
+    {
+      "actor_id": "master-1",
+      "role": "master"
+    },
+    {
+      "actor_id": "planner-1",
+      "role": "planner"
+    },
+    {
+      "actor_id": "worker-1",
+      "role": "worker"
+    },
+    {
+      "actor_id": "plan_reviewer-1",
+      "role": "plan_reviewer"
+    },
+    {
+      "actor_id": "code_reviewer-1",
+      "role": "code_reviewer"
+    },
+    {
+      "actor_id": "qa_planner-1",
+      "role": "qa_planner"
+    },
+    {
+      "actor_id": "qa_reviewer-1",
+      "role": "qa_reviewer"
+    },
+    {
+      "actor_id": "qa_executor-1",
+      "role": "qa_executor"
+    },
+    {
+      "actor_id": "wiki_writer-1",
+      "role": "wiki_writer"
+    },
+    {
+      "actor_id": "docs_reviewer-1",
+      "role": "docs_reviewer"
+    },
+    {
+      "actor_id": "seed-1",
+      "role": "seed"
+    },
+    {
+      "actor_id": "user-1",
+      "role": "user"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "사용자 이름으로 인사한다",
+      "criteria": [
+        {
+          "id": "AC-001",
+          "description": "이름 입력 시 Hello, 이름을 반환"
+        },
+        {
+          "id": "AC-002",
+          "description": "빈 이름 입력은 ValueError"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TODO-001",
+      "title": "인사 함수와 입력 검증 구현",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "criteria_ids": [
+        "AC-001",
+        "AC-002"
+      ],
+      "depends_on": [],
+      "owner": "worker-1",
+      "allowed_paths": [
+        "src/"
+      ],
+      "status": "done",
+      "evidence_ids": [
+        "EV-code",
+        "EV-test"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-code",
+      "kind": "code",
+      "path": "evidence/greeting.py",
+      "sha256": "c39a2b3a4cbeaeb21c08c603a41949024c8dad59ad9de345d67f122db83f6a29",
+      "collected_by": "worker-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-test",
+      "kind": "test",
+      "path": "evidence/test-log.txt",
+      "sha256": "920c1846fadcb6aa35ece7b442b005aaed4051123df8dd092de749b12239ca08",
+      "collected_by": "worker-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-review-plan",
+      "kind": "review",
+      "path": "evidence/review-plan.md",
+      "sha256": "f334bf015e82451d18686b0d06366afea8851f562b6a2161bf90f3cbeccd6b07",
+      "collected_by": "plan_reviewer-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-review-build",
+      "kind": "review",
+      "path": "evidence/review-build.md",
+      "sha256": "ade3a084ff5d0bffa900d8e9e1114b9d5f697c37e67ae9c95cc43f2c2fe618ed",
+      "collected_by": "code_reviewer-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-review-qa_plan",
+      "kind": "review",
+      "path": "evidence/review-qa_plan.md",
+      "sha256": "e8066352790fbc351ff978fc03b370355365789eae1d375519fa33821eb778d6",
+      "collected_by": "qa_reviewer-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-review-docs",
+      "kind": "review",
+      "path": "evidence/review-docs.md",
+      "sha256": "7802cad83388e443692786e46c724895ef517609f8fe0ca59bc3bf73fc644592",
+      "collected_by": "docs_reviewer-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-qa-1",
+      "kind": "qa_log",
+      "path": "evidence/qa-1.txt",
+      "sha256": "dc46935c8dedfa087d71c5cd7f1d49452560b67d367b4e4900960dcc4e9702c0",
+      "collected_by": "qa_executor-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-qa-2",
+      "kind": "qa_log",
+      "path": "evidence/qa-2.txt",
+      "sha256": "b7a1976e567d601507cc81794fd6229b1c70a198e862581a3b61ebc1ec5d5b91",
+      "collected_by": "qa_executor-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    },
+    {
+      "id": "EV-doc",
+      "kind": "document",
+      "path": "evidence/wiki.md",
+      "sha256": "8ff2a6e800f234c5a709ca519ada502614f2a8289ac9d210b71481352fe2e113",
+      "collected_by": "wiki_writer-1",
+      "observation": "FICTIONAL fixture for validator testing; not a real agent execution"
+    }
+  ],
+  "reviews": [
+    {
+      "gate": "plan",
+      "reviewer": "plan_reviewer-1",
+      "decision": "approved",
+      "spec_revision": 1,
+      "artifact_revision": 1,
+      "evidence_ids": [
+        "EV-review-plan"
+      ],
+      "summary": "가상 검수 기록 — 실제 독립 에이전트 검수 아님"
+    },
+    {
+      "gate": "build",
+      "reviewer": "code_reviewer-1",
+      "decision": "approved",
+      "spec_revision": 1,
+      "artifact_revision": 1,
+      "evidence_ids": [
+        "EV-review-build"
+      ],
+      "summary": "가상 검수 기록 — 실제 독립 에이전트 검수 아님"
+    },
+    {
+      "gate": "qa_plan",
+      "reviewer": "qa_reviewer-1",
+      "decision": "approved",
+      "spec_revision": 1,
+      "artifact_revision": 1,
+      "evidence_ids": [
+        "EV-review-qa_plan"
+      ],
+      "summary": "가상 검수 기록 — 실제 독립 에이전트 검수 아님"
+    },
+    {
+      "gate": "docs",
+      "reviewer": "docs_reviewer-1",
+      "decision": "approved",
+      "spec_revision": 1,
+      "artifact_revision": 1,
+      "evidence_ids": [
+        "EV-review-docs"
+      ],
+      "summary": "가상 검수 기록 — 실제 독립 에이전트 검수 아님"
+    }
+  ],
+  "qa_scenarios": [
+    {
+      "id": "QA-001",
+      "criteria_ids": [
+        "AC-001"
+      ],
+      "kind": "happy",
+      "steps": [
+        "greet('Ada')"
+      ],
+      "expected": "Hello, Ada",
+      "result": "passed",
+      "executor": "qa_executor-1",
+      "evidence_ids": [
+        "EV-qa-1"
+      ]
+    },
+    {
+      "id": "QA-002",
+      "criteria_ids": [
+        "AC-002"
+      ],
+      "kind": "failure",
+      "steps": [
+        "greet(' ')"
+      ],
+      "expected": "ValueError: name required",
+      "result": "passed",
+      "executor": "qa_executor-1",
+      "evidence_ids": [
+        "EV-qa-2"
+      ]
+    }
+  ],
+  "documentation": {
+    "author": "wiki_writer-1",
+    "evidence_ids": [
+      "EV-doc"
+    ]
+  },
+  "retry_policy": {
+    "max_same_failure": 2,
+    "max_task_failures": 3
+  },
+  "attempts": [],
+  "escalations": [],
+  "seed": {
+    "status": "no_change",
+    "summary": "가상 예시이므로 새 운영 규칙을 채택하지 않음",
+    "proposal_paths": [],
+    "applied_rules": []
+  },
+  "acceptance": {
+    "approved": true,
+    "actor": "user",
+    "spec_revision": 1,
+    "artifact_revision": 1,
+    "reference": "FICTIONAL acceptance; not an actual user response"
+  }
+}
