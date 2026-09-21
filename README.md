@@ -6,6 +6,26 @@
 
 [Notion 정리 페이지](https://www.notion.so/3e1e8afff87781589193f81f4de6e85b) · [GitHub 저장소](https://github.com/jungom3123/open-workflow)
 
+## 다른 폴더·프로젝트에서 사용
+
+개인 스킬로 한 번 설치하면 다른 프로젝트에서 문서를 다시 복사하지 않고 호출할 수 있습니다.
+
+```sh
+python scripts/install_skill.py
+```
+
+설치 후 작업할 프로젝트에서 새 Codex 작업을 열고 다음과 같이 요청합니다.
+
+```text
+$open-workflow
+이 프로젝트에서 [만들고 싶은 것]을 진행해 줘.
+먼저 요구사항을 질문하고, TODO·독립 검수·QA·Seed 순서로 관리해 줘.
+```
+
+기본 설치 위치는 `$CODEX_HOME/skills/open-workflow`, `CODEX_HOME`이 없으면 `~/.codex/skills/open-workflow`입니다. 현재 데스크톱 환경이 이 개인 스킬 경로를 사용합니다. 다른 호스트가 `~/.agents/skills`를 사용하는 경우 `--destination`으로 그 아래의 `open-workflow` 폴더를 지정할 수 있습니다. 스킬이 목록에 보이지 않으면 Codex를 다시 시작하거나 설치된 `SKILL.md`의 절대경로를 요청에 함께 전달합니다.
+
+설치본에 문서·프롬프트·검증기가 함께 들어가므로 원본 clone 위치가 바뀌어도 사용할 수 있습니다. 각 프로젝트의 기록은 해당 프로젝트의 `.open-workflow/runs/`에 보관합니다. 기존 `AGENTS.md`나 Git 설정은 설치 도구가 수정하지 않습니다. [상세 사용·설치 안내](docs/adoption.md)
+
 ## 전체 흐름
 
 ```mermaid

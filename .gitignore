@@ -6,5 +6,6 @@ __pycache__/
 !.env.example
 runs/
 artifacts/
+.open-workflow/
 .DS_Store
 Thumbs.db

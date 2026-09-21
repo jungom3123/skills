@@ -1,12 +1,60 @@
 # 다른 프로젝트에서 재사용하기
 
-1. 이 저장소를 clone한다. Python 3.10 이상에서 테스트를 실행한다.
-2. 프로젝트 안에 `workflow/`를 만들고 `prompts`, `templates`, `schemas`, `docs`를 복사하거나 이 저장소의 특정 commit을 참조한다. 기존 `AGENTS.md`를 덮어쓰지 말고 필요한 규약만 명시적으로 병합한다.
-3. [Master 프롬프트](../prompts/master.md)와 [요청서](../templates/start-request.md)를 AI 호스트에 전달한다. 모델 이름 대신 역할·권한·입출력 계약을 설정한다.
-4. 이 저장소 루트에서 `python -m open_workflow init <실행경로>`를 실행한다. 실행 기록은 기본 `.gitignore`로 제외된다. 공유해야 하는 승인된 비밀 없는 기록만 명시적으로 추적한다.
-5. 역할마다 별도 세션/에이전트를 만들고 검수자에 read-only 권한을 부여한다. 개발자와 검수자 actor ID를 구분한다. 독립 QA 환경과 테스트 계정을 준비한다.
-6. JSON 메시지를 호스트 로그에 남기고 전달 전 `message` 검증을 수행한다. 완료 주장 전 `validate --gate complete`를 실행한다.
-7. 다음 작업을 시작할 때 채택된 Seed 규칙을 검토한다.
+## 같은 컴퓨터의 다른 프로젝트
+
+이 저장소에서 한 번 설치한다. Python 3.10 이상, 추가 패키지는 필요 없다.
+
+```sh
+python scripts/install_skill.py
+```
+
+기본 위치는 `$CODEX_HOME/skills/open-workflow`, 환경변수가 없으면 `~/.codex/skills/open-workflow`다. 현재 Codex 데스크톱이 제공하는 개인 스킬 경로를 기본으로 한다. 다른 호스트에서는 아래처럼 설치 위치를 지정할 수 있다. 원본 저장소에 연결하는 링크가 아니라 문서·프롬프트·Python 모듈을 포함한 독립 복사본이다.
+
+```sh
+python scripts/install_skill.py --destination "/home/me/.agents/skills/open-workflow"
+```
+
+[OpenAI 공식 스킬 문서](https://learn.chatgpt.com/docs/build-skills)는 사용자 범위의 스킬을 여러 저장소에서 사용할 수 있고, 명시적 호출과 요청 내용에 따른 호출을 지원한다고 설명한다. 해당 문서의 일반 사용자 경로는 `~/.agents/skills`다. 기존 호스트가 이미 사용하는 경로와 맞춰 설치하며 동일 이름을 양쪽에 중복 설치하지 않는다.
+
+설치 후 다른 프로젝트를 Codex에서 열고, 새 작업에 다음과 같이 입력한다.
+
+```text
+$open-workflow
+이 프로젝트에 로그인 기능을 추가하고 싶어.
+먼저 필요한 요구사항을 질문하고, 명세와 TODO를 만든 뒤 검수·QA·Seed까지 진행해 줘.
+```
+
+스킬이 보이지 않으면 Codex를 다시 시작한다. 또는 설치된 `SKILL.md`의 절대경로를 함께 주고 그 지침을 사용해 달라고 요청한다. 이 설치는 현재 컴퓨터에 적용되며 다른 컴퓨터·원격 호스트·클라우드에는 별도로 설치해야 한다.
+
+## 검증 도구도 어느 폴더에서나 실행
+
+현재 작업 디렉터리를 **대상 프로젝트**에 둔 채 설치된 launcher를 절대경로로 호출한다. 다음은 이 PC의 PowerShell 예시다.
+
+```powershell
+python "$env:USERPROFILE/.codex/skills/open-workflow/scripts/workflow.py" init ".open-workflow/runs/login-001"
+python "$env:USERPROFILE/.codex/skills/open-workflow/scripts/workflow.py" validate ".open-workflow/runs/login-001/run.json" --gate intake
+python "$env:USERPROFILE/.codex/skills/open-workflow/scripts/workflow.py" next ".open-workflow/runs/login-001/run.json"
+```
+
+명시적으로 다른 설치 위치를 사용했다면 그 경로로 바꾼다. 상대경로는 launcher 파일이 아닌 **현재 프로젝트**를 기준으로 해석한다. 기존 실행 폴더가 있으면 `init`은 덮어쓰지 않고 실패한다. 이어서 작업하려면 기존 `run.json`을 사용한다. 새 초안은 미해결 질문과 미승인 상태이므로 최초 `intake` 검증 실패가 정상이다.
+
+## 프로젝트 경계와 기록
+
+- 스킬 설치 폴더는 공통 지침·도구 전용이다. 각 프로젝트의 명세·TODO·결과·증거·규칙 후보는 그 프로젝트 아래에 저장한다.
+- 설치 프로그램은 대상 프로젝트의 `AGENTS.md`, `.gitignore`, 코드, Git 원격, 전역 설정을 수정하지 않는다. 실행 기록 공유가 필요한지 판단한 후 프로젝트별 ignore/커밋 정책을 적용한다. 이 저장소의 `.gitignore`가 다른 프로젝트에 자동 적용되지는 않는다.
+- 실제 에이전트/세션과 읽기 전용 권한은 실행 호스트에서 제공해야 한다. 개발자와 검수자 ID를 분리하고 QA 환경을 준비한다.
+- 다른 프로젝트의 Seed 규칙을 사용할 때는 사용자가 공유한 active 규칙만 범위를 확인해 새 실행에 복사한다. ID·버전·적용 이유를 기록한다. 프로젝트 원문·승인·테스트 증거는 새 프로젝트에 재사용하지 않는다.
+- 새 프로젝트의 GitHub/Notion 발행은 그 프로젝트의 사용자 요청을 따른다. 이 저장소의 원격과 Notion 페이지로 자동 업로드하지 않는다.
+
+## 다른 컴퓨터 또는 Codex 외 도구
+
+다른 컴퓨터에서는 비공개 GitHub 저장소에 접근 가능한 계정으로 clone한 뒤 같은 설치 명령을 실행한다. 설치 폴더를 그대로 옮겨도 동작한다. Python만 설치되어 있으면 검증 도구를 실행할 수 있다.
+
+Codex 외 AI 도구에서는 [Master 프롬프트](../prompts/master.md), [공통 계약](../prompts/common.md), [시작 요청](../templates/start-request.md)을 전달한다. 해당 도구의 에이전트/권한 기능을 이용하며 `$open-workflow`라는 호출 문법은 도구마다 다를 수 있다.
+
+## 재설치와 업데이트
+
+동일한 파일의 재설치는 `already_installed`로 종료한다. 기존 설치가 다르거나 수정되어 있으면 보존하고 중단한다. 업데이트 시에는 새 위치에 설치해 검증한 뒤 기존 설치와 비교한다. 이 설치 도구는 기존 파일을 자동 삭제하거나 덮어쓰지 않는다. 설치본을 지우기 전에 사용자가 작성한 규칙이나 기록이 섞여 있지 않은지 확인한다.
 
 ## 범위 선택
 
