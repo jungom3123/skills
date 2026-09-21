@@ -49,7 +49,9 @@ def shape(value, schema, path="$", errors=None):
             errors.append(f"{path}: pattern mismatch")
         if schema.get("format") == "date-time":
             try:
-                if not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$", value):
+                # fromisoformat can normalize offset minutes and, on newer Python, hour 24.
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T(?:[01][0-9]|2[0-3]):\d{2}:\d{2}(?:\.\d+)?"
+                                    r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])", value):
                     raise ValueError()
                 if datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is None:
                     raise ValueError()
@@ -205,8 +207,9 @@ def validate_run(data, root, gate="complete"):
             check(role(escalation["resolved_by"], "master"), "escalation must be resolved by Master")
             check(escalation["master_decision"] in {"change_approach", "replan"}, "hold/ask_user/pending is not a resolution")
             check("decision" in kinds(escalation["resolution_evidence"]), "escalation: decision evidence required")
-            check(any(evidence[e]["kind"] == "decision" and evidence[e]["collected_by"] == escalation["resolved_by"]
-                      for e in escalation["resolution_evidence"] if e in evidence), "escalation: Master decision collector required")
+            check(all(evidence[e]["collected_by"] == escalation["resolved_by"]
+                      for e in escalation["resolution_evidence"]
+                      if e in evidence and evidence[e]["kind"] == "decision"), "escalation: Master decision collector required")
     for aid, reason in required_escalations:
         check(any(aid in e["attempt_ids"] and e["reason"] == reason for e in data["escalations"]),
               f"{aid}: {reason} must escalate to Master")
@@ -280,8 +283,9 @@ def validate_run(data, root, gate="complete"):
         if stage != "plan":
             check(r["artifact_revision"] == data["artifact_revision"], f"{stage}: stale artifact review")
         check("review" in kinds(r["evidence_ids"]), f"{stage}: review evidence required")
-        check(any(evidence[e]["kind"] == "review" and evidence[e]["collected_by"] == r["reviewer"]
-                  for e in r["evidence_ids"] if e in evidence), f"{stage}: evidence must be recorded by reviewer")
+        check(all(evidence[e]["collected_by"] == r["reviewer"]
+                  for e in r["evidence_ids"]
+                  if e in evidence and evidence[e]["kind"] == "review"), f"{stage}: evidence must be recorded by reviewer")
 
     review("plan", "plan_reviewer", "planner")
     if level < 2:
@@ -305,6 +309,9 @@ def validate_run(data, root, gate="complete"):
         return errors
     check(role(data["documentation"]["author"], "wiki_writer"), "Wiki author role required")
     check("document" in kinds(data["documentation"]["evidence_ids"]), "Wiki document evidence required")
+    check(all(evidence[e]["collected_by"] == data["documentation"]["author"]
+              for e in data["documentation"]["evidence_ids"]
+              if e in evidence and evidence[e]["kind"] == "document"), "Wiki document evidence must be recorded by author")
     review("docs", "docs_reviewer", "wiki_writer")
     if level < 5:
         return errors

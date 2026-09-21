@@ -24,7 +24,8 @@ def strings(minimum=0):
 
 
 def identifier(prefix):
-    return {"type": "string", "pattern": f"^{prefix}-[A-Za-z0-9_-]+$"}
+    # A negative lookahead gives Python and JSON Schema strict end-of-string semantics.
+    return {"type": "string", "pattern": rf"^{prefix}-[A-Za-z0-9_-]+(?![\s\S])"}
 
 
 ROLES = ("master", "planner", "worker", "plan_reviewer", "code_reviewer",

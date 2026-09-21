@@ -8,11 +8,11 @@
     },
     "message_id": {
       "type": "string",
-      "pattern": "^MSG-[A-Za-z0-9_-]+$"
+      "pattern": "^MSG-[A-Za-z0-9_-]+(?![\\s\\S])"
     },
     "run_id": {
       "type": "string",
-      "pattern": "^RUN-[A-Za-z0-9_-]+$"
+      "pattern": "^RUN-[A-Za-z0-9_-]+(?![\\s\\S])"
     },
     "type": {
       "type": "string",

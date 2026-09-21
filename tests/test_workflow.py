@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from open_workflow.__main__ import draft
-from open_workflow.contracts import CONTRACTS, GATES, schema
+from open_workflow.contracts import CONTRACTS, GATES, TEXT, identifier, schema
 from open_workflow.validation import read_json, safe_file, shape, validate_message, validate_rule, validate_run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,6 +135,40 @@ class WorkflowTests(unittest.TestCase):
         self.data["reviews"][1]["evidence_ids"] = self.data["reviews"][0]["evidence_ids"]
         self.rejected("evidence must be recorded by reviewer")
 
+    def authored_evidence_matrix(self, ids, kind, gate, ownership_error, kind_error):
+        original_ids = list(ids)
+        correct_id = original_ids[0]
+        wrong = dict(next(e for e in self.data["evidence"] if e["id"] == correct_id))
+        self.assertEqual(wrong["kind"], kind)
+        self.assertNotEqual(wrong["collected_by"], "worker-1")
+        wrong.update(id=f"EV-wrong-{kind}", collected_by="worker-1")
+        self.data["evidence"].append(wrong)
+        cases = (
+            ("mixed_collectors", [correct_id, wrong["id"]], ownership_error),
+            ("wrong_collector_only", [wrong["id"]], ownership_error),
+            ("unknown_reference", [correct_id, "EV-missing"], "unknown reference EV-missing"),
+            ("missing_required_kind", ["EV-code"], kind_error),
+            ("supporting_code", [correct_id, "EV-code"], None),
+        )
+        for case, references, error in cases:
+            ids[:] = references
+            for checked_gate in (gate, "complete"):
+                with self.subTest(kind=kind, case=case, gate=checked_gate):
+                    if error:
+                        self.rejected(error, checked_gate)
+                    else:
+                        self.assertEqual(self.errors(checked_gate), [])
+        ids[:] = original_ids
+        self.data["evidence"].remove(wrong)
+
+    def test_all_review_gates_enforce_authored_evidence_ownership(self):
+        for review in self.data["reviews"]:
+            stage = review["gate"]
+            gate = "qa" if stage == "qa_plan" else stage
+            with self.subTest(review=stage):
+                self.authored_evidence_matrix(review["evidence_ids"], "review", gate,
+                    f"{stage}: evidence must be recorded by reviewer", f"{stage}: review evidence required")
+
     def test_pending_todo_not_done(self):
         self.data["tasks"][0]["status"] = "pending"
         self.rejected("task not done", "build")
@@ -200,6 +234,10 @@ class WorkflowTests(unittest.TestCase):
         self.data["documentation"]["evidence_ids"] = []
         self.rejected("Wiki document evidence")
 
+    def test_document_evidence_ownership_and_supporting_kinds(self):
+        self.authored_evidence_matrix(self.data["documentation"]["evidence_ids"], "document", "docs",
+            "Wiki document evidence must be recorded by author", "Wiki document evidence required")
+
     def add_attempt(self, number=1, reason="execution_failed", signature="test-error"):
         self.data["attempts"].append({"id": f"ATT-{number}", "task_id": "TODO-001",
             "signature": signature, "reason": reason, "evidence_ids": ["EV-test"]})
@@ -253,6 +291,11 @@ class WorkflowTests(unittest.TestCase):
         self.resolve_permission()
         self.assertEqual(self.errors(), [])
 
+    def test_resolution_evidence_ownership_and_supporting_kinds(self):
+        self.resolve_permission()
+        self.authored_evidence_matrix(self.data["escalations"][0]["resolution_evidence"], "decision", "intake",
+            "Master decision collector required", "escalation: decision evidence required")
+
     def test_old_resolution_does_not_hide_new_failure(self):
         self.resolve_permission()
         self.add_attempt(2, reason="permission_denied")
@@ -302,6 +345,34 @@ class WorkflowTests(unittest.TestCase):
 
 
 class ContractTests(unittest.TestCase):
+    def test_identifiers_require_exact_alphabet_and_end(self):
+        for prefix in ("RUN", "MSG", "REQ", "AC", "TODO", "EV", "QA", "ATT", "ESC", "SEED"):
+            base = f"{prefix}-A0_b-9"
+            with self.subTest(prefix=prefix, value=base):
+                self.assertEqual(shape(base, identifier(prefix)), [])
+            for value in (base + "\n", base + "\r\n", f"{prefix}-A0\nb-9",
+                          " " + base, base + " ", "\t" + base, base + "\t"):
+                with self.subTest(prefix=prefix, value=value):
+                    self.assertEqual(shape(value, identifier(prefix)), ["$: pattern mismatch"])
+
+    def test_text_pattern_retains_search_semantics(self):
+        for value in ("ordinary sentence", "line one\nline two", "  text  "):
+            with self.subTest(value=value):
+                self.assertEqual(shape(value, TEXT), [])
+        self.assertEqual(shape(" \n\t", TEXT), ["$: pattern mismatch"])
+
+    def test_identifier_newlines_rejected_in_real_records(self):
+        cases = (
+            ("run", "run_id", ROOT / "examples/completed-run/run.json"),
+            ("message", "message_id", ROOT / "examples/escalation.json"),
+            ("seed-rule", "id", ROOT / "examples/seed-rule.json"),
+        )
+        for contract, field, path in cases:
+            with self.subTest(contract=contract):
+                data = read_json(path)
+                data[field] += "\n"
+                self.assertEqual(shape(data, CONTRACTS[contract]), [f"$.{field}: pattern mismatch"])
+
     def test_exported_schemas_match_source(self):
         for name in CONTRACTS:
             self.assertEqual(read_json(ROOT / f"schemas/{name}.schema.json"), schema(name))
@@ -328,9 +399,43 @@ class ContractTests(unittest.TestCase):
 
     def test_bad_timestamp(self):
         data = read_json(ROOT / "examples/escalation.json")
-        for value in ("tomorrow", "2026-09-21", "2026-09-21T09:00:00", "2026-99-99T00:00:00Z"):
-            data["timestamp"] = value
-            self.assertTrue(validate_message(data))
+        for value in ("tomorrow", "2026-09-21", "2026-09-21T09:00:00", "2026-99-99T00:00:00Z",
+                      "2026-02-30T09:00:00Z", "2026-13-01T09:00:00Z", "2026-09-21T24:00:00Z"):
+            with self.subTest(timestamp=value):
+                data["timestamp"] = value
+                self.assertEqual(validate_message(data), ["$.timestamp: timezone-aware ISO timestamp required"])
+
+    def test_invalid_timestamp_offsets_fail_api_and_cli(self):
+        data = read_json(ROOT / "examples/escalation.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "message.json"
+            for offset in ("+00:60", "-00:60", "+01:99", "+24:00", "-24:00"):
+                with self.subTest(offset=offset):
+                    data["timestamp"] = "2026-09-21T09:00:00" + offset
+                    errors = validate_message(data)
+                    self.assertEqual(errors, ["$.timestamp: timezone-aware ISO timestamp required"])
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    result = self.cli("message", path)
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    self.assertEqual(json.loads(result.stdout), {"ok": False, "errors": errors})
+                    self.assertEqual(result.stderr, "")
+
+    def test_valid_timestamp_boundaries_pass_api_and_cli(self):
+        data = read_json(ROOT / "examples/escalation.json")
+        suffixes = ("Z", ".123456Z", "+09:00", "-05:30", "+23:59", "-23:59", "+00:00", "-00:00")
+        timestamps = ["2026-09-21T09:00:00" + suffix for suffix in suffixes]
+        timestamps.extend(("2026-09-21T00:00:00Z", "2026-09-21T23:59:59Z"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "message.json"
+            for timestamp in timestamps:
+                with self.subTest(timestamp=timestamp):
+                    data["timestamp"] = timestamp
+                    self.assertEqual(validate_message(data), [])
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    result = self.cli("message", path)
+                    self.assertEqual(result.returncode, 0, result.stdout)
+                    self.assertEqual(json.loads(result.stdout), {"ok": True, "errors": []})
+                    self.assertEqual(result.stderr, "")
 
     def test_seed_proposal_allowed(self):
         self.assertEqual(validate_rule(read_json(ROOT / "examples/seed-rule.json")), [])
@@ -359,6 +464,39 @@ class ContractTests(unittest.TestCase):
     def cli(self, *args):
         return subprocess.run([sys.executable, "-m", "open_workflow", *map(str, args)],
                               cwd=ROOT, encoding="utf-8", capture_output=True)
+
+    def test_cli_rejects_newline_identifiers(self):
+        cases = (
+            ("validate", "run_id", ROOT / "examples/completed-run/run.json"),
+            ("message", "message_id", ROOT / "examples/escalation.json"),
+            ("seed", "id", ROOT / "examples/seed-rule.json"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "record.json"
+            for command, field, source in cases:
+                with self.subTest(command=command):
+                    data = read_json(source)
+                    data[field] += "\n"
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    result = self.cli(command, path)
+                    expected = {"ok": False, "errors": [f"$.{field}: pattern mismatch"]}
+                    if command == "validate":
+                        expected["gate"] = "complete"
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    self.assertEqual(json.loads(result.stdout), expected)
+                    self.assertEqual(result.stderr, "")
+
+    def test_multiline_message_summary_passes_api_and_cli(self):
+        data = read_json(ROOT / "examples/escalation.json")
+        data["payload"]["summary"] = "line one\nline two"
+        self.assertEqual(validate_message(data), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "message.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            result = self.cli("message", path)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(json.loads(result.stdout), {"ok": True, "errors": []})
+            self.assertEqual(result.stderr, "")
 
     def test_init_no_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:

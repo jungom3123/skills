@@ -105,4 +105,4 @@ python -m unittest discover -s tests -v
 
 ## 문서
 
-[요구사항 대응표](docs/requirements.md) · [변경 기록](CHANGELOG.md) · [검증 결과](docs/validation.md)
+[요구사항 대응표](docs/requirements.md) · [변경 기록](CHANGELOG.md) · [검증 결과](docs/validation.md) · [0.3.0 자가개선 기록](docs/self-improvement.md)

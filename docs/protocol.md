@@ -26,6 +26,10 @@
 
 유형은 `clarification`, `plan`, `assignment`, `result`, `review`, `qa_result`, `escalation`, `decision`, `seed_proposal`, `seed_adoption`, `completion`이다. 유형별 발신/수신 역할을 CLI가 제한한다. payload는 최소 공통 계약이며 세부 데이터의 권위 있는 구조는 `run.json` 또는 `seed-rule.json`이다. `details`는 확장 메타데이터로, 자동 실행 명령이 아니다.
 
+`RUN/MSG/REQ/AC/TODO/EV/QA/ATT/ESC/SEED` 형식의 식별자는 정해진 접두사 뒤에 ASCII 영문·숫자·밑줄·하이픈만 사용한다. 끝의 LF/CRLF, 중간 줄바꿈, 앞뒤 공백을 제거해서 받아들이지 않고 오류로 돌려준다. 설명용 일반 텍스트에는 공백과 줄바꿈을 쓸 수 있다.
+
+`timestamp`는 실제 송신 또는 기록 시각을 시스템 시계로 얻어 작성한다. 예시 시각을 현재 시각처럼 재사용하지 않는다. 검증기는 시간대가 있는 `YYYY-MM-DDTHH:MM:SS[.fraction]Z` 또는 숫자 오프셋 형식을 지원한다. 시각의 시와 오프셋 시는 `00–23`, 오프셋 분은 `00–59`이고 `24:00:00`이나 `+00:60`처럼 정규화해야 성립하는 입력은 거부한다. 존재하지 않는 날짜·시각이나 시간대 없는 입력도 거부한다. 윤초나 더 넓은 ISO 형식 지원은 포함하지 않는다.
+
 ```sh
 python -m open_workflow message examples/escalation.json
 python -m open_workflow seed examples/seed-rule.json

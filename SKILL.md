@@ -46,3 +46,11 @@ After the work, have Seed follow [Seed policy](docs/seed-policy.md). Seed propos
 For another project, reuse only active rules the user has made available for that scope. Copy the selected rule snapshot into the new run, record its ID/version under `seed.applied_rules`, and explain why it applies. Do not scan unrelated projects, transfer private run data, or automatically activate a candidate. Keep proposals and learned rules outside the installed skill so later installations cannot overwrite them.
 
 Report delivered results, tested behavior, evidence and material limitations to the user. Apply the target project's own Git and publication instructions. The original open-workflow GitHub repository and Notion page are documentation references, not automatic publication destinations for new projects.
+
+## Improve this workflow when requested
+
+Work in the workflow's source repository and keep the installed skill as the release target. Record the starting revision and baseline checks, reproduce a bounded set of actual failures, and get independent review of the REQ/AC/TODO/QA plan before implementing. Test both rejected inputs and legitimate inputs that must keep passing. A reproduction script that prints observations without assertions is not a QA pass.
+
+Validate authoritative handoff JSON before recording a gate decision. Have a separate QA executor check the final result; compare generated artifacts read-only before regenerating them. Keep fixture approvals explicitly fictional and leave the real user's completion acceptance unset until received.
+
+When the user's request includes improving the installed workflow, verify the existing installation against its manifest, stage and validate the replacement, and retain a backup before refreshing it. Preserve local modifications for review rather than overwriting them. Propose Seed lessons separately from this release; do not activate them merely because the code fix passed.

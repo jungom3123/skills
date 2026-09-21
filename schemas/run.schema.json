@@ -8,7 +8,7 @@
     },
     "run_id": {
       "type": "string",
-      "pattern": "^RUN-[A-Za-z0-9_-]+$"
+      "pattern": "^RUN-[A-Za-z0-9_-]+(?![\\s\\S])"
     },
     "spec_revision": {
       "type": "integer",
@@ -189,7 +189,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^REQ-[A-Za-z0-9_-]+$"
+            "pattern": "^REQ-[A-Za-z0-9_-]+(?![\\s\\S])"
           },
           "statement": {
             "type": "string",
@@ -203,7 +203,7 @@
               "properties": {
                 "id": {
                   "type": "string",
-                  "pattern": "^AC-[A-Za-z0-9_-]+$"
+                  "pattern": "^AC-[A-Za-z0-9_-]+(?![\\s\\S])"
                 },
                 "description": {
                   "type": "string",
@@ -236,7 +236,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^TODO-[A-Za-z0-9_-]+$"
+            "pattern": "^TODO-[A-Za-z0-9_-]+(?![\\s\\S])"
           },
           "title": {
             "type": "string",
@@ -330,7 +330,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^EV-[A-Za-z0-9_-]+$"
+            "pattern": "^EV-[A-Za-z0-9_-]+(?![\\s\\S])"
           },
           "kind": {
             "type": "string",
@@ -447,7 +447,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^QA-[A-Za-z0-9_-]+$"
+            "pattern": "^QA-[A-Za-z0-9_-]+(?![\\s\\S])"
           },
           "criteria_ids": {
             "type": "array",
@@ -567,7 +567,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^ATT-[A-Za-z0-9_-]+$"
+            "pattern": "^ATT-[A-Za-z0-9_-]+(?![\\s\\S])"
           },
           "task_id": {
             "type": "string",
@@ -615,7 +615,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^ESC-[A-Za-z0-9_-]+$"
+            "pattern": "^ESC-[A-Za-z0-9_-]+(?![\\s\\S])"
           },
           "task_id": {
             "type": "string",
@@ -734,7 +734,7 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^SEED-[A-Za-z0-9_-]+$"
+                "pattern": "^SEED-[A-Za-z0-9_-]+(?![\\s\\S])"
               },
               "version": {
                 "type": "integer",
