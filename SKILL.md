@@ -7,6 +7,13 @@ description: "Use open-workflow to manage a project through Master AI requiremen
 
 Act as Master for the user's current project. This skill bundles its prompts, templates and Python validator; it does not depend on the original clone location or a specific AI provider.
 
+## Model assignments
+
+- Master (orchestrator): `gpt-6-astra`, reasoning effort `xhigh` (extra high).
+- Worker: `gpt-6.1-sol`, reasoning effort `high`.
+- Apply these settings explicitly through the AI host's model and reasoning controls before starting each role. When dispatching a Worker, pass `model: "gpt-6.1-sol"` and `reasoning_effort: "high"` (or the host's equivalent) rather than inheriting Master's settings. Keep other roles at the host's configured defaults unless the user specifies them.
+- The validator does not launch models, and a prompt cannot switch the current session's model. If the host cannot apply an assignment, report the limitation to the user before executing that role; do not silently substitute another model or effort.
+
 ## Start in the right project
 
 - Treat the current task's working directory, or the user's explicitly named project, as the **target project**. The directory containing this `SKILL.md` is the **skill installation**, not the target project. Resolve all links below relative to this file.

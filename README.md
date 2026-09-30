@@ -8,6 +8,12 @@
 
 [Notion 정리 페이지](https://www.notion.so/3e1e8afff87781589193f81f4de6e85b) · [GitHub 저장소](https://github.com/jungom3123/open-workflow)
 
+## 모델 배정
+
+Master 오케스트레이터는 **GPT-6 Astra / extra high** (`gpt-6-astra`, `xhigh`), Worker는 **GPT-6.1 Sol / high** (`gpt-6.1-sol`, `high`)로 지정합니다. AI 호스트에서 각 역할의 모델과 추론 수준을 명시하고, Worker 생성 시 Master 설정을 그대로 상속하지 않도록 합니다. 다른 역할은 별도 사용자 지정이 없으면 호스트 기본값을 유지합니다. [역할별 설정](prompts/README.md#모델-배정)
+
+프롬프트와 검증 CLI는 모델을 자동으로 전환하지 않습니다. 호스트가 지정 설정을 지원하지 않으면 실행 전에 사용자에게 한계를 알리고 임의로 대체하지 않습니다. 모델과 추론 수준의 지원값은 [Astra 공식 문서](https://developers.openai.com/api/docs/models/gpt-6-astra)와 [Sol 공식 문서](https://developers.openai.com/api/docs/models/gpt-6.1-sol)에서 확인할 수 있습니다.
+
 ## 다른 폴더·프로젝트에서 사용
 
 개인 스킬로 한 번 설치하면 다른 프로젝트에서 문서를 다시 복사하지 않고 호출할 수 있습니다.
