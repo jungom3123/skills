@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from open_workflow.__main__ import draft
+from open_workflow.__main__ import draft_v1 as draft
 from open_workflow.contracts import CONTRACTS, GATES, TEXT, identifier, schema
 from open_workflow.validation import read_json, safe_file, shape, validate_message, validate_rule, validate_run
 

@@ -1,120 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1110" style="max-width:100%;height:auto" viewBox="0 0 1560 1110" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1010" style="max-width:100%;height:auto" viewBox="0 0 1560 1010" role="img" aria-labelledby="title desc">
 <title id="title">open-workflow — Master와 함께 일하고 Seed로 학습하는 워크플로우</title>
-<desc id="desc">요구 청취와 사용자 계획 확인 후 기획 검수, 개발과 코드 검수, 독립 QA, Wiki 검수, 완료 확인으로 진행합니다. 실패는 수정 작업으로 돌아가고 권한 부족과 반복 실패는 Master가 판단합니다. 채택한 Seed 규칙은 다음 작업에 적용합니다.</desc>
+<desc id="desc">요구 정리 후 구현과 자체 검사, 독립 읽기 전용 코드 검수, 독립 실제 QA, 작성자 문서 확인과 보고로 진행합니다. minor는 작성자 수정과 확인만으로 해결하고 blocking은 새 독립 검수를 받습니다. 기본 기록은 대화이며 JSON은 선택입니다.</desc>
 <defs><style>text{font-family:Segoe UI,Malgun Gothic,Apple SD Gothic Neo,sans-serif;fill:#17233b} .muted{fill:#5b6d83} .small{font-size:16px} .label{font-size:19px;font-weight:650}</style>
 <marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#3775d6"/></marker>
 <marker id="orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#dc7032"/></marker>
 <marker id="purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#8c62c5"/></marker></defs>
-<rect width="1560" height="1110" fill="#f7f9fd"/>
+<rect width="1560" height="1010" fill="#f7f9fd"/>
 <text x="42" y="54" font-size="32" font-weight="750" style="fill:#17233b" text-anchor="start">open-workflow</text>
-<text x="42" y="88" font-size="19" font-weight="400" style="fill:#5b6d83" text-anchor="start">사용자와 대화하는 Master  /  역할과 검수의 분리  /  다음 작업을 개선하는 Seed</text>
-<rect x="1220" y="28" width="296" height="50" rx="25" fill="#e9effc" stroke="#d4def5"/>
-<text x="1368" y="59" font-size="15" font-weight="650" style="fill:#3765b5" text-anchor="middle">REUSABLE WORKFLOW · v0.1</text>
-<rect x="42" y="136" width="334" height="92" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
-<text x="209.0" y="167" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">사용자 아이디어</text>
-<text x="209.0" y="194" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">목표 · 원하는 결과</text>
-<rect x="422" y="136" width="334" height="92" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
-<text x="589.0" y="167" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">Master 요구사항 대화</text>
-<text x="589.0" y="194" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">모호함이 해소될 때까지 질문</text>
-<rect x="802" y="136" width="334" height="92" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
-<text x="969.0" y="167" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">계획 제안</text>
-<text x="969.0" y="194" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">명세 · 역할 · TODO · QA</text>
-<rect x="1182" y="136" width="334" height="92" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
-<text x="1349.0" y="167" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">사용자 계획 확인</text>
-<text x="1349.0" y="194" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">합의된 범위와 버전 기록</text>
-<path d="M376,182 H416" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M756,182 H796" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M1136,182 H1176" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M580,228 V259 H442 V229" fill="none" stroke="#dc7032" stroke-width="3" stroke-linejoin="round" marker-end="url(#orange)"/>
-<text x="590" y="264" font-size="16" font-weight="400" style="fill:#b85b28" text-anchor="start">미해결 질문 → 대화 계속 · 수정 의견 → 계획 보완</text>
-<path d="M1349,228 V296 H180 V344" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<rect x="42" y="340" width="274" height="434" rx="14" fill="#eaf2ff" stroke="#eaf2ff"/>
-<text x="62" y="380" font-size="22" font-weight="750" style="fill:#3775d6" text-anchor="start">01</text>
-<text x="105" y="380" font-size="25" font-weight="750" style="fill:#17233b" text-anchor="start">기획</text>
-<rect x="342" y="340" width="274" height="434" rx="14" fill="#eaf2ff" stroke="#eaf2ff"/>
-<text x="362" y="380" font-size="22" font-weight="750" style="fill:#3775d6" text-anchor="start">02</text>
-<text x="405" y="380" font-size="25" font-weight="750" style="fill:#17233b" text-anchor="start">개발</text>
-<rect x="642" y="340" width="274" height="434" rx="14" fill="#e7f7f7" stroke="#e7f7f7"/>
-<text x="662" y="380" font-size="22" font-weight="750" style="fill:#3775d6" text-anchor="start">03</text>
-<text x="705" y="380" font-size="25" font-weight="750" style="fill:#17233b" text-anchor="start">독립 QA</text>
-<rect x="942" y="340" width="274" height="434" rx="14" fill="#e7f7f7" stroke="#e7f7f7"/>
-<text x="962" y="380" font-size="22" font-weight="750" style="fill:#3775d6" text-anchor="start">04</text>
-<text x="1005" y="380" font-size="25" font-weight="750" style="fill:#17233b" text-anchor="start">Wiki</text>
-<rect x="1242" y="340" width="274" height="434" rx="14" fill="#f1ecff" stroke="#f1ecff"/>
-<text x="1262" y="380" font-size="22" font-weight="750" style="fill:#3775d6" text-anchor="start">05</text>
-<text x="1305" y="380" font-size="25" font-weight="750" style="fill:#17233b" text-anchor="start">완성 · 학습</text>
-<rect x="56" y="410" width="246" height="132" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="179.0" y="441" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">기획 검수</text>
-<text x="179.0" y="468" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">명세 ↔ TODO ↔ 시나리오</text>
-<text x="179.0" y="492" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">누락 · 충돌 · 의존성 확인</text>
-<rect x="56" y="613" width="246" height="112" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="179.0" y="644" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">계획 확정</text>
-<text x="179.0" y="671" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">독립 검수 통과 후</text>
-<text x="179.0" y="695" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">Master가 작업 배정</text>
-<path d="M179,542 V607" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<text x="179" y="582" font-size="15" font-weight="400" style="fill:#3775d6" text-anchor="middle">검수 통과</text>
-<rect x="356" y="410" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="479.0" y="441" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">개발 담당자</text>
-<text x="479.0" y="468" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">TODO 의존 순서대로 구현</text>
-<rect x="356" y="530" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="479.0" y="561" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">구조 · 문법 · 자동 검사</text>
-<text x="479.0" y="588" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">코드와 테스트 증거</text>
-<rect x="356" y="650" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="479.0" y="681" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">개발 검수</text>
-<text x="479.0" y="708" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">TODO ↔ 실제 코드</text>
-<path d="M479,496 V524" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M479,616 V644" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<rect x="656" y="410" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="779.0" y="441" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">QA 실행 지시 작성</text>
-<text x="779.0" y="468" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">입력 · 행동 · 기대 결과</text>
-<rect x="656" y="530" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="779.0" y="561" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">QA 지시 검수</text>
-<text x="779.0" y="588" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">정상 · 실패 경로 확인</text>
-<rect x="656" y="650" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="779.0" y="681" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">실제 독립 QA</text>
-<text x="779.0" y="708" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">화면 조작 / 명령 · 증거</text>
-<path d="M779,496 V524" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M779,616 V644" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<rect x="956" y="410" width="246" height="112" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="1079.0" y="441" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">Wiki 작성</text>
-<text x="1079.0" y="468" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">변경된 기능과</text>
-<text x="1079.0" y="492" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">관련 문서만 갱신</text>
-<rect x="956" y="610" width="246" height="112" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="1079.0" y="641" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">Wiki 검수</text>
-<text x="1079.0" y="668" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">문서 ↔ 코드 · 명세 · QA</text>
-<text x="1079.0" y="692" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">읽기 전용 검수</text>
-<path d="M1079,522 V604" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<text x="1079" y="573" font-size="15" font-weight="400" style="fill:#3775d6" text-anchor="middle">독립 검수 요청</text>
-<rect x="1256" y="410" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="1379.0" y="441" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">Seed 규칙 후보</text>
-<text x="1379.0" y="468" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">문제 · 원인 · 예방 규칙</text>
-<rect x="1256" y="530" width="246" height="86" rx="14" fill="white" stroke="#bad2f1"/>
-<text x="1379.0" y="561" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">사용자 완료 확인</text>
-<text x="1379.0" y="588" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">결과 · 근거 · 제약 보고</text>
-<rect x="1256" y="650" width="246" height="86" rx="14" fill="#eee5ff" stroke="#d3bfee"/>
-<text x="1379.0" y="681" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">사용자 규칙 채택</text>
-<text x="1379.0" y="708" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">채택된 규칙만 다음에 적용</text>
-<path d="M1379,496 V524" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M1488,496 V638" fill="none" stroke="#8c62c5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-<path d="M316,568 H340" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M616,568 H640" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M916,568 H940" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M1216,568 H1240" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
-<path d="M779,736 V814 H324 V453 H350" fill="none" stroke="#dc7032" stroke-width="3" stroke-linejoin="round" marker-end="url(#orange)"/>
-<text x="550" y="842" font-size="18" font-weight="600" style="fill:#b85b28" text-anchor="start">검사 · 개발 검수 · QA 실패 → Master 수정 TODO → 구현 → 재검수 · QA</text>
-<rect x="42" y="879" width="1474" height="125" rx="14" fill="#eee9fb" stroke="#dfd3f5"/>
-<text x="65" y="917" font-size="26" font-weight="750" style="fill:#17233b" text-anchor="start">막히면 Master 판단</text>
-<text x="65" y="951" font-size="18" font-weight="400" style="fill:#17233b" text-anchor="start">권한 부족: 즉시  /  반복 실패 · 예산 소진: 임계값에서 중단</text>
-<text x="65" y="982" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="start">해결 근거와 재개 단계를 JSON에 남긴 뒤 해당 단계부터 다시 검증</text>
-<rect x="762" y="916" width="165" height="50" rx="9" fill="white" stroke="#c8b5e9"/>
-<text x="844.5" y="948" font-size="18" font-weight="600" style="fill:#17233b" text-anchor="middle">접근 변경</text>
-<rect x="943" y="916" width="165" height="50" rx="9" fill="white" stroke="#c8b5e9"/>
-<text x="1025.5" y="948" font-size="18" font-weight="600" style="fill:#17233b" text-anchor="middle">재계획</text>
-<rect x="1124" y="916" width="165" height="50" rx="9" fill="white" stroke="#c8b5e9"/>
-<text x="1206.5" y="948" font-size="18" font-weight="600" style="fill:#17233b" text-anchor="middle">사용자 질문</text>
-<rect x="1305" y="916" width="165" height="50" rx="9" fill="white" stroke="#c8b5e9"/>
-<text x="1387.5" y="948" font-size="18" font-weight="600" style="fill:#17233b" text-anchor="middle">보류</text>
-<path d="M1379,736 V863 H1537 V113 H580 V129" fill="none" stroke="#8c62c5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-<text x="42" y="1050" font-size="18" font-weight="600" style="fill:#17233b" text-anchor="start">검수자는 읽기 전용   ·   에이전트 인계는 JSON   ·   REQ → AC → TODO → 코드 · QA 증거 추적</text>
-<text x="42" y="1080" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="start">파랑: 정상 진행     주황: 수정 · 재검수     보라 점선: Master 판단 · 다음 작업 학습 적용</text>
+<text x="42" y="88" font-size="19" font-weight="400" style="fill:#5b6d83" text-anchor="start">요구 정리 → 구현 · 자체 검사 → 독립 코드 검수 → 독립 실제 QA → 작성자 확인 · 보고</text>
+<rect x="1240" y="28" width="276" height="50" rx="25" fill="#e9effc" stroke="#d4def5"/>
+<text x="1378" y="59" font-size="16" font-weight="650" style="fill:#3765b5" text-anchor="middle">LIGHTWEIGHT · v0.4.0</text>
+<rect x="42" y="132" width="450" height="105" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
+<text x="267.0" y="163" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">Master: 요구 · 범위 · 수용 기준</text>
+<text x="267.0" y="190" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">중요한 질문만 해소 · 기존 권한 재사용</text>
+<text x="267.0" y="214" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">현재 대화에 요약 · 결정 · 검사 · 열린 문제</text>
+<rect x="557" y="132" width="450" height="105" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
+<text x="782.0" y="163" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">구현 담당자: 구현 · 자체 검사</text>
+<text x="782.0" y="190" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">배정 경로 · 의존성 · 실패 예산</text>
+<text x="782.0" y="214" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">실제 실행한 검사와 결과 기록</text>
+<rect x="1072" y="132" width="444" height="105" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
+<text x="1294.0" y="163" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">독립 Code Reviewer</text>
+<text x="1294.0" y="190" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">현재 요구 · 구현 · 테스트 검토</text>
+<text x="1294.0" y="214" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">읽기 전용 · 대상 직접 수정 금지</text>
+<path d="M492,184 H551" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M1007,184 H1066" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="1072" y="302" width="444" height="108" rx="14" fill="#fff4e9" stroke="#f0c5a7"/>
+<text x="1294.0" y="333" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">minor: 작성자 수정 · 확인</text>
+<text x="1294.0" y="360" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">의미 보존 오탈자 · 서식 · 주석</text>
+<text x="1294.0" y="384" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">확인 기록으로 해소 · 반복 검수 없음</text>
+<path d="M1380,237 V296" fill="none" stroke="#dc7032" stroke-width="3" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="1389" y="277" font-size="16" font-weight="400" style="fill:#b85b28" text-anchor="start">minor</text>
+<rect x="557" y="302" width="450" height="108" rx="14" fill="#fff4e9" stroke="#f0c5a7"/>
+<text x="782.0" y="333" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">blocking: 작성자 수리 · 새 독립 검수</text>
+<text x="782.0" y="360" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">동작 · API · 인증 · 데이터 · 배포</text>
+<text x="782.0" y="384" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">테스트 기대값 · 에이전트 지침 포함</text>
+<path d="M1192,237 V263 H782 V296" fill="none" stroke="#dc7032" stroke-width="3" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M782,302 V243" fill="none" stroke="#dc7032" stroke-width="3" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="910" y="279" font-size="15" font-weight="400" style="fill:#b85b28" text-anchor="start">blocking / QA 코드 실패</text>
+<rect x="1072" y="474" width="444" height="110" rx="14" fill="#e7f7f7" stroke="#a9d9db"/>
+<text x="1294.0" y="505" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">독립 QA Executor: 실제 시나리오</text>
+<text x="1294.0" y="532" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">UI 조작 · CLI/API 실행</text>
+<text x="1294.0" y="556" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">기대값 ↔ 실제값 · 실패는 영향 재실행</text>
+<path d="M1294,410 V468" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M1499,237 V450 H1444 V468" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="1490" y="442" font-size="15" font-weight="400" style="fill:#3775d6" text-anchor="end">통과</text>
+<path d="M1072,529 H1037 V356 H1013" fill="none" stroke="#dc7032" stroke-width="3" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="557" y="474" width="450" height="110" rx="14" fill="#e7f7f7" stroke="#a9d9db"/>
+<text x="782.0" y="505" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">작성자 문서 확인 · Master 보고</text>
+<text x="782.0" y="532" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">실제 결과와 관련 문서 대조</text>
+<text x="782.0" y="556" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">결과 · 검사 · 한계 · 열린 문제</text>
+<path d="M1072,566 H1013" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="1029" y="558" font-size="14" font-weight="400" style="fill:#3775d6" text-anchor="middle">QA 통과</text>
+<path d="M267,237 V530 H551" fill="none" stroke="#3775d6" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="279" y="513" font-size="16" font-weight="400" style="fill:#3775d6" text-anchor="start">순수 문서만: 작성자 확인</text>
+<rect x="42" y="302" width="450" height="145" rx="14" fill="#f1ecff" stroke="#d3bfee"/>
+<text x="267.0" y="333" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">기본 흐름의 기록과 선택</text>
+<text x="267.0" y="360" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">대화 / 기존 작업 기록이 기본</text>
+<text x="267.0" y="384" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">JSON · run 폴더 · hash · snapshot 선택</text>
+<text x="267.0" y="408" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">기획 · QA 지시 · 문서 독립 승인 불필요</text>
+<rect x="42" y="637" width="450" height="107" rx="14" fill="#f1ecff" stroke="#d3bfee"/>
+<text x="267.0" y="668" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">Seed: 근거 있는 규칙 후보</text>
+<text x="267.0" y="695" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">사용자 채택은 작업 완료와 별도</text>
+<text x="267.0" y="719" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">공유된 active 규칙만 다음 작업에 적용</text>
+<path d="M782,584 V621 H267 V631" fill="none" stroke="#8c62c5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
+<rect x="557" y="637" width="450" height="107" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
+<text x="782.0" y="668" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">검사 유효 범위를 분리</text>
+<text x="782.0" y="695" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">일반 문서 변경은 코드/QA 유지</text>
+<text x="782.0" y="719" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">QA 절차 수정은 해당 시나리오 재실행</text>
+<rect x="1072" y="637" width="444" height="107" rx="14" fill="#edf4ff" stroke="#bad2f1"/>
+<text x="1294.0" y="668" font-size="20" font-weight="650" style="fill:#17233b" text-anchor="middle">docs_only 범위</text>
+<text x="1294.0" y="695" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">일반 prose 변경에만 적용</text>
+<text x="1294.0" y="719" font-size="16" font-weight="400" style="fill:#5b6d83" text-anchor="middle">SKILL/프롬프트 동작 지침은 behavior</text>
+<rect x="42" y="801" width="1474" height="114" rx="14" fill="#eee9fb" stroke="#dfd3f5"/>
+<text x="65" y="841" font-size="24" font-weight="750" style="fill:#17233b" text-anchor="start">권한 부족 즉시 중단 · 반복 실패 / 예산 소진은 합의한 임계값</text>
+<text x="65" y="879" font-size="19" font-weight="400" style="fill:#17233b" text-anchor="start">Master: 접근 변경 · 재계획 · 필요한 사용자 질문 · 보류 → 실제 해소 근거를 남기고 재개</text>
+<text x="42" y="961" font-size="18" font-weight="600" style="fill:#17233b" text-anchor="start">검수자 직접 수정 금지  ·  독립 QA는 자체 테스트와 별도  ·  v2 CLI 선택형 / v1 과거 엄격 검증 보존</text>
 </svg>

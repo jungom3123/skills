@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from open_workflow.__main__ import draft, write_json
+from open_workflow.__main__ import draft, draft_v1, write_json
 
 ROOT = Path(__file__).resolve().parents[1] / "examples"
 
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1] / "examples"
 def main():
     run_dir = ROOT / "completed-run"
     (run_dir / "evidence").mkdir(parents=True, exist_ok=True)
-    data = draft("RUN-fictional-demo")
+    data = draft_v1("RUN-fictional-demo")
     data["request"].update(purpose="가상 인사 CLI의 입력 검증", audience="샘플 독자",
                            scope=["이름을 받으면 인사", "빈 이름 거부"],
                            out_of_scope=["실제 AI 호출"], constraints=["가상 기록; 실제 프로젝트 승인 아님"])
@@ -73,6 +73,66 @@ def main():
                         "impact": "QA 실행 불가", "required_permission": "테스트 계정 접근",
                         "options": ["승인된 다른 테스트 계정", "사용자에게 권한 요청", "보류"],
                         "recommendation": "ask_user", "resume_gate": "qa"}}})
+    build_v2_examples()
+
+
+def build_v2_examples():
+    """Record examples are fictional; never assert this builder performed review or QA."""
+    for change_type, directory in (("behavior", "completed-run-v2"), ("docs_only", "docs-only-run-v2")):
+        run_dir = ROOT / directory
+        run_dir.mkdir(parents=True, exist_ok=True)
+        data = draft("RUN-fictional-" + change_type, change_type)
+        data["request"].update(purpose="FICTIONAL fixture demonstrating v2 " + change_type,
+            audience="Contract readers", scope=["Greeting behavior" if change_type == "behavior" else "Greeting documentation"],
+            constraints=["FICTIONAL records; no actual consent, review or QA execution"])
+        data["request"]["questions"][0]["answer"] = "FICTIONAL example answer"
+        for item in (data["request"]["approval"], data["acceptance"]):
+            item.update(approved=True, reference="FICTIONAL user consent for contract illustration only")
+        data["requirements"][0].update(statement="FICTIONAL greeting example", criteria=[
+            {"id": "AC-001", "description": "Nonempty input returns greeting" if change_type == "behavior" else "Documentation explains greeting and empty input"}])
+        data["tasks"][0].update(title="FICTIONAL implementation" if change_type == "behavior" else "FICTIONAL document correction", status="done")
+        observation = "FICTIONAL illustrative record, not evidence of actual agent execution"
+
+        def ev(eid, kind, actor, execution=None, **extra):
+            record = {"id": eid, "kind": kind, "collected_by": actor, "observation": observation, **extra}
+            if execution:
+                record["execution"] = execution
+            data["evidence"].append(record)
+
+        def execution(action, expected, actual):
+            return {"action": action, "expected": expected, "actual": actual, "outcome": "passed"}
+
+        if change_type == "behavior":
+            ev("EV-code", "code", "worker-1", git_ref="fictional-commit:greeting.py")
+            ev("EV-test", "test", "worker-1", execution("FICTIONAL python -m unittest", "2 tests pass", "FICTIONAL: 2 tests passed"))
+            data["tasks"][0]["evidence_ids"] = ["EV-code", "EV-test"]
+            ev("EV-review", "review", "code_reviewer-1")
+            data["reviews"] = [{"id": "REV-001", "gate": "build", "reviewer": "code_reviewer-1", "readonly": True,
+                "decision": "approved_with_minor", "spec_revision": 1, "implementation_revision": 1,
+                "evidence_ids": ["EV-review"], "summary": "FICTIONAL readonly review: clarify error comment without changing behavior",
+                "findings": [{"id": "FIND-001", "severity": "minor", "summary": "FICTIONAL comment wording correction"}]}]
+            ev("EV-minor-verification", "test", "worker-1", execution("FICTIONAL inspect comment diff and rerun unit tests", "Behavior unchanged; tests pass", "FICTIONAL: comment only, tests pass"))
+            data["finding_closures"] = [{"finding_id": "FIND-001", "author": "worker-1", "spec_revision": 1,
+                "implementation_revision": 1, "fix_summary": "FICTIONAL clarified comment; semantics preserved so implementation revision stays 1",
+                "verification_evidence_ids": ["EV-minor-verification"]}]
+            for number, scenario in enumerate(data["qa_scenarios"], 1):
+                eid = f"EV-qa-{number}"
+                action = "FICTIONAL greet('Ada')" if number == 1 else "FICTIONAL greet(' ')"
+                expected = "Hello, Ada" if number == 1 else "ValueError: name required"
+                ev(eid, "qa_log", "qa_executor-1", execution(action, expected, "FICTIONAL: " + expected))
+                scenario.update(steps=[action], expected=expected, result="passed", executor="qa_executor-1", evidence_ids=[eid])
+
+        # A file is optional; this example keeps one to demonstrate optional path+hash.
+        document = run_dir / "greeting.md"
+        document.write_text("# FICTIONAL greeting example\n\nA nonempty name returns Hello, name. Empty input raises ValueError.\n", encoding="utf-8", newline="\n")
+        ev("EV-doc", "document", "wiki_writer-1", path="greeting.md", sha256=hashlib.sha256(document.read_bytes()).hexdigest())
+        ev("EV-doc-verification", "document", "wiki_writer-1", execution("FICTIONAL read rendered document and check both input cases", "Both behaviors described accurately", "FICTIONAL: both cases described accurately"))
+        data["documentation"]["evidence_ids"] = ["EV-doc"]
+        data["documentation"]["verification"]["evidence_ids"] = ["EV-doc-verification"]
+        if change_type == "docs_only":
+            data["tasks"][0]["evidence_ids"] = ["EV-doc", "EV-doc-verification"]
+        data["seed"].update(status="no_change", summary="FICTIONAL example; no new rule adopted")
+        write_json(run_dir / "run.json", data)
 
 
 if __name__ == "__main__":

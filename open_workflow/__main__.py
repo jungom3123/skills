@@ -8,7 +8,7 @@ from .contracts import CONTRACTS, GATES, ROLES, schema
 from .validation import read_json, validate_message, validate_rule, validate_run
 
 
-def draft(run_id):
+def draft_v1(run_id):
     approval = {"approved": False, "actor": "user", "spec_revision": 1,
                 "artifact_revision": 1, "reference": ""}
     return {
@@ -36,15 +36,41 @@ def draft(run_id):
         "acceptance": dict(approval)}
 
 
+def draft(run_id, change_type="behavior"):
+    """Create a v2 draft; existing v1 records are never migrated implicitly."""
+    if type(change_type) is not str or change_type not in {"behavior", "docs_only"}:
+        raise ValueError("unsupported change type")
+    data = draft_v1(run_id)
+    data.pop("artifact_revision")
+    data.update(schema_version="2.0", change_type=change_type,
+                implementation_revision=1, docs_revision=1, finding_closures=[])
+    for approval in (data["request"]["approval"], data["acceptance"]):
+        approval.pop("artifact_revision")
+        approval.update(implementation_revision=1, docs_revision=1)
+    for scenario in data["qa_scenarios"]:
+        scenario.update(qa_revision=1, result_spec_revision=1,
+                        result_implementation_revision=1, result_qa_revision=1)
+    data["actors"] = [actor for actor in data["actors"] if actor["role"] not in
+                      {"plan_reviewer", "qa_reviewer", "docs_reviewer"}]
+    data["documentation"]["verification"] = {"spec_revision": 1, "docs_revision": 1, "evidence_ids": []}
+    if change_type == "docs_only":
+        data["qa_scenarios"] = []
+        data["tasks"][0].update(owner="wiki_writer-1", allowed_paths=["docs/"])
+        data["actors"] = [actor for actor in data["actors"] if actor["role"] not in
+                          {"worker", "code_reviewer", "qa_planner", "qa_executor"}]
+    return data
+
+
 def write_json(path, data):
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Validate open-workflow contracts and evidence")
+    parser = argparse.ArgumentParser(description="Create v2 runs and validate v2 or historical v1 contracts and evidence")
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Create a new unapproved run; never overwrite")
     init.add_argument("directory", type=Path)
+    init.add_argument("--change-type", choices=("behavior", "docs_only"), default="behavior")
     validate = commands.add_parser("validate", help="Check cumulative stage gates")
     validate.add_argument("file", type=Path)
     validate.add_argument("--gate", choices=GATES, default="complete")
@@ -57,7 +83,7 @@ def main(argv=None):
             # mkdir(exist_ok=False) is atomic and rejects existing directories and symlinks.
             args.directory.mkdir(parents=True, exist_ok=False)
             run_id = "RUN-" + (re.sub(r"[^A-Za-z0-9_-]", "-", args.directory.name) or "new")
-            write_json(args.directory / "run.json", draft(run_id))
+            write_json(args.directory / "run.json", draft(run_id, args.change_type))
             (args.directory / "evidence").mkdir()
             (args.directory / "request.md").write_text("# 사용자 요청\n\n목적, 질문과 답변, 승인 근거를 기록하세요.\n", encoding="utf-8")
             result = {"ok": True, "created": str(args.directory), "state": "intake_required"}

@@ -1,63 +1,63 @@
 ---
 name: open-workflow
-description: "Use open-workflow to manage a project through Master AI requirements dialogue, role-based TODO assignment, JSON handoffs, independent review and QA, and Seed learning. Use when the user asks for open-workflow or this coordinated project workflow; do not impose it on unrelated one-off questions."
+description: "Use open-workflow to manage a project through requirements dialogue, implementation and self tests, independent read-only code review, independent real QA, author documentation checks, and Seed learning. Conversation records are the default; JSON/CLI is optional. Use when the user asks for open-workflow or this coordinated workflow."
 ---
 
-# open-workflow
+# open-workflow — 0.4.0
 
-Act as Master for the user's current project. This skill bundles its prompts, templates and Python validator; it does not depend on the original clone location or a specific AI provider.
+Act as Master for the user's current project. This skill bundles prompts, templates and an optional Python validator; it does not depend on the clone location or a specific AI provider.
 
 ## Model assignments
 
-- Master (orchestrator): `gpt-6-astra`, reasoning effort `xhigh` (extra high).
+- Master: `gpt-6-astra`, reasoning effort `xhigh` (extra high).
 - Worker: `gpt-6.1-sol`, reasoning effort `high`.
-- Apply these settings explicitly through the AI host's model and reasoning controls before starting each role. When dispatching a Worker, pass `model: "gpt-6.1-sol"` and `reasoning_effort: "high"` (or the host's equivalent) rather than inheriting Master's settings. Keep other roles at the host's configured defaults unless the user specifies them.
-- The validator does not launch models, and a prompt cannot switch the current session's model. If the host cannot apply an assignment, report the limitation to the user before executing that role; do not silently substitute another model or effort.
+- Apply settings through the host's model/reasoning controls. Explicitly pass the Worker's settings when dispatching; keep other roles at host defaults unless the user specifies them.
+- Prompts and CLI cannot switch a session's model. If the host cannot apply an assignment, report the limitation before executing that role; do not silently substitute.
 
 ## Start in the right project
 
-- Treat the current task's working directory, or the user's explicitly named project, as the **target project**. The directory containing this `SKILL.md` is the **skill installation**, not the target project. Resolve all links below relative to this file.
-- Read the target project's existing instructions and check Git status/branch when it is a repository. Do not initialize Git, change remotes, publish, or rewrite `AGENTS.md` merely to use this skill.
-- Read [Master](prompts/master.md) and [common contract](prompts/common.md). Clarify the goal, users, scope, constraints, acceptance criteria, permissions and retry budget. Ask only unresolved material questions. Do not dispatch implementation while material questions remain. Reuse existing authorization for the same scope; silence is not approval.
-- If the user only asks for an explanation or a plan, keep the work at that level. Activating this skill does not expand the requested task.
+Treat the current task directory or the user's named project as the target. This skill's directory is the installation, not the target project. Resolve links relative to this file. Read project instructions and check Git status/branch. Do not initialize Git, change remotes or rewrite project instructions merely to activate the skill.
 
-## Keep each project's records separate
+Read [Master](prompts/master.md) and the [common contract](prompts/common.md). Establish the goal, scope, acceptance criteria, permissions and failure budget. Ask only unresolved material questions. Reuse existing authorization for the same scope; silence is not approval. A request for an explanation or plan does not authorize implementation.
 
-When implementation is authorized, create a fresh run **under the target project**, for example `.open-workflow/runs/<unique-run-id>/`. Inspect existing runs before creating one; resume the selected run when asked to continue. Do not overwrite an existing run or copy another project's approvals and evidence.
+## Default: a lightweight conversation record
 
-Use the bundled launcher by absolute path; keep the working directory in the target project. Python 3.10+ is required; no packages or API keys are needed by the validator.
+Use the existing conversation or task record. Keep the requirements summary, decisions, actual check results and open issues. There is no required run directory, JSON handoff, hash, snapshot or event log. Add files only when useful or requested. Keep project records and Seed proposals in the target project, outside the installed skill. Never copy another project's approvals or private context.
+
+The author may prepare a short plan, TODOs and executable QA scenarios. Independent plan review, QA-instruction approval and document approval are optional; they do not block the normal flow.
+
+## Implement and verify
+
+1. Implement the authorized requirements and run relevant self tests. Delegate only within the host's available permissions and explicitly assign ownership/allowed paths; agents must preserve others' edits.
+2. Have a separate read-only Code Reviewer inspect the current implementation, requirements and tests. Reviewers write only their own report, never target files or auto-fixes. Do not call self-review independent review.
+3. Classify each finding as `blocking` or `minor`. Minor means a semantics-preserving typo, format or comment correction. Changes to behavior, API, authentication, data, deployment, test expectations or agent instructions are blocking. The author fixes minor findings and records the correction and confirmation without another independent review. Blocking findings require author repair, appropriate tests and a fresh independent review.
+4. Have a separate QA Executor perform real user scenarios on the current implementation. UI means actual interaction and observation; CLI/API means actual commands/requests with expected versus actual results. Self tests do not replace independent QA. Failed scenarios remain open; repair code through code review and rerun affected QA. A procedure correction requires rerunning the affected scenario.
+5. The author updates relevant documentation, checks it against the delivered behavior and reports results, actual checks, remaining limits and open issues. Document-only edits do not invalidate code review or QA. Do not invent user acceptance or verification results.
+
+If independent code review or QA is unavailable, report the limitation and keep those checks open. Permission failure stops immediately. At the agreed repeated-failure or total budget threshold, stop automatic retries and ask Master to choose a new approach, replan, obtain genuinely missing permission or hold. Preserve the failure and resolution; a pause is not a pass. See [architecture](docs/architecture.md).
+
+## Document-only work
+
+An ordinary prose-only edit may use `docs_only`: the author checks and reports it without code review or QA. Changes to executable behavior, configuration or agent instructions—including this `SKILL.md` and role prompts—are behavior changes even if stored in Markdown. Do not classify them as docs-only to bypass verification.
+
+## Optional JSON/CLI
+
+Use structured records only when explicitly chosen. New runs use schema v2 and the same lighter rules; v1 records retain their strict historical validation and must not be silently reinterpreted. Read [protocol](docs/protocol.md) and [adoption](docs/adoption.md) before choosing CLI mode. Python 3.10+ and no external packages are needed.
 
 ```text
-python "<skill-directory>/scripts/workflow.py" init ".open-workflow/runs/<unique-run-id>"
+python "<skill-directory>/scripts/workflow.py" init ".open-workflow/runs/<unique-run-id>" --change-type behavior
 python "<skill-directory>/scripts/workflow.py" validate ".open-workflow/runs/<unique-run-id>/run.json" --gate intake
 python "<skill-directory>/scripts/workflow.py" next ".open-workflow/runs/<unique-run-id>/run.json"
 ```
 
-Replace `<skill-directory>` with the actual directory containing this file. Do not change directory into the skill to run these commands. A new draft is intentionally unapproved and fails `intake` until real conversation/approval records are supplied. Retain project-specific records locally; inspect the project's ignore rules before including any run data in a commit. Do not edit the installed skill as project output.
+Keep cwd in the target project; replace the placeholders. Existing runs must not be overwritten. A new draft does not prove requirements or checks are complete. Structural validation cannot prove identity, user consent, semantic correctness or actual tool execution.
 
-## Operate the workflow
+## Seed learning
 
-Read [architecture](docs/architecture.md) for gate conditions and [protocol](docs/protocol.md) before the first JSON handoff. Load only the relevant role prompt from [roles](prompts/README.md) for each assignment.
-
-1. Have Planner create REQ/AC identifiers, TODOs and QA scenarios. Each TODO names its owner, dependencies, allowed paths, outputs and evidence. User plan confirmation and an independent Plan Reviewer precede implementation.
-2. Use separate host agents/sessions for Worker and reviewers when available and permitted. Give reviewers read-only access to the artifacts under review; they write only separate review reports and never apply fixes, including small edits or auto-fix commands. Never relabel one agent's self-review as independent review. If independent execution is unavailable, report that limitation to Master and do not claim the independent gate passed.
-3. Agents exchange the JSON envelopes in the bundled schemas. Master remains the user's main conversation partner. Record actual messages and decisions in the run; the CLI does not dispatch agents or write event history for you.
-4. Follow `intake → plan → build → qa → docs → complete`. For every plan, build, QA-instruction and Wiki review, Master routes corrections to the responsible author. Repeat author revision and independent review until no unresolved correction remains and the reviewer approves the current version; submitting fixes alone is not approval. For `qa`, review executable instructions and then run real browser/CLI/API scenarios. Failed code checks or QA create repair TODOs and return through implementation, code review and QA. Update the relevant Wiki and review it against the actual result.
-5. Stop immediately on missing permissions. Stop automatic retries at the agreed repeated-failure or total budget threshold, and send Master the attempts, cause, evidence, impact and options. Master decides change of approach, replanning, a necessary user question or a hold. Record a real resolution before resuming. A paused correction loop is not approval; resume author revision and independent review after the block is resolved.
-6. Record evidence file hashes and current spec/artifact revisions. Run the matching cumulative validation gate. Structural validation cannot establish semantic correctness, actual identity or user consent; verify those against real tools, artifacts and conversation records. Report unfinished work honestly.
-
-## Reuse learning, not another project's private context
-
-After the work, have Seed follow [Seed policy](docs/seed-policy.md). Seed proposes narrow rules based on observed problems and evidence; Master checks scope/conflicts and the user's adoption makes a rule active.
-
-For another project, reuse only active rules the user has made available for that scope. Copy the selected rule snapshot into the new run, record its ID/version under `seed.applied_rules`, and explain why it applies. Do not scan unrelated projects, transfer private run data, or automatically activate a candidate. Keep proposals and learned rules outside the installed skill so later installations cannot overwrite them.
-
-Report delivered results, tested behavior, evidence and material limitations to the user. Apply the target project's own Git and publication instructions. The original open-workflow GitHub repository and Notion page are documentation references, not automatic publication destinations for new projects.
+Follow [Seed policy](docs/seed-policy.md). Propose narrow lessons from observed problems; Master checks scope/conflicts and user adoption makes a rule active. Reuse only active rules the user has made available for the target scope. Record the ID/version and why it applies in the conversation, or `seed.applied_rules` in optional JSON mode. Do not scan unrelated projects or activate candidates automatically. Apply project Git/publication rules; this repository's GitHub and Notion are not other projects' automatic destinations.
 
 ## Improve this workflow when requested
 
-Work in the workflow's source repository and keep the installed skill as the release target. Record the starting revision and baseline checks, reproduce a bounded set of actual failures, and get independent review of the REQ/AC/TODO/QA plan before implementing. Test both rejected inputs and legitimate inputs that must keep passing. A reproduction script that prints observations without assertions is not a QA pass.
+Use these same lightweight rules in the source repository: summarize the requirements and decisions, reproduce bounded failures, implement and self-test, obtain independent read-only code review and independent real QA, then author-check the documentation and report. No mandatory independent plan, QA-instruction or document approval loop is added for self-improvement. Test legitimate inputs as well as rejected ones; printed observations without asserted expectations are not a QA pass. Compare generated artifacts read-only before regenerating them. Keep fixture approvals fictional and real completion acceptance unset until actually received.
 
-Validate authoritative handoff JSON before recording a gate decision. Have a separate QA executor check the final result; compare generated artifacts read-only before regenerating them. Keep fixture approvals explicitly fictional and leave the real user's completion acceptance unset until received.
-
-When the user's request includes improving the installed workflow, verify the existing installation against its manifest, stage and validate the replacement, and retain a backup before refreshing it. Preserve local modifications for review rather than overwriting them. Propose Seed lessons separately from this release; do not activate them merely because the code fix passed.
+If the request includes refreshing the installed workflow, verify its manifest, install into a fresh staging destination, validate the staged copy, preserve a backup and refresh only within the user's authorized scope. Preserve unexplained local modifications. The installer does not overwrite an existing different installation; [adoption](docs/adoption.md) describes a safe staged refresh. Seed adoption remains separate from release success.

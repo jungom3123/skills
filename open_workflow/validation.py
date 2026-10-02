@@ -103,7 +103,10 @@ def validate_rule(data):
 
 
 def validate_message(data):
-    errors = shape(data, CONTRACTS["message"])
+    version = data.get("schema_version") if isinstance(data, dict) else None
+    if type(version) is not str or version not in {"1.0", "2.0"}:
+        return ["unsupported message schema_version"]
+    errors = shape(data, CONTRACTS["message-v2" if version == "2.0" else "message"])
     if errors:
         return errors
     routes = {
@@ -124,10 +127,25 @@ def validate_message(data):
         errors.append("message type is not authorized for this role route")
     if data["sender"]["actor_id"] == data["recipient"]["actor_id"]:
         errors.append("sender and recipient must be independent identities")
+    if version == "2.0":
+        if ("qa_scenario_id" in data) != ("qa_revision" in data):
+            errors.append("QA scenario and procedure revision must be supplied together")
+        if data["type"] == "qa_result" and "qa_revision" not in data:
+            errors.append("v2 QA result requires scenario and procedure revision")
+        if data["type"] == "review" and data["sender"]["role"] != "code_reviewer":
+            errors.append("v2 independent review route requires code_reviewer")
     return errors
 
 
 def validate_run(data, root, gate="complete"):
+    if gate not in GATES:
+        return ["unsupported gate"]
+    version = data.get("schema_version") if isinstance(data, dict) else None
+    if version == "2.0":
+        from .validation_v2 import validate_run_v2
+        return validate_run_v2(data, root, gate)
+    if version != "1.0":
+        return ["unsupported run schema_version"]
     errors = shape(data, CONTRACTS["run"])
     if errors:
         return errors

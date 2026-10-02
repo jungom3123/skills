@@ -85,6 +85,27 @@ class PortabilityTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout)["next_gate"], "intake")
 
+    def test_v2_modes_and_fixtures_work_outside_checkout(self):
+        install(self.target)
+        project = self.base / "외부 프로젝트 v2"
+        project.mkdir()
+        for change_type, fixture in (("behavior", "completed-run-v2"),
+                                     ("docs_only", "docs-only-run-v2")):
+            with self.subTest(change_type=change_type):
+                result = self.launch(project, "init", change_type,
+                                     "--change-type", change_type)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                data = json.loads((project / change_type / "run.json").read_text(encoding="utf-8"))
+                self.assertEqual(data["schema_version"], "2.0")
+                self.assertEqual(data["change_type"], change_type)
+                self.assertNotIn("artifact_revision", data)
+                shutil.copytree(ROOT / "examples" / fixture, project / fixture)
+                checked = self.launch(project, "validate", f"{fixture}/run.json", "--gate", "complete")
+                self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+                self.assertTrue(json.loads(checked.stdout)["ok"])
+        self.assertFalse((self.target / ".open-workflow").exists())
+        self.assertFalse((self.target / "open_workflow/__pycache__").exists())
+
     def test_reinstall_identical_is_noop(self):
         install(self.target)
         before = (self.target / "SKILL.md").stat().st_mtime_ns

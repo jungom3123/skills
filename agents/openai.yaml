@@ -1,4 +1,4 @@
 interface:
   display_name: "Open Workflow"
-  short_description: "Master 대화부터 TODO·독립 검수·QA·Seed까지 프로젝트 진행"
-  default_prompt: "Use $open-workflow to manage this project. 먼저 요구사항을 확인하고 역할별 TODO, 독립 검수와 QA, Seed 교훈까지 진행해 주세요."
+  short_description: "요구 정리·구현·독립 코드 검수·실제 QA·작성자 보고"
+  default_prompt: "Use $open-workflow to manage this project. 현재 대화에 요구·결정·검사·열린 문제를 기록하고, 구현·자체 검사, 독립 읽기 전용 코드 검수, 독립 실제 QA, 작성자 문서 확인·보고와 Seed 후보까지 진행해 주세요. JSON/CLI는 선택입니다."
