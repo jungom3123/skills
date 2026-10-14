@@ -87,7 +87,8 @@ def advance_phase(c):
         c.state['phase']=PHASES[PHASES.index(c.state['phase'])+1]
     return c.state['phase']
 
-def next_work(c):
+def next_work(c,host_child_capacity=None):
+    from .dispatch import slot_availability
     c.recover(); require(c.state.get('status')=='running','run not running')
     for t in list(c.state['tasks'].values()):
         if t.get('dispatch_state') in ('intent','spawned','interrupt_requested') or t['status'] in ('cancelled','failed','blocked'): continue
@@ -101,7 +102,7 @@ def next_work(c):
                 _reset_task(c,c.state['tasks'][t['task_id']])
                 c.state['decisions'].append({'replanned_task':t['task_id'],'reason':'upstream versions changed; not a content-quality failure'})
     for t in c.state['tasks'].values():
-        if t['status']=='running' and not t.get('dispatch_state'): return copy.deepcopy(t)
+        if t['status']=='running' and not t.get('dispatch_state') and slot_availability(c.state,t['role'],host_child_capacity)['allowed']: return copy.deepcopy(t)
     phase=c.state['phase']; proposals=[]
     def add(tid,role,kinds,refs=(),task=None,**details):
         proposals.append(dict(task_id=tid,role=role,output_types=kinds,input_refs=list(refs),details=dict(details,task=task or {})))
@@ -157,7 +158,7 @@ def next_work(c):
             add(f'FINAL-EDITOR-{i}','editor',['qa_report'],[ref],task={'review':'Final raw-text editorial coverage','anchors':anchors},source_slices=[{'ref':ref,'anchors':anchors}])
     elif phase=='publication': return {'operation':'publish','message':'Freeze accepted manuscript, render both formats, inspect every page, prepare final review.'}
     for p in proposals:
-        if p['task_id'] not in c.state['tasks']:
+        if p['task_id'] not in c.state['tasks'] and slot_availability(c.state,p['role'],host_child_capacity)['allowed']:
             return c.issue(**p)
     requests=[{'task_id':t['task_id'],'refs':t['request_refs']} for t in c.state['tasks'].values() if t['status']=='blocked' and t.get('request_refs')]
     if requests:return {'operation':'resolve_requests','requests':requests,'message':'Route to source owner; never fabricate missing context.'}

@@ -1,0 +1,29 @@
+{
+  "kind": "configuration_and_existing_run_update",
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "old_concurrency": {
+    "allow_unmanaged_child_delegation": false,
+    "includes_interview_research_writer_review_integration": true,
+    "max_active_runs_per_project": 1,
+    "max_active_subagents": 4,
+    "primary_coordination_thread_counts_as_subagent": false
+  },
+  "new_concurrency": {
+    "allow_unmanaged_child_delegation": false,
+    "includes_interview_research_writer_review_integration": true,
+    "max_active_runs_per_project": 1,
+    "max_active_subagents": 8,
+    "max_active_writers": 4,
+    "primary_coordination_thread_counts_as_subagent": false
+  },
+  "artifact_hashes_preserved": true,
+  "status_preserved": "blocked",
+  "project_codex_config": {
+    "agents": {
+      "max_concurrent_threads_per_session": 8
+    }
+  },
+  "actual_eight_agent_execution": "not_run",
+  "global_config_sha256": "e6ec740004b6b59d077ded59ca9751177c3a167d1e771d30fc8311eb240be583",
+  "global_agents_sha256": "59f0e0b6f1ee2babc028bc9053cfcedc8274f813c979fcb4008f2e9084314824"
+}

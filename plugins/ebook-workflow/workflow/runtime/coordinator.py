@@ -22,6 +22,9 @@ class Coordinator:
             # were persisted. Preserve the run and record the compatibility step.
             from .policy import baseline
             policy=baseline()
+            policy['policy_id']='POLICY-BASELINE-1.0'
+            policy['concurrency']['max_active_subagents']=4
+            policy['concurrency'].pop('max_active_writers',None)
             resources=policy['resources']
             require(resources['max_root_dispatched_task_attempts']==200 and resources['max_research_search_requests']==120 and resources['max_automatic_run_seconds']==14400,'legacy policy cannot be inferred from changed defaults')
             self.state['policy_snapshot']=policy;self.state['policy_hash']=digest(canonical(policy))
@@ -102,7 +105,7 @@ class Coordinator:
             safe_path(self.root,directory).mkdir(parents=True)
             task=dict(task_id=task_id,role=role,attempt_id=attempt,status='running',output_types=output_types,
                       input_refs=input_refs or [],submission_dir=directory,details=details or {},agent_id=None,
-                      role_version='1.0',policy_version='1.0',skill_version='1.0' if role in ('interview','research') else None)
+                      role_version='1.0',policy_version=self.state['policy_snapshot'].get('policy_id','1.0'),skill_version='1.0' if role in ('interview','research') else None)
             self.state['tasks'][task_id]=task
         return copy.deepcopy(task)
 

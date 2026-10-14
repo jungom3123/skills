@@ -8,8 +8,23 @@ from .budget import admit
 
 PLUGIN_ROOT=Path(__file__).resolve().parents[2]
 
-def prepare_dispatch(c,task_id,host_child_capacity=3):
-    require(type(host_child_capacity) is int and 1<=host_child_capacity<=4,'invalid host capacity')
+def slot_availability(state,role,host_child_capacity=None):
+    policy=state['policy_snapshot']['concurrency']
+    total=policy['max_active_subagents'];writers=policy.get('max_active_writers',4)
+    require(type(total) is int and 1<=total<=8,'invalid total subagent policy limit')
+    require(type(writers) is int and 1<=writers<=4,'invalid writer policy limit')
+    if host_child_capacity is not None:
+        require(type(host_child_capacity) is int and host_child_capacity>0,'invalid host capacity')
+    effective=min(total,host_child_capacity) if host_child_capacity is not None else total
+    active=[t for t in state['tasks'].values() if t.get('dispatch_state') in ('intent','spawned','interrupt_requested')]
+    active_writers=sum(t['role']=='writer' for t in active)
+    reason='no host slot available' if len(active)>=effective else ('no writer slot available' if role=='writer' and active_writers>=writers else None)
+    return {'allowed':reason is None,'reason':reason,'policy_total':total,'effective_total':effective,
+            'max_active_writers':writers,'active_total':len(active),'active_writers':active_writers,
+            'host_child_capacity':host_child_capacity}
+
+def prepare_dispatch(c,task_id,host_child_capacity=None):
+    require(type(host_child_capacity) is int and host_child_capacity>0,'verified host_child_capacity is required')
     with c.transaction('reserve host dispatch'):
         require(c.state['status']=='running','run not running')
         task=c.state['tasks'][task_id]
@@ -23,8 +38,8 @@ def prepare_dispatch(c,task_id,host_child_capacity=3):
             import json
             packet=json.loads(raw)
         else:
-            active=sum(t.get('dispatch_state') in ('intent','spawned','interrupt_requested') for t in c.state['tasks'].values())
-            require(active<min(4,host_child_capacity),'no host slot available')
+            slots=slot_availability(c.state,task['role'],host_child_capacity)
+            require(slots['allowed'],slots['reason'])
             elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(c.state['created_at'])).total_seconds()-c.state.get('paused_seconds',0)
             c.state['usage']['seconds']=max(elapsed,c.state['usage']['seconds'])
             admission=admit(c.state['usage'],{}, {'attempts':1},essential=task['role'] in ('editor','fact-checker','publisher','integrator'),policy=c.state['policy_snapshot']['resources'])
@@ -40,14 +55,16 @@ def prepare_dispatch(c,task_id,host_child_capacity=3):
                 for ref in task['input_refs']:
                     data=c.read(ref)
                     require(data.get('persona_id')==persona['persona_id'],'cross-persona input rejected')
+            task['policy_version']=c.state['policy_snapshot'].get('policy_id','1.0')
             packet=build_packet(c,task,common+'\n'+role)
             path=f"books/{c.state['brief']['book_id']}/context/{packet['packet_id']}.json"
             raw=canonical(packet); atomic_write(safe_path(c.root,path),raw)
-            task.update(dispatch_state='intent',lease_id=uid('LEASE'),packet_path=path,packet_hash=digest(raw),instruction_hash=packet['instruction_hash'],reserved_at=now())
+            task.update(dispatch_state='intent',lease_id=uid('LEASE'),packet_path=path,packet_hash=digest(raw),instruction_hash=packet['instruction_hash'],reserved_at=now(),dispatch_limits=slots,dispatch_policy_hash=c.state['policy_hash'])
             c.state['usage']['attempts']+=1
         return {'task_id':task_id,'lease_id':task['lease_id'],'packet':packet,'packet_path':str(c.root/task['packet_path']),
                 'packet_hash':task['packet_hash'],'spawn':{'task_name':task_id.lower().replace('-','_'),'fork_turns':'none'},
-                'host_call_required':'collaboration.spawn_agent','host_capacity':host_child_capacity}
+                'host_call_required':'collaboration.spawn_agent','host_capacity':host_child_capacity,
+                'dispatch_limits':task.get('dispatch_limits')}
 
 def record_spawn(c,task_id,agent_id):
     require(isinstance(agent_id,str) and agent_id,'agent id required')

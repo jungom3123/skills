@@ -1,8 +1,9 @@
 {
   "schema_version": "1.0",
-  "policy_id": "POLICY-BASELINE-1.0",
+  "policy_id": "POLICY-BASELINE-1.1",
   "concurrency": {
-    "max_active_subagents": 4,
+    "max_active_subagents": 8,
+    "max_active_writers": 4,
     "max_active_runs_per_project": 1,
     "allow_unmanaged_child_delegation": false,
     "includes_interview_research_writer_review_integration": true,

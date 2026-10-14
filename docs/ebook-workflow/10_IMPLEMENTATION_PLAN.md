@@ -16,7 +16,7 @@
 
 - 필수 입력은 `audience`, `topic`, `goal`, `length` 네 개이며 분량 값·단위를 분리한다. 기본 언어 한국어, 글자/단어 목표 허용 범위 ±10%.
 - 매 책 정확히 10개의 독립 가상 인터뷰. 전용 Skill은 Interview와 Research Asset 두 개뿐이다.
-- 제품의 동시 Subagent 상한 4, 프로젝트당 활성 제작 실행 1. 현재 호스트는 부모 포함 4슬롯이므로 자식 최대 3.
+- 2026-10-15 변경: 제품의 동시 Subagent 상한 8, Writer 상한 4, 프로젝트당 활성 제작 실행 1. 프로젝트 Codex 설정은 자식 8개이며 실행 중 호스트 가용량이 더 작으면 그 값을 따른다.
 - 부모 대화 기본 상속 없음. 최신 유효 요약과 명시된 관계만 전달. 강한 의존성은 병렬 실행보다 우선한다.
 - 요약 목표/상한 350/600토큰, Writer 패킷 목표/상한 6,000/8,000토큰. 필수 조건의 조용한 잘라내기 금지.
 - 같은 원인 품질 실패 3회, 논리 작업 품질 시도 총 6회, 일시적 기술 오류 시도 최대 5회. 영구 인증/권한 오류 재시도 금지.
@@ -138,7 +138,7 @@
 
 인터페이스: `ready_tasks(tasks: list[TaskSpec], snapshot: RunSnapshot) -> list[TaskSpec]`, `reserve(task: TaskSpec, host: HostCapabilities) -> TaskLease`, `admit(usage: UsageEstimate, inflight: UsageEstimate, proposed: UsageEstimate) -> Admission`, `decide_retry(history: list[QAReport], failure: QAReport) -> RetryDecision`.
 
-- [ ] 순차/분기/DAG 순환/미완성 요약/약한 planned 관계의 실패 시험 작성. root 제외 최대 4, host child cap 3일 때 3 적용.
+- [ ] 순차/분기/DAG 순환/미완성 요약/약한 planned 관계의 실패 시험 작성. root 제외 전체 최대 8, Writer 최대 4. host child cap 3일 때는 3 적용.
 - [ ] 원인 서명 동일 실패 3회, 번갈아 실패 총 6회, 기술 시도 5회, 영구 오류 1회 종료의 경계 시험 작성.
 - [ ] 79%/80%/100%와 inflight+QA 20% 예약 시험. 작업·검색·시간 카운터의 관측 수준과 금액 unknown을 별개 저장.
 - [ ] 준비 조건과 슬롯 lease 구현. 중단 요청만으로 자리를 반환하지 않고 호스트 종료 확인을 요구. 검색 카운터는 확인 가능한 도구 로그/배정 요청만 enforced로 표시.

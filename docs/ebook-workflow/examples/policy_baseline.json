@@ -2,14 +2,15 @@
   "schema_version": "1.0",
   "example_only": true,
   "not_runtime_configuration": true,
-  "policy_id": "POLICY-BASELINE-1.0",
+  "policy_id": "POLICY-BASELINE-1.1",
   "description": "사용자 결정과 위임된 초기 기본값을 설명한다. Codex의 실제 설정 키가 아니다.",
   "concurrency": {
-    "max_active_subagents": 4,
+    "max_active_subagents": 8,
     "max_active_runs_per_project": 1,
     "allow_unmanaged_child_delegation": false,
     "includes_interview_research_writer_review_integration": true,
-    "primary_coordination_thread_counts_as_subagent": false
+    "primary_coordination_thread_counts_as_subagent": false,
+    "max_active_writers": 4
   },
   "interview": {
     "persona_count": 10,

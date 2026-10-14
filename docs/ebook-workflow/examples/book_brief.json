@@ -20,14 +20,15 @@
     "docx",
     "pdf"
   ],
-  "policy_ref": "POLICY-BASELINE-1.0",
+  "policy_ref": "POLICY-BASELINE-1.1",
   "applied_defaults": {
     "persona_count": 10,
-    "max_concurrent_subagents": 4,
+    "max_concurrent_subagents": 8,
     "human_review": "final_with_exception_escalation",
     "style": "구체적인 예시와 실습을 사용하되 효과를 근거 없이 단정하지 않는다.",
     "images": "only_when_needed",
-    "target_chapter_count": 5
+    "target_chapter_count": 5,
+    "max_concurrent_writers": 4
   },
   "assumptions": [
     {

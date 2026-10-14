@@ -33,8 +33,8 @@ def execute(command,root,data):
     c.recover()
     if command in ('pause','resume'): return c.set_status('paused' if command=='pause' else 'running',data.get('reason','user request'))
     if command=='issue': return c.issue(**data)
-    if command=='next': return next_work(c)
-    if command=='dispatch': return prepare_dispatch(c,data['task_id'],data.get('host_child_capacity',3))
+    if command=='next': return next_work(c,data.get('host_child_capacity'))
+    if command=='dispatch': return prepare_dispatch(c,data['task_id'],data.get('host_child_capacity'))
     if command=='record-spawn': record_spawn(c,data['task_id'],data['agent_id']); return {'recorded':True}
     if command=='record-terminal': record_terminal(c,data['agent_id'],data['status'],data['evidence']); return {'recorded':True}
     if command=='reconcile': reconcile_dispatch(c,data['task_id'],data['evidence']);return {'reconciled':True}

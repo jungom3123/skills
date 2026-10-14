@@ -33,6 +33,10 @@ python 'scripts/ebook_workflow.py' next --project-root 'C:/Books/my-book'
 
 ## 진행과 재개
 
+동시 실행 정책은 **전체 Subagent 최대 8개·Writer 최대 4개**이며 주 Orchestrator는 제외한다. 예를 들어 Writer 4개+다른 역할 4개 또는 비Writer 8개를 허용한다. 실제 동시 수는 호스트의 자식 가용량이 더 작으면 그 한도로 제한한다. Writer 상한과 호스트 상한을 모두 검사하며, 예약과 중단 확인 전 작업도 센다.
+
+개발 프로젝트의 `.codex/config.toml`은 `agents.max_concurrent_threads_per_session=8`을 지정한다. 다른 책 제작 프로젝트에서는 해당 호스트 설정을 별도로 확인한다. 실행 중인 채팅의 슬롯이나 스레드 생성 오류가 이 파일 변경으로 즉시 해소된다고 가정하지 않는다. 전역 권한·모델 설정은 변경하지 않는다.
+
 주 Agent가 `next` → `dispatch` → 실제 호스트 spawn → `record-spawn` → 실제 완료 관측 → `record-terminal` → `submit` 순서로 진행한다. Python CLI 자체가 Agent를 실행하지 않는다. 단계 전환은 `advance`가 검증한다. 모든 payload는 JSON 파일이나 stdin으로 전달하며 명령 문자열에 원고를 끼워 넣지 않는다.
 
 새 Codex 세션은 제작 폴더의 journal로 복구한다. `status`에서 phase, tasks, failures, decisions를 확인한다. 배정 직후 세션이 중단됐다면 호스트 목록을 확인하고 기존 Agent를 연결한다. spawn 자체가 일어나지 않았음이 확인된 경우에만 `reconcile`로 intent를 해제한다. 시간 초과만으로 살아 있는 Agent의 슬롯을 재사용하지 않는다.

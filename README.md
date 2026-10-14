@@ -8,7 +8,7 @@
 - [요구사항 및 수용 시험](docs/ebook-workflow/11_ACCEPTANCE_MATRIX.json)
 - [원본 PRD](docs/ebook-workflow/01_PRD.md)
 
-현재 버전은 `0.1.0`이다. 프로그램 시험과 실제 일부 Agent 실행을 검증했으며, **호스트의 새 Agent 생성 한도와 DOCX 렌더 실행 정책 때문에 최종 제품 수용은 미완료**다. 실제 책 3종의 출판 완료를 주장하지 않는다.
+현재 버전은 `0.1.1`이다. 동시 실행 상한은 **전체 Subagent 8개·Writer 4개**이고 주 Orchestrator는 제외한다. 실제 가용 슬롯이 더 적으면 호스트 한도를 따른다. 이전 실제 시험에서 확인된 새 Agent 생성 한도와 DOCX 렌더 차단이 해소됐다고 주장하지 않으며, 최종 제품 수용과 실제 책 3종 출판은 미완료다.
 
 전용 Skill은 Interview와 Research Asset 두 개다. 나머지 역할은 버전이 있는 지침과 프로그램 검증으로 관리한다. 새 서버·계정·원격 상태 저장소를 요구하지 않는다.
 

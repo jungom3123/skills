@@ -26,5 +26,8 @@ def package(source,destination):
     return destination
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--source',default='plugins/ebook-workflow');parser.add_argument('--output',default='dist/ebook-workflow-0.1.0.zip')
-    args=parser.parse_args(); print(package(args.source,args.output))
+    parser=argparse.ArgumentParser();parser.add_argument('--source',default='plugins/ebook-workflow');parser.add_argument('--output')
+    args=parser.parse_args()
+    manifest=json.loads((Path(args.source)/'plugin.json').read_text(encoding='utf-8'))
+    output=args.output or f"dist/{manifest['name']}-{manifest['version']}.zip"
+    print(package(args.source,output))

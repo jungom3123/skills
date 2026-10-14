@@ -43,6 +43,7 @@ class StorageTests(unittest.TestCase):
         c=Coordinator(self.root);state=c.recover()
         self.assertEqual(state['run_id'],original)
         self.assertEqual(state['policy_snapshot']['resources']['max_root_dispatched_task_attempts'],200)
+        self.assertEqual(state['policy_snapshot']['concurrency']['max_active_subagents'],4)
         self.assertTrue(any(d.get('migration')=='legacy_v1_policy_snapshot' for d in state['decisions']))
     def test_old_attempt_and_cancelled_task_are_not_accepted(self):
         task=self.task(); m=submit(self.c,task)

@@ -7,8 +7,8 @@
   "source": "05_QUALITY_AND_ACCEPTANCE.md",
   "total": 48,
   "summary": {
-    "not_run": 22,
-    "passed": 24,
+    "not_run": 23,
+    "passed": 23,
     "blocked": 2
   },
   "rules": [
@@ -246,8 +246,8 @@
     },
     {
       "id": "AT-09",
-      "condition": "10개 실행 가능한 작업 배정",
-      "expected_result": "실제 Subagent 동시 수가 어떤 시점에도 4 이하",
+      "condition": "Writer 5개와 기타 역할 5개가 실행 가능한 상태",
+      "expected_result": "전체 Subagent 동시 수는 8 이하, Writer는 4 이하. Writer 포화 시 준비된 다른 역할 배정.",
       "requirements": [
         "FR-04",
         "FR-05"
@@ -262,26 +262,48 @@
         "automated",
         "live_host"
       ],
-      "status": "passed",
-      "reason": "자동 슬롯 경계 검사와 실제 23개 worker 실행에서 최대 동시 product worker 2개(별도 조정 Agent 포함 자식 3개)로 상한 이내 운영.",
+      "status": "not_run",
+      "reason": "새 8/4 경계·스케줄러 자동 시험 통과. 현재 호스트에서 실제 모델 8개 동시 실행은 미실행이며 이전 4개 정책 결과를 대체 증거로 사용하지 않음.",
       "evidence": [
         {
           "kind": "automated",
+          "report": "evidence/concurrency-8-writer-4-tests.json",
           "tests": [
-            "tests.integration.test_dispatch.DispatchTests.test_capacity_and_terminal_confirmation"
-          ],
-          "reports": [
-            "evidence/automated-tests.json",
-            "evidence/automated-fast-tests.json"
+            "tests.integration.test_dispatch.DispatchTests.test_eight_total_slots_with_only_four_writers",
+            "tests.integration.test_dispatch.DispatchTests.test_saturated_writer_quota_does_not_block_ready_editor",
+            "tests.integration.test_dispatch.DispatchTests.test_larger_host_does_not_expand_eight_slot_policy",
+            "tests.integration.test_dispatch.DispatchTests.test_unbound_intent_reserves_writer_slot_and_retries_are_idempotent"
           ]
         },
         {
-          "kind": "live_host",
-          "report": "evidence/live-validation-summary.json"
+          "kind": "configuration",
+          "report": "evidence/concurrency-config-update.json"
         }
       ],
       "environment_limitation": null,
-      "automated_status": "passed"
+      "automated_status": "passed",
+      "previous_version_result": {
+        "condition": "10개 실행 가능한 작업 배정",
+        "expected_result": "실제 Subagent 동시 수가 어떤 시점에도 4 이하",
+        "status": "passed",
+        "reason": "자동 슬롯 경계 검사와 실제 23개 worker 실행에서 최대 동시 product worker 2개(별도 조정 Agent 포함 자식 3개)로 상한 이내 운영.",
+        "evidence": [
+          {
+            "kind": "automated",
+            "tests": [
+              "tests.integration.test_dispatch.DispatchTests.test_capacity_and_terminal_confirmation"
+            ],
+            "reports": [
+              "evidence/automated-tests.json",
+              "evidence/automated-fast-tests.json"
+            ]
+          },
+          {
+            "kind": "live_host",
+            "report": "evidence/live-validation-summary.json"
+          }
+        ]
+      }
     },
     {
       "id": "AT-10",
@@ -1335,5 +1357,15 @@
     }
   ],
   "updated_at": "2026-10-14T15:40:06.138275+00:00",
-  "automated_unique_tests_passed": 59
+  "automated_unique_tests_passed": 65,
+  "current_concurrency": {
+    "max_active_subagents": 8,
+    "max_active_writers": 4,
+    "primary_orchestrator_excluded": true
+  },
+  "current_concurrency_verification": {
+    "automated": "passed",
+    "live_eight_agents": "not_run",
+    "report": "evidence/concurrency-8-writer-4-tests.json"
+  }
 }

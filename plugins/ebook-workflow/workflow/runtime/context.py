@@ -59,7 +59,7 @@ def build_packet(c,task,role_text):
     packet={'schema_version':'1.0','packet_id':uid('PACKET'),'recipient_task':task['task_id'],'recipient_role':task['role'],
             'project_root':str(c.root),
             'run_id':c.state['run_id'],'attempt_id':task['attempt_id'],
-            'book_id':c.state['brief']['book_id'],'policy_version':'1.0','input_snapshot':task['input_refs'],
+            'book_id':c.state['brief']['book_id'],'policy_version':task['policy_version'],'input_snapshot':task['input_refs'],
             'instructions':role_text,'instruction_hash':digest(role_text.encode()),
             'book_core_slice':{k:c.state['brief'][k] for k in ('audience','topic','goal','book_type','language','length')},
             'task':details.get('task',{}),'selected_handoffs':selected,'source_slices':source_slices,

@@ -4,9 +4,9 @@
 
 1. 사용자가 지정한 책 제작 폴더에서 기존 지침을 확인한다. 개발 플러그인 폴더와 책 제작 폴더를 분리한다. `scripts/ebook_workflow.py preflight --project-root <폴더>`를 실행하고 실제 host child capacity, fork_turns none, 렌더 도구를 확인한다. 권한 설정은 변경하지 않는다.
 2. audience/topic/goal/length 네 입력을 JSON 파일로 받아 `start --payload <입력파일>`을 실행한다. 다른 선택은 기본값과 결정 기록을 사용한다. 실제 저자 경험은 제공 자료가 없으면 귀속하지 않는다.
-3. `next`로 준비된 작업을 받는다. `dispatch --payload <task_id 및 host_child_capacity JSON>`로 슬롯과 패킷을 예약한다. 반환된 packet_path와 packet_hash를 확인한다. 이 프로세스가 호스트 호출을 대신하지 않는다.
+3. `next`로 준비된 작업을 받는다. 실제 확인한 `host_child_capacity`를 next와 dispatch의 JSON에 전달한다. dispatch에서는 이를 생략할 수 없고 설정값 8을 실제 가용량이라고 추정하지 않는다. `dispatch --payload <task_id 및 host_child_capacity JSON>`로 슬롯과 패킷을 예약하고 packet_path와 packet_hash를 확인한다. 이 프로세스가 호스트 호출을 대신하지 않는다.
 4. 실제 `collaboration.spawn_agent`를 `fork_turns: none`으로 호출한다. 전달 문구에 패킷 경로, 제작 루트, 패키지 경로, 지정 시도 디렉터리만 포함한다. child는 패킷의 역할 지침·허용 입력만 읽고 결과와 manifest만 쓴다. 부모 대화·다른 페르소나 답변을 복사하지 않는다. Agent ID를 `record-spawn`에 기록한다. 호출 성공 후 기록이 중단되면 host 목록을 대조하고 기존 ID를 연결한다. 새로 중복 배정하지 않는다.
-5. 독립 작업만 빈 슬롯에 추가한다. 이 환경은 부모 포함 4슬롯이므로 자식 상한 3이다. 10개 인터뷰는 자기 카드별 질문→답변→후속질문→추가답변의 독립 배정으로 진행한다. 네 단계 모두 다른 실제 Agent ID를 기록한다. 자식 재위임은 금지한다.
+5. 독립 작업만 빈 슬롯에 추가한다. 전체 Subagent는 최대 8개, 그중 Writer는 최대 4개다. 주 Orchestrator는 제외하며 다른 역할은 남은 전체 슬롯을 사용할 수 있다. 호스트의 실제 자식 가용량이 더 작으면 그 한도를 따른다. Writer가 4개로 찼어도 준비된 Editor·Research 등을 배정할 수 있다. intent 예약도 슬롯에 포함하고 실제 종료/미생성 확인 전에는 반환하지 않는다. 10개 인터뷰는 자기 카드별 질문→답변→후속질문→추가답변의 독립 배정으로 진행한다. 네 단계 모두 다른 실제 Agent ID를 기록한다. 자식 재위임은 금지한다.
 6. host 완료를 확인해 `record-terminal`을 기록하고 `submit --payload <manifest>`로 제출을 검증·등록한다. 자기 완료 선언만으로 공식 채택하지 않는다. QA 실패는 `fail`에 rule_id,target_id,root_cause_category,kind를 전달한다. 수정 필요 부분만 원 역할에 재배정한다. 영구 권한/인증/지원 불가 오류는 반복하지 않는다.
 7. `next`가 advance_or_wait를 반환하면 실행 중 작업을 기다리거나 `advance`로 다음 단계의 필수 게이트를 검사한다. 게이트 오류를 수동 상태 변경으로 우회하지 않는다. 조사 자료·의견·허구를 구분하고 high-risk 미검증 사실을 후속 장의 확정 전제로 사용하지 않는다.
 8. 요약은 직접 관계의 필드만 받고, 원문이 필요하면 `request-context`로 구간과 이유를 기록한다. 요약으로 사실을 검증하지 않는다. 입력 버전이 바뀌면 `impact`로 영향 범위와 판단 근거를 남긴다. 오래된 결과는 채택하지 않는다.
