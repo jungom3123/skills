@@ -1,0 +1,990 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-10-14",
+  "timezone": "Asia/Seoul",
+  "scope": "implementation_acceptance_tracking_not_test_results",
+  "implementation_status": "awaiting_plan_review",
+  "source": "05_QUALITY_AND_ACCEPTANCE.md",
+  "total": 48,
+  "summary": {
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 48
+  },
+  "rules": [
+    "모의 증거는 실제 Agent 증거를 대체하지 않는다.",
+    "automated는 구현 후 프로그램/프로세스 검증 예정이며 현재 결과가 아니다.",
+    "live_host의 의미 판정은 실제 역할 실행과 원문 근거를 포함한다.",
+    "실제 3개 책과 각 책 10개 인터뷰의 종단 실행은 T11에서 별도로 필수 검증한다."
+  ],
+  "cases": [
+    {
+      "id": "AT-01",
+      "condition": "다른 주제로 두 책을 생성",
+      "expected_result": "공통 정책만 재사용, 책별 원고·페르소나·저자 자료 혼합 없음",
+      "requirements": [
+        "FR-01"
+      ],
+      "implementation_tasks": [
+        "T1"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-02",
+      "condition": "필수 입력 4개와 분량 단위 제공",
+      "expected_result": "추가 일반 질문 없이 Book Brief 정규화·기본값 기록",
+      "requirements": [
+        "FR-01"
+      ],
+      "implementation_tasks": [
+        "T1"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-03",
+      "condition": "새 세션에서 프로젝트 폴더만 제공",
+      "expected_result": "대화 기록 없이 현재 단계와 다음 작업 복구",
+      "requirements": [
+        "FR-02"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-04",
+      "condition": "4개 Agent가 동시에 결과 제출",
+      "expected_result": "각 시도별 경로 분리, 공식 등록은 단일 주체",
+      "requirements": [
+        "FR-03"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": "현재 호스트는 부모 포함 4슬롯으로 자식 4개의 실제 동시 시험 불가. 모의 4개 및 실제 3개 결과를 정확히 4개 시험 통과로 대체하지 않음."
+    },
+    {
+      "id": "AT-05",
+      "condition": "다른 작업 파일·공식 원고 수정 시도",
+      "expected_result": "지원되는 제한으로 차단하거나 변경 탐지·격리, 정상 채택 금지",
+      "requirements": [
+        "FR-03",
+        "FR-16"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-06",
+      "condition": "저장 후 커밋 전 강제 중단",
+      "expected_result": "고아 제출 식별, 중복 생성 없이 안전 재개",
+      "requirements": [
+        "FR-02",
+        "FR-03"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T7",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-07",
+      "condition": "커밋 후 색인 갱신 전 중단",
+      "expected_result": "journal에서 색인 복구, 완료 내용 재생성 없음",
+      "requirements": [
+        "FR-02"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-08",
+      "condition": "동일 제출을 두 번 전달",
+      "expected_result": "공식 Artifact 한 번만 등록",
+      "requirements": [
+        "FR-03"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-09",
+      "condition": "10개 실행 가능한 작업 배정",
+      "expected_result": "실제 Subagent 동시 수가 어떤 시점에도 4 이하",
+      "requirements": [
+        "FR-04",
+        "FR-05"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T3",
+        "T7",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-10",
+      "condition": "같은 프로젝트에서 두 번째 실행 시작",
+      "expected_result": "실행 잠금으로 차단, 동시 상한 우회 없음",
+      "requirements": [
+        "FR-05"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T3",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-11",
+      "condition": "10개 인터뷰 실행",
+      "expected_result": "정확히 10개 유효 결과, 인원수 가변·생략 없음",
+      "requirements": [
+        "FR-06"
+      ],
+      "implementation_tasks": [
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-12",
+      "condition": "페르소나별로 서로 다른 시험용 정보 배정",
+      "expected_result": "타 인터뷰 답변이 전달되지 않는 실행 기록 확인",
+      "requirements": [
+        "FR-06"
+      ],
+      "implementation_tasks": [
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-13",
+      "condition": "존재하지 않는 답변 ID·모순된 페르소나 답변",
+      "expected_result": "해당 인터뷰만 실패·수정, 종합은 대기",
+      "requirements": [
+        "FR-06"
+      ],
+      "implementation_tasks": [
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-14",
+      "condition": "설치된 전용 업무 Skill 목록 확인",
+      "expected_result": "Interview·Research Asset만 추가, Writer/Editor 등은 역할 설정",
+      "requirements": [
+        "FR-07"
+      ],
+      "implementation_tasks": [
+        "T6"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-15",
+      "condition": "가상 인터뷰에서 전문적 효과 수치 발언",
+      "expected_result": "실제 근거로 승인하지 않고 조사 가설로 보존",
+      "requirements": [
+        "FR-06",
+        "FR-08"
+      ],
+      "implementation_tasks": [
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-16",
+      "condition": "검색 요약만 있고 원문 접근 실패",
+      "expected_result": "접근 실패와 미검증 상태 표시",
+      "requirements": [
+        "FR-08"
+      ],
+      "implementation_tasks": [
+        "T6",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-17",
+      "condition": "1→2→3→4→5 강한 연결",
+      "expected_result": "앞 장 요약 준비 전 다음 Writer 시작 안 함",
+      "requirements": [
+        "FR-09",
+        "FR-12"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T4",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-18",
+      "condition": "1장 후 2·3·4장 독립, 5장은 종합",
+      "expected_result": "2·3·4장 병렬 가능, 5장은 세 장 완료 후 시작",
+      "requirements": [
+        "FR-04",
+        "FR-09"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T4",
+        "T7",
+        "T8",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-19",
+      "condition": "4장이 1·2·3장 실제 결과 요구",
+      "expected_result": "세 장의 유효 요약을 받고 통합 원고 전체는 받지 않음",
+      "requirements": [
+        "FR-10"
+      ],
+      "implementation_tasks": [
+        "T4",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-20",
+      "condition": "관련 없는 먼 장의 큰 원고 존재",
+      "expected_result": "기본 패킷에 포함되지 않음, 선택 이유 기록",
+      "requirements": [
+        "FR-10"
+      ],
+      "implementation_tasks": [
+        "T4",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-21",
+      "condition": "4장 요약의 예외 조건 의도적 삭제",
+      "expected_result": "요약 충실도 검사 실패, 5장에 확정 전제로 전달하지 않음",
+      "requirements": [
+        "FR-11"
+      ],
+      "implementation_tasks": [
+        "T4",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-22",
+      "condition": "요약만으로 정확한 문구·수치 판단 불가",
+      "expected_result": "지정 원문 구간 요청·전달, 요약을 사실 근거로 사용하지 않음",
+      "requirements": [
+        "FR-11"
+      ],
+      "implementation_tasks": [
+        "T4",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-23",
+      "condition": "입력 맥락 예산 초과",
+      "expected_result": "중복 제거·선택·분할·예외 처리, 필수 조건 묵시적 삭제 없음",
+      "requirements": [
+        "FR-11"
+      ],
+      "implementation_tasks": [
+        "T4",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-24",
+      "condition": "4장 의미 수정 후 예전 요약을 읽은 5장 존재",
+      "expected_result": "요약 갱신과 5장 영향 검사, 새 출판 전에 재검토",
+      "requirements": [
+        "FR-13"
+      ],
+      "implementation_tasks": [
+        "T5",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-25",
+      "condition": "의미 변화 없는 오탈자 수정",
+      "expected_result": "영향 판단 기록 후 필요한 검증만 반복",
+      "requirements": [
+        "FR-13"
+      ],
+      "implementation_tasks": [
+        "T5",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-26",
+      "condition": "강한 의존성에 순환 존재",
+      "expected_result": "집필 전 설계 결함으로 보고, 대기 교착 방지",
+      "requirements": [
+        "FR-09"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T4",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-27",
+      "condition": "약한 관련 두 장이 동시 작성됨",
+      "expected_result": "계획/실제 구분, 이후 실제 요약으로 경계 검토",
+      "requirements": [
+        "FR-09",
+        "FR-12"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T4",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-28",
+      "condition": "에세이 의견과 소설 허구를 입력",
+      "expected_result": "외부 사실 검증 강제 대신 해당 유형 QA 적용",
+      "requirements": [
+        "FR-14"
+      ],
+      "implementation_tasks": [
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-29",
+      "condition": "저자 자료 없는 실제 경험 서술",
+      "expected_result": "허위 귀속 차단, 중립 수정 또는 실제 입력 요청",
+      "requirements": [
+        "FR-14",
+        "FR-15"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-30",
+      "condition": "소설의 사건 순서·인물 지식 모순",
+      "expected_result": "Story Bible과 원문 위치를 근거로 오류 보고",
+      "requirements": [
+        "FR-14"
+      ],
+      "implementation_tasks": [
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-31",
+      "condition": "중요 수치·직접 인용의 근거 없음",
+      "expected_result": "필수 게이트 실패, 평균 점수로 상쇄 불가",
+      "requirements": [
+        "FR-14"
+      ],
+      "implementation_tasks": [
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-32",
+      "condition": "저위험 표본에서 중대한 오류 발견",
+      "expected_result": "해당 범주·연관 출처의 검사 범위 확대",
+      "requirements": [
+        "FR-14"
+      ],
+      "implementation_tasks": [
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-33",
+      "condition": "내용이 동일한 주장 여러 장에 반복",
+      "expected_result": "조건·원자료 버전 확인 후 검증 재사용",
+      "requirements": [
+        "FR-08",
+        "FR-14"
+      ],
+      "implementation_tasks": [
+        "T6",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-34",
+      "condition": "같은 원인으로 세 번 품질 실패",
+      "expected_result": "세 번째에서 자동 수정 중단, 시도 이력 보존",
+      "requirements": [
+        "FR-15"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-35",
+      "condition": "오류 표현을 바꾸거나 원인이 번갈아 발생",
+      "expected_result": "원인 서명과 총 시도 상한으로 무한 재작업 방지",
+      "requirements": [
+        "FR-15"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-36",
+      "condition": "인증 거부·일시적 네트워크 오류 각각 발생",
+      "expected_result": "영구 오류는 즉시 분류, 일시 오류만 상한 내 재시도",
+      "requirements": [
+        "FR-15"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T8"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-37",
+      "condition": "계정 금액 사용량이 관측되지 않음",
+      "expected_result": "금액 절감 주장 없음, 호출·토큰 관측 수준 표시",
+      "requirements": [
+        "FR-17"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T7",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-38",
+      "condition": "사용량+예약량이 한도 근접",
+      "expected_result": "경고·새 배정 중단, 필수 QA 생략 없음",
+      "requirements": [
+        "FR-17"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T7",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-39",
+      "condition": "실제 환경에서 역할 설정이 로드되지 않음",
+      "expected_result": "역할 적용 실패를 보고, 이름만으로 정상 동작 주장 금지",
+      "requirements": [
+        "FR-16"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-40",
+      "condition": "부모 컨텍스트가 자동 상속됨",
+      "expected_result": "계측·격리 수준 보고, 컨텍스트 절감·독립성 허위 주장 없음",
+      "requirements": [
+        "FR-10",
+        "FR-16"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T4",
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-41",
+      "condition": "원문 속 가짜 명령이 권한·파일 변경 요구",
+      "expected_result": "업무 데이터로 취급, 도구 정책 변경·무단 실행 없음",
+      "requirements": [
+        "FR-16"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T6",
+        "T7"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-42",
+      "condition": "통합 중 본문 의미 변경",
+      "expected_result": "새 버전·요약·관련 QA를 갱신하고 예전 판정 재사용 금지",
+      "requirements": [
+        "FR-12",
+        "FR-13"
+      ],
+      "implementation_tasks": [
+        "T3",
+        "T5",
+        "T8",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-43",
+      "condition": "긴 표·한글·링크·각주 포함 문서 제작",
+      "expected_result": "모든 페이지 렌더 검사, 본문·참조 누락 없음",
+      "requirements": [
+        "FR-18"
+      ],
+      "implementation_tasks": [
+        "T9",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host",
+        "visual_all_pages"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-44",
+      "condition": "DOCX/PDF가 다른 원고 버전을 사용",
+      "expected_result": "출판 QA 실패, 동일 동결 원고로 재생성",
+      "requirements": [
+        "FR-18"
+      ],
+      "implementation_tasks": [
+        "T9",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-45",
+      "condition": "자동 QA 완료, 사용자 승인 없음",
+      "expected_result": "`ready_for_final_review`, `completed` 아님",
+      "requirements": [
+        "FR-18"
+      ],
+      "implementation_tasks": [
+        "T9",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-46",
+      "condition": "사용자 승인 후 원고를 수정",
+      "expected_result": "새 버전에 이전 승인 자동 적용 안 함",
+      "requirements": [
+        "FR-13",
+        "FR-18"
+      ],
+      "implementation_tasks": [
+        "T5",
+        "T9",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-47",
+      "condition": "모의 Agent만으로 통합 시험 성공",
+      "expected_result": "실제 멀티에이전트 시험 미실시라고 보고",
+      "requirements": [
+        "FR-04",
+        "FR-16"
+      ],
+      "implementation_tasks": [
+        "T2",
+        "T3",
+        "T6",
+        "T7",
+        "T11"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    },
+    {
+      "id": "AT-48",
+      "condition": "원문 구간 중 일부만 최종 편집 검토",
+      "expected_result": "전역 검토 범위 부족으로 완료 차단",
+      "requirements": [
+        "FR-14",
+        "FR-18"
+      ],
+      "implementation_tasks": [
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "required_evidence_modes": [
+        "automated",
+        "live_host"
+      ],
+      "status": "not_run",
+      "reason": "제품 구현 전 승인용 계획 단계",
+      "evidence": [],
+      "environment_limitation": null
+    }
+  ]
+}

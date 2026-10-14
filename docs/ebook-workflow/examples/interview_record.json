@@ -1,0 +1,86 @@
+{
+  "example_only": true,
+  "description": "한 건의 가상 인터뷰 축약 예시다. 실제 독자 조사 또는 완료된 10건을 의미하지 않는다.",
+  "artifact_metadata": {
+    "schema_version": "1.0",
+    "artifact_id": "INT-EXAMPLE-001",
+    "artifact_type": "interview_record",
+    "version": 1,
+    "book_id": "BOOK-EXAMPLE-001",
+    "run_id": "RUN-EXAMPLE-001",
+    "task_id": "TASK-INTERVIEW-P001",
+    "attempt_id": "ATTEMPT-001",
+    "producer_role": "interview",
+    "role_version": "1.0",
+    "policy_version": "1.0",
+    "skill_version": "1.0",
+    "validity_status": "submitted",
+    "qa_report_refs": []
+  },
+  "payload": {
+    "schema_version": "1.0",
+    "interview_id": "INT-001",
+    "persona_id": "P-001",
+    "persona_version": "1.0",
+    "skill_version": "1.0",
+    "data_type": "simulated_interview",
+    "persona_assumptions": [
+      {
+        "detail": "독서 메모를 처음 체계적으로 정리하려는 독자",
+        "origin": "provided"
+      },
+      {
+        "detail": "평일에는 메모 정리에 하루 20분을 사용할 수 있다고 가정한다.",
+        "origin": "inferred"
+      }
+    ],
+    "transcript": [
+      {
+        "turn_id": "T-001",
+        "topic": "blocker",
+        "question": "어느 단계에서 가장 막힌다고 가정하나요?",
+        "answer": "이 페르소나의 가상 상황에서는 문장을 적어두지만, 제 질문으로 바꾸는 단계에서 막힙니다."
+      },
+      {
+        "turn_id": "T-002",
+        "topic": "constraint",
+        "question": "설정상 어떤 제약이 있나요?",
+        "answer": "평일에 메모를 다시 볼 시간이 하루 20분 정도라고 가정합니다."
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "category": "execution_gap",
+        "evidence_type": "simulated_statement",
+        "problem": "기록한 문장을 자신의 질문으로 연결하기 어려울 수 있다.",
+        "desired_outcome": "메모에서 출발해 자신이 답하고 싶은 질문을 만든다.",
+        "constraints": [
+          "짧은 정리 시간이라는 페르소나 가정"
+        ],
+        "priority": "high",
+        "priority_basis": "책의 목표인 질문 만들기와 직접 연결되는 장애물 가설이다.",
+        "evidence_turn_ids": [
+          "T-001",
+          "T-002"
+        ],
+        "content_requirement": {
+          "learning_objective": "메모의 요약과 자신의 질문을 구분한다.",
+          "explanation": "메모에서 궁금한 점을 찾는 과정을 설명한다.",
+          "example": "가상의 메모 2개에서 서로 다른 질문을 만드는 예시",
+          "reader_asset": "질문 만들기 체크리스트",
+          "completion_check": "새 메모에서 질문 하나를 만들고 선택 이유를 설명한다."
+        },
+        "validation_status": "hypothesis"
+      }
+    ],
+    "open_questions": [
+      "실제 독자에게도 질문 만들기가 중요한 어려움인가?"
+    ]
+  },
+  "example_limitations": [
+    "질문 8영역 전체를 담지 않은 축약본이다. 실제 작업의 영역 충족 검사는 별도 QA 보고서로 수행한다.",
+    "이 finding은 가상 답변 내부의 근거를 갖지만 실제 수요의 증거는 아니다.",
+    "artifact_metadata는 설명용 부분 예시이며 실제 등록에는 파일 경로·해시·시각·입력 참조 등 공통 봉투의 필수 필드를 채운다."
+  ]
+}

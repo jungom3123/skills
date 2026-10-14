@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "description": "계약 설명용 가상 입력이다. 실제 책 제작 요청이 아니다.",
+  "book_id": "BOOK-EXAMPLE-001",
+  "audience": "책을 읽고도 메모를 자신의 질문으로 연결하기 어려운 입문 독자",
+  "topic": "독서 메모를 질문과 짧은 글로 발전시키는 방법",
+  "goal": "독자가 자신의 메모를 분류하고 질문 하나를 선택해 짧은 글의 개요를 작성한다.",
+  "length": {
+    "value": 12000,
+    "unit": "characters_including_spaces",
+    "tolerance_ratio": 0.1
+  },
+  "language": "ko",
+  "book_type": "practical",
+  "book_type_origin": "example_explicit",
+  "input_artifact_refs": [],
+  "author_perspective_refs": [],
+  "outputs": [
+    "docx",
+    "pdf"
+  ],
+  "policy_ref": "POLICY-BASELINE-1.0",
+  "applied_defaults": {
+    "persona_count": 10,
+    "max_concurrent_subagents": 4,
+    "human_review": "final_with_exception_escalation",
+    "style": "구체적인 예시와 실습을 사용하되 효과를 근거 없이 단정하지 않는다.",
+    "images": "only_when_needed",
+    "target_chapter_count": 5
+  },
+  "assumptions": [
+    {
+      "detail": "전자책의 장별 예시는 가상임을 표시한다.",
+      "origin": "design_default"
+    },
+    {
+      "detail": "저자의 실제 경험을 제공받지 않았으므로 이를 창작해 귀속하지 않는다.",
+      "origin": "design_default"
+    }
+  ]
+}

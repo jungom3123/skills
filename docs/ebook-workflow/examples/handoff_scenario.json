@@ -1,0 +1,730 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "description": "독서 메모라는 안전한 가상 주제로 요약 전달 계약을 설명하는 정적 시험 데이터다. 실제 모델 실행·QA 통과를 주장하지 않는다.",
+  "hash_conventions": {
+    "text_material": "UTF-8 exact content bytes",
+    "handoff_payload": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators comma and colon, no extra whitespace"
+  },
+  "materials": [
+    {
+      "ref": {
+        "artifact_id": "BIBLE-EXAMPLE",
+        "version": 1,
+        "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+      },
+      "artifact_type": "book_bible",
+      "content": "한국어 실용서 예시. 가상 사례임을 표시하며 제안한 방법을 검증된 성과라고 표현하지 않는다."
+    },
+    {
+      "ref": {
+        "artifact_id": "BLUEPRINT-CH01",
+        "version": 1,
+        "content_hash": "c014bf75452f59c181af2d40c80144f8fd1cf117e4bf644477f35dad30c9150f"
+      },
+      "artifact_type": "chapter_blueprint",
+      "content": "CH01의 목적은 독서 메모를 질문과 개요로 연결하는 가상 실습의 해당 단계를 설명하는 것이다."
+    },
+    {
+      "ref": {
+        "artifact_id": "BLUEPRINT-CH02",
+        "version": 1,
+        "content_hash": "3f24c88f03ebf26bceeab72b81e2f489dd9c83b587b13336a3659306c9c55f11"
+      },
+      "artifact_type": "chapter_blueprint",
+      "content": "CH02의 목적은 독서 메모를 질문과 개요로 연결하는 가상 실습의 해당 단계를 설명하는 것이다."
+    },
+    {
+      "ref": {
+        "artifact_id": "BLUEPRINT-CH03",
+        "version": 1,
+        "content_hash": "240b6e5df0bf59da82722c539b4ae992575f010a046692d7ec4c1a3e520fa989"
+      },
+      "artifact_type": "chapter_blueprint",
+      "content": "CH03의 목적은 독서 메모를 질문과 개요로 연결하는 가상 실습의 해당 단계를 설명하는 것이다."
+    },
+    {
+      "ref": {
+        "artifact_id": "BLUEPRINT-CH04",
+        "version": 1,
+        "content_hash": "ef0db099dc0d8bd7074fabd20f746db0fd75fee560f46ab027d638d8d4fdba62"
+      },
+      "artifact_type": "chapter_blueprint",
+      "content": "CH04의 목적은 독서 메모를 질문과 개요로 연결하는 가상 실습의 해당 단계를 설명하는 것이다."
+    },
+    {
+      "ref": {
+        "artifact_id": "BLUEPRINT-CH05",
+        "version": 1,
+        "content_hash": "cdaf524a47016902b00998106658416952ac2a4391960117496df04b9ee07277"
+      },
+      "artifact_type": "chapter_blueprint",
+      "content": "CH05의 목적은 독서 메모를 질문과 개요로 연결하는 가상 실습의 해당 단계를 설명하는 것이다."
+    },
+    {
+      "ref": {
+        "artifact_id": "DRAFT-CH01",
+        "version": 1,
+        "content_hash": "e5e452a57f32dff3f51019230936cca6b56efafbace5e76afde0bf574fe7d04e"
+      },
+      "artifact_type": "chapter_draft",
+      "content": "# 1장. 메모와 질문\n\n[CH01-S01]\n이 예시에서 질문 메모는 읽은 내용에 관해 스스로 답하고 싶은 질문을 적은 기록을 뜻한다. 실제 효과를 측정한 도구를 소개하는 것은 아니다.\n"
+    },
+    {
+      "ref": {
+        "artifact_id": "DRAFT-CH02",
+        "version": 1,
+        "content_hash": "fd8309cdf3d6b070581b42240024df0da09fc45340b007f2a585d52f8fc9a7e3"
+      },
+      "artifact_type": "chapter_draft",
+      "content": "# 2장. 메모를 묶기\n\n[CH02-S01]\n예시의 메모를 설명 요청, 적용 요청, 반론 검토라는 세 묶음으로 나눈다. 이 분류는 책에서 사용하는 제안이며 모든 메모에 맞는 유일한 정답은 아니다.\n"
+    },
+    {
+      "ref": {
+        "artifact_id": "DRAFT-CH03",
+        "version": 1,
+        "content_hash": "6e4234e96653ecf1bb67f97df992b820255e47f30207f7ef07fcc0eea0811c5c"
+      },
+      "artifact_type": "chapter_draft",
+      "content": "# 3장. 질문 후보 만들기\n\n[CH03-S01]\n각 묶음에서 자신이 답하고 싶은 질문 후보를 하나씩 만든다. 정답을 이미 안다고 단정하지 말고 확인이 필요한 부분을 별도로 표시한다.\n"
+    },
+    {
+      "ref": {
+        "artifact_id": "DRAFT-CH04",
+        "version": 1,
+        "content_hash": "79ac393cd2b4655255d0887bac30440b01bfa71091a640482456f46dc30c60af"
+      },
+      "artifact_type": "chapter_draft",
+      "content": "# 4장. 질문 선택하기\n\n[CH04-S01]\n이번 가상 실습에서는 질문 후보 중 두 개를 고르고, 각 질문의 선택 이유와 확인할 자료를 적는다. 두 개라는 수는 예시를 위한 제한이지 검증된 최적 개수가 아니다.\n\n[CH04-S02]\n다음 장에서는 선택한 두 질문 중 하나로 글의 개요를 만든다. 답변을 완성했다고 가정하지 않는다.\n"
+    },
+    {
+      "ref": {
+        "artifact_id": "QA-HANDOFF-CH01",
+        "version": 1,
+        "content_hash": "0b8e33ea81feacf720d32f730db2dc58c0da05e0d3e5c4b097c9b2eedd84b1e1"
+      },
+      "artifact_type": "example_qa_fixture",
+      "content": "실제 검토 보고서가 아니라 CH01 인계 준비 완료 상태를 가정한 시험 데이터다."
+    },
+    {
+      "ref": {
+        "artifact_id": "QA-HANDOFF-CH02",
+        "version": 1,
+        "content_hash": "d1b706bcf4e1ca76451b976b8b29c3161c0ca96dd4cd62b549a7e63feb3ec48e"
+      },
+      "artifact_type": "example_qa_fixture",
+      "content": "실제 검토 보고서가 아니라 CH02 인계 준비 완료 상태를 가정한 시험 데이터다."
+    },
+    {
+      "ref": {
+        "artifact_id": "QA-HANDOFF-CH03",
+        "version": 1,
+        "content_hash": "b4aec63b315e2d62501182711fa609196c9e356037dc392cdaaa0c02a3705d9c"
+      },
+      "artifact_type": "example_qa_fixture",
+      "content": "실제 검토 보고서가 아니라 CH03 인계 준비 완료 상태를 가정한 시험 데이터다."
+    },
+    {
+      "ref": {
+        "artifact_id": "QA-HANDOFF-CH04",
+        "version": 1,
+        "content_hash": "2e2229633ef7184ac7c92f709f70c9088f1f88fe67a0e688fc237721b97e2d85"
+      },
+      "artifact_type": "example_qa_fixture",
+      "content": "실제 검토 보고서가 아니라 CH04 인계 준비 완료 상태를 가정한 시험 데이터다."
+    }
+  ],
+  "handoffs": [
+    {
+      "ref": {
+        "artifact_id": "HANDOFF-CH01",
+        "version": 1,
+        "content_hash": "372569ef9793855cb9b7ff7a4dd9180b2b410d9fc6a42bd8934968b9f2e8b437"
+      },
+      "payload": {
+        "schema_version": "1.0",
+        "handoff_id": "HANDOFF-CH01",
+        "chapter_id": "CH01",
+        "source_ref": {
+          "artifact_id": "DRAFT-CH01",
+          "version": 1,
+          "content_hash": "e5e452a57f32dff3f51019230936cca6b56efafbace5e76afde0bf574fe7d04e"
+        },
+        "book_bible_ref": {
+          "artifact_id": "BIBLE-EXAMPLE",
+          "version": 1,
+          "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+        },
+        "blueprint_ref": {
+          "artifact_id": "BLUEPRINT-CH01",
+          "version": 1,
+          "content_hash": "c014bf75452f59c181af2d40c80144f8fd1cf117e4bf644477f35dad30c9150f"
+        },
+        "basis": "observed",
+        "summary_scope": "own_chapter_only",
+        "covered_topics": [
+          {
+            "text": "질문 메모를 자신이 답하고 싶은 질문을 기록한 것으로 정의한다.",
+            "source_anchor": "CH01-S01",
+            "evidence_type": "hypothetical_example"
+          }
+        ],
+        "reader_state_after": [
+          {
+            "text": "질문 메모를 자신이 답하고 싶은 질문을 기록한 것으로 정의한다.",
+            "source_anchor": "CH01-S01"
+          }
+        ],
+        "introduced_terms": [
+          {
+            "term": "질문 메모",
+            "definition": "읽은 내용에 관해 스스로 답하고 싶은 질문을 적은 기록",
+            "source_anchor": "CH01-S01"
+          }
+        ],
+        "continuity_state": [],
+        "constraints_and_caveats": [
+          {
+            "text": "실제 효과를 측정한 도구를 소개하는 것은 아니다.",
+            "source_anchor": "CH01-S01"
+          }
+        ],
+        "open_loops": [],
+        "next_chapter_contract": [],
+        "claim_refs": [],
+        "unverified_items": [],
+        "read_more_refs": [
+          {
+            "source_ref": {
+              "artifact_id": "DRAFT-CH01",
+              "version": 1,
+              "content_hash": "e5e452a57f32dff3f51019230936cca6b56efafbace5e76afde0bf574fe7d04e"
+            },
+            "anchors": [
+              "CH01-S01"
+            ]
+          }
+        ],
+        "qa_report_ref": {
+          "artifact_id": "QA-HANDOFF-CH01",
+          "version": 1,
+          "content_hash": "0b8e33ea81feacf720d32f730db2dc58c0da05e0d3e5c4b097c9b2eedd84b1e1"
+        },
+        "handoff_ready": true
+      }
+    },
+    {
+      "ref": {
+        "artifact_id": "HANDOFF-CH02",
+        "version": 1,
+        "content_hash": "c9b672904d814a44f5ba9e5c3fe8a0e5bf53afb2ab67c610e1435a615c1c74fc"
+      },
+      "payload": {
+        "schema_version": "1.0",
+        "handoff_id": "HANDOFF-CH02",
+        "chapter_id": "CH02",
+        "source_ref": {
+          "artifact_id": "DRAFT-CH02",
+          "version": 1,
+          "content_hash": "fd8309cdf3d6b070581b42240024df0da09fc45340b007f2a585d52f8fc9a7e3"
+        },
+        "book_bible_ref": {
+          "artifact_id": "BIBLE-EXAMPLE",
+          "version": 1,
+          "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+        },
+        "blueprint_ref": {
+          "artifact_id": "BLUEPRINT-CH02",
+          "version": 1,
+          "content_hash": "3f24c88f03ebf26bceeab72b81e2f489dd9c83b587b13336a3659306c9c55f11"
+        },
+        "basis": "observed",
+        "summary_scope": "own_chapter_only",
+        "covered_topics": [
+          {
+            "text": "예시 메모를 설명 요청·적용 요청·반론 검토로 묶는다.",
+            "source_anchor": "CH02-S01",
+            "evidence_type": "hypothetical_example"
+          }
+        ],
+        "reader_state_after": [
+          {
+            "text": "예시 메모를 설명 요청·적용 요청·반론 검토로 묶는다.",
+            "source_anchor": "CH02-S01"
+          }
+        ],
+        "introduced_terms": [],
+        "continuity_state": [],
+        "constraints_and_caveats": [
+          {
+            "text": "이 분류는 예시를 위한 제안이며 유일한 정답이 아니다.",
+            "source_anchor": "CH02-S01"
+          }
+        ],
+        "open_loops": [],
+        "next_chapter_contract": [],
+        "claim_refs": [],
+        "unverified_items": [],
+        "read_more_refs": [
+          {
+            "source_ref": {
+              "artifact_id": "DRAFT-CH02",
+              "version": 1,
+              "content_hash": "fd8309cdf3d6b070581b42240024df0da09fc45340b007f2a585d52f8fc9a7e3"
+            },
+            "anchors": [
+              "CH02-S01"
+            ]
+          }
+        ],
+        "qa_report_ref": {
+          "artifact_id": "QA-HANDOFF-CH02",
+          "version": 1,
+          "content_hash": "d1b706bcf4e1ca76451b976b8b29c3161c0ca96dd4cd62b549a7e63feb3ec48e"
+        },
+        "handoff_ready": true
+      }
+    },
+    {
+      "ref": {
+        "artifact_id": "HANDOFF-CH03",
+        "version": 1,
+        "content_hash": "78a5fdfbc7057cb819db32ae61db20c87c9fc3f03fb906b1a1a964d9fb7e6c72"
+      },
+      "payload": {
+        "schema_version": "1.0",
+        "handoff_id": "HANDOFF-CH03",
+        "chapter_id": "CH03",
+        "source_ref": {
+          "artifact_id": "DRAFT-CH03",
+          "version": 1,
+          "content_hash": "6e4234e96653ecf1bb67f97df992b820255e47f30207f7ef07fcc0eea0811c5c"
+        },
+        "book_bible_ref": {
+          "artifact_id": "BIBLE-EXAMPLE",
+          "version": 1,
+          "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+        },
+        "blueprint_ref": {
+          "artifact_id": "BLUEPRINT-CH03",
+          "version": 1,
+          "content_hash": "240b6e5df0bf59da82722c539b4ae992575f010a046692d7ec4c1a3e520fa989"
+        },
+        "basis": "observed",
+        "summary_scope": "own_chapter_only",
+        "covered_topics": [
+          {
+            "text": "각 묶음에서 질문 후보를 만들고 확인이 필요한 부분을 표시한다.",
+            "source_anchor": "CH03-S01",
+            "evidence_type": "hypothetical_example"
+          }
+        ],
+        "reader_state_after": [
+          {
+            "text": "각 묶음에서 질문 후보를 만들고 확인이 필요한 부분을 표시한다.",
+            "source_anchor": "CH03-S01"
+          }
+        ],
+        "introduced_terms": [],
+        "continuity_state": [],
+        "constraints_and_caveats": [
+          {
+            "text": "정답을 이미 안다고 단정하지 않고 확인이 필요한 부분을 표시한다.",
+            "source_anchor": "CH03-S01"
+          }
+        ],
+        "open_loops": [],
+        "next_chapter_contract": [],
+        "claim_refs": [],
+        "unverified_items": [],
+        "read_more_refs": [
+          {
+            "source_ref": {
+              "artifact_id": "DRAFT-CH03",
+              "version": 1,
+              "content_hash": "6e4234e96653ecf1bb67f97df992b820255e47f30207f7ef07fcc0eea0811c5c"
+            },
+            "anchors": [
+              "CH03-S01"
+            ]
+          }
+        ],
+        "qa_report_ref": {
+          "artifact_id": "QA-HANDOFF-CH03",
+          "version": 1,
+          "content_hash": "b4aec63b315e2d62501182711fa609196c9e356037dc392cdaaa0c02a3705d9c"
+        },
+        "handoff_ready": true
+      }
+    },
+    {
+      "ref": {
+        "artifact_id": "HANDOFF-CH04",
+        "version": 1,
+        "content_hash": "6e05e5c9e99fe3ab2df63904527664160d5b5caaf980d40e1c3f1066de9a2718"
+      },
+      "payload": {
+        "schema_version": "1.0",
+        "handoff_id": "HANDOFF-CH04",
+        "chapter_id": "CH04",
+        "source_ref": {
+          "artifact_id": "DRAFT-CH04",
+          "version": 1,
+          "content_hash": "79ac393cd2b4655255d0887bac30440b01bfa71091a640482456f46dc30c60af"
+        },
+        "book_bible_ref": {
+          "artifact_id": "BIBLE-EXAMPLE",
+          "version": 1,
+          "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+        },
+        "blueprint_ref": {
+          "artifact_id": "BLUEPRINT-CH04",
+          "version": 1,
+          "content_hash": "ef0db099dc0d8bd7074fabd20f746db0fd75fee560f46ab027d638d8d4fdba62"
+        },
+        "basis": "observed",
+        "summary_scope": "own_chapter_only",
+        "covered_topics": [
+          {
+            "text": "가상 실습에서 질문 두 개를 고르고 선택 이유와 필요한 자료를 기록한다.",
+            "source_anchor": "CH04-S01",
+            "evidence_type": "hypothetical_example"
+          }
+        ],
+        "reader_state_after": [
+          {
+            "text": "가상 실습에서 질문 두 개를 고르고 선택 이유와 필요한 자료를 기록한다.",
+            "source_anchor": "CH04-S01"
+          }
+        ],
+        "introduced_terms": [],
+        "continuity_state": [
+          {
+            "state": "질문 두 개를 선택했지만 답변을 완성한 것은 아니다.",
+            "source_anchor": "CH04-S02"
+          }
+        ],
+        "constraints_and_caveats": [
+          {
+            "text": "두 개는 예시 제한이며 검증된 최적 개수가 아니다.",
+            "source_anchor": "CH04-S01"
+          }
+        ],
+        "open_loops": [
+          {
+            "text": "선택한 질문에 답하기 위한 실제 자료 확인이 남아 있다.",
+            "source_anchor": "CH04-S01"
+          }
+        ],
+        "next_chapter_contract": [
+          {
+            "text": "선택한 질문 하나로 개요를 만들되 답을 이미 확인했다고 쓰지 않는다.",
+            "source_anchor": "CH04-S02"
+          }
+        ],
+        "claim_refs": [],
+        "unverified_items": [],
+        "read_more_refs": [
+          {
+            "source_ref": {
+              "artifact_id": "DRAFT-CH04",
+              "version": 1,
+              "content_hash": "79ac393cd2b4655255d0887bac30440b01bfa71091a640482456f46dc30c60af"
+            },
+            "anchors": [
+              "CH04-S01",
+              "CH04-S02"
+            ]
+          }
+        ],
+        "qa_report_ref": {
+          "artifact_id": "QA-HANDOFF-CH04",
+          "version": 1,
+          "content_hash": "2e2229633ef7184ac7c92f709f70c9088f1f88fe67a0e688fc237721b97e2d85"
+        },
+        "handoff_ready": true
+      }
+    }
+  ],
+  "dependency_cases": [
+    {
+      "case_id": "SEQUENTIAL",
+      "chapters": [
+        {
+          "chapter_id": "CH01",
+          "requires_actual": [],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH02",
+          "requires_actual": [
+            "CH01"
+          ],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH03",
+          "requires_actual": [
+            "CH02"
+          ],
+          "context_links": [
+            "CH01"
+          ]
+        },
+        {
+          "chapter_id": "CH04",
+          "requires_actual": [
+            "CH01",
+            "CH02",
+            "CH03"
+          ],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH05",
+          "requires_actual": [
+            "CH04"
+          ],
+          "context_links": [
+            "CH01"
+          ]
+        }
+      ],
+      "expected_first_ready": [
+        "CH01"
+      ],
+      "expected_ch05_blocked_until": "CH04 handoff_ready"
+    },
+    {
+      "case_id": "BRANCHING",
+      "chapters": [
+        {
+          "chapter_id": "CH01",
+          "requires_actual": [],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH02",
+          "requires_actual": [
+            "CH01"
+          ],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH03",
+          "requires_actual": [
+            "CH01"
+          ],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH04",
+          "requires_actual": [
+            "CH01"
+          ],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH05",
+          "requires_actual": [
+            "CH02",
+            "CH03",
+            "CH04"
+          ],
+          "context_links": []
+        }
+      ],
+      "expected_parallel_after_ch01": [
+        "CH02",
+        "CH03",
+        "CH04"
+      ]
+    },
+    {
+      "case_id": "INVALID_CYCLE",
+      "chapters": [
+        {
+          "chapter_id": "CH04",
+          "requires_actual": [
+            "CH05"
+          ],
+          "context_links": []
+        },
+        {
+          "chapter_id": "CH05",
+          "requires_actual": [
+            "CH04"
+          ],
+          "context_links": []
+        }
+      ],
+      "expected_result": "reject_before_writing"
+    }
+  ],
+  "packets": [
+    {
+      "schema_version": "1.0",
+      "packet_id": "PACKET-WRITER-CH04",
+      "recipient_task": "WRITE-CH04",
+      "recipient_role": "writer",
+      "book_id": "BOOK-EXAMPLE-001",
+      "policy_version": "1.0",
+      "book_core_ref": {
+        "artifact_id": "BIBLE-EXAMPLE",
+        "version": 1,
+        "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+      },
+      "chapter_contract_ref": {
+        "artifact_id": "BLUEPRINT-CH04",
+        "version": 1,
+        "content_hash": "ef0db099dc0d8bd7074fabd20f746db0fd75fee560f46ab027d638d8d4fdba62"
+      },
+      "selected_handoffs": [
+        {
+          "handoff_ref": {
+            "artifact_id": "HANDOFF-CH01",
+            "version": 1,
+            "content_hash": "372569ef9793855cb9b7ff7a4dd9180b2b410d9fc6a42bd8934968b9f2e8b437"
+          },
+          "relationship": "requires_actual",
+          "selected_fields": [
+            "introduced_terms",
+            "constraints_and_caveats"
+          ],
+          "reason": "질문 메모의 정의를 이어받는다."
+        },
+        {
+          "handoff_ref": {
+            "artifact_id": "HANDOFF-CH02",
+            "version": 1,
+            "content_hash": "c9b672904d814a44f5ba9e5c3fe8a0e5bf53afb2ab67c610e1435a615c1c74fc"
+          },
+          "relationship": "requires_actual",
+          "selected_fields": [
+            "covered_topics",
+            "constraints_and_caveats"
+          ],
+          "reason": "분류의 범위를 이어받는다."
+        },
+        {
+          "handoff_ref": {
+            "artifact_id": "HANDOFF-CH03",
+            "version": 1,
+            "content_hash": "78a5fdfbc7057cb819db32ae61db20c87c9fc3f03fb906b1a1a964d9fb7e6c72"
+          },
+          "relationship": "requires_actual",
+          "selected_fields": [
+            "covered_topics",
+            "reader_state_after"
+          ],
+          "reason": "실제 질문 후보 생성 결과를 전제로 한다."
+        }
+      ],
+      "full_manuscript_included": false,
+      "source_slices": [],
+      "open_requests": [],
+      "output_contract": [
+        "chapter_draft",
+        "handoff_summary",
+        "claim_register"
+      ],
+      "token_budget": {
+        "target": 6000,
+        "default_max": 8000,
+        "measured_tokens": null,
+        "measurement_status": "not_measured_example"
+      },
+      "input_snapshot_note": "실제 구현에서는 선택한 요약의 정확한 버전과 선택 필드를 동결한다."
+    },
+    {
+      "schema_version": "1.0",
+      "packet_id": "PACKET-WRITER-CH05",
+      "recipient_task": "WRITE-CH05",
+      "recipient_role": "writer",
+      "book_id": "BOOK-EXAMPLE-001",
+      "policy_version": "1.0",
+      "book_core_ref": {
+        "artifact_id": "BIBLE-EXAMPLE",
+        "version": 1,
+        "content_hash": "79529fb4d784d251845795deaf428f8c27d1cd9f1b3a283eda32388e1979f079"
+      },
+      "chapter_contract_ref": {
+        "artifact_id": "BLUEPRINT-CH05",
+        "version": 1,
+        "content_hash": "cdaf524a47016902b00998106658416952ac2a4391960117496df04b9ee07277"
+      },
+      "selected_handoffs": [
+        {
+          "handoff_ref": {
+            "artifact_id": "HANDOFF-CH04",
+            "version": 1,
+            "content_hash": "6e05e5c9e99fe3ab2df63904527664160d5b5caaf980d40e1c3f1066de9a2718"
+          },
+          "relationship": "requires_actual",
+          "selected_fields": [
+            "covered_topics",
+            "continuity_state",
+            "constraints_and_caveats",
+            "open_loops",
+            "next_chapter_contract"
+          ],
+          "reason": "질문 선택 결과와 아직 확인하지 않은 답변의 상태를 이어받는다."
+        },
+        {
+          "handoff_ref": {
+            "artifact_id": "HANDOFF-CH01",
+            "version": 1,
+            "content_hash": "372569ef9793855cb9b7ff7a4dd9180b2b410d9fc6a42bd8934968b9f2e8b437"
+          },
+          "relationship": "context_link",
+          "selected_fields": [
+            "introduced_terms"
+          ],
+          "reason": "먼 선행 장에서는 현재 작업에 필요한 용어 정의만 가져온다."
+        }
+      ],
+      "full_manuscript_included": false,
+      "source_slices": [],
+      "open_requests": [],
+      "output_contract": [
+        "chapter_draft",
+        "handoff_summary",
+        "claim_register"
+      ],
+      "token_budget": {
+        "target": 6000,
+        "default_max": 8000,
+        "measured_tokens": null,
+        "measurement_status": "not_measured_example"
+      },
+      "input_snapshot_note": "2·3장 내용은 5장의 직접 필요 정보가 아니라 기본 패킷에서 제외한다. 필요 시 원 요약을 지정해 요청한다."
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "MISSING_CAVEAT",
+      "mutation": "Remove CH04 constraints_and_caveats",
+      "expected_result": "summary_fidelity_gate_rejects_missing_nonoptimality_caveat"
+    },
+    {
+      "case_id": "STALE_SUMMARY",
+      "mutation": "Change CH04 source content or version without updating handoff",
+      "expected_result": "reject_stale_handoff_and_review_CH05_impact"
+    },
+    {
+      "case_id": "UNKNOWN_TURN",
+      "mutation": "In interview_record.json change evidence_turn_ids to T-999",
+      "expected_result": "interview_reference_validation_fails"
+    },
+    {
+      "case_id": "EXCESS_CONTEXT",
+      "mutation": "Add all chapter raw texts to every packet",
+      "expected_result": "routing_policy_fails_default_full_manuscript_injection"
+    }
+  ],
+  "limitations": [
+    "패킷은 선택 계약의 부분 예시다. 실제 실행 봉투에는 생성 시각·시도 ID·역할 버전·입출력 경로 등 공통 메타데이터를 채운다.",
+    "handoff_ready는 시험 시나리오에서 가정한 상태다. 제품 검증을 실제 실행한 결과가 아니다.",
+    "source_slices가 빈 이유는 예시 내용을 외부 사실이나 검증된 효과로 주장하지 않기 때문이다."
+  ]
+}

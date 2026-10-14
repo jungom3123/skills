@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-10-14",
+  "timezone": "Asia/Seoul",
+  "scope": "planning_documents_only",
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "product_acceptance_not_run": 48
+  },
+  "checks": [
+    {
+      "name": "original_13_files_unchanged",
+      "status": "passed",
+      "detail": "13개 원본 SHA-256 일치"
+    },
+    {
+      "name": "existing_instructions_and_config_unchanged",
+      "status": "passed",
+      "detail": "전역 AGENTS.md와 config.toml SHA-256 일치"
+    },
+    {
+      "name": "functional_requirement_coverage",
+      "status": "passed",
+      "detail": "FR 18개 대응 행"
+    },
+    {
+      "name": "nonfunctional_requirement_coverage",
+      "status": "passed",
+      "detail": "NFR 8개 대응 행"
+    },
+    {
+      "name": "48_unique_acceptance_ids",
+      "status": "passed",
+      "detail": "AT-01~48 고유"
+    },
+    {
+      "name": "acceptance_requirement_links_match_spec",
+      "status": "passed",
+      "detail": "원본 AT/FR 연결과 일치"
+    },
+    {
+      "name": "no_product_test_pass_claims",
+      "status": "passed",
+      "detail": "제품 시험 48개 not_run, 증거 없음"
+    },
+    {
+      "name": "implementation_task_references_exist",
+      "status": "passed",
+      "detail": "모든 시험의 Task 참조 해결"
+    },
+    {
+      "name": "new_markdown_links_and_fences",
+      "status": "passed",
+      "detail": "신규 Markdown 상대 링크 존재 및 코드 fence 균형"
+    },
+    {
+      "name": "no_product_or_project_settings_created",
+      "status": "passed",
+      "detail": "제품 코드/실제 책/프로젝트 설정/Git 생성 없음"
+    }
+  ],
+  "source_sha256": {
+    "00_README.md": "9156347906a85afcf37dc8a22510cdff7290bbbfbcd8a6469e3ca27ef6c326c6",
+    "01_PRD.md": "e3fa53442f39fafd104ec0d61893aaae774620148f7587aa6acff4bf64248eeb",
+    "02_ARCHITECTURE_AND_STATE.md": "81bb6f67b271e1a735b9d64da64281c4f3175aff534dbff3fab8bd614eff028e",
+    "03_CONTEXT_AND_ARTIFACT_CONTRACTS.md": "577888a424a3aa8e23a6bdb3570eb2a2e8129ce9a505ab2c4907ebd66496852b",
+    "04_AGENT_AND_SKILL_SPECS.md": "7689f6b267b9784989579d8265bed845c502a5f17c029c517d770cb2bd7c2fa1",
+    "05_QUALITY_AND_ACCEPTANCE.md": "07fd0cca3d425b44df9a5d7f8a0a87b6c9a3af19042564c3c0be75793b51169f",
+    "06_CODEX_HANDOFF.md": "659e241907137d13a3ed6b61ecf97d8e8aedec50a6c329b05eba4eb2597372e5",
+    "07_DECISIONS_AND_SOURCES.md": "07038321ae466a804ebd40eb179946f71eee5f952fb607c646e65fcae00f289d",
+    "08_DOCUMENT_CHECKS.md": "a9ac4312b48fdc2076cfae6bcc712b5b34aa154de9e6777d08f75669cff8be2f",
+    "examples/book_brief.json": "edb65d14145ca3423e750091debea1dfe34b2ad7b4fa3eb4f089574dbf8f868c",
+    "examples/handoff_scenario.json": "35039bd35e036229b474be2164244d822459e6e532ab233c09d17f36ebc1851d",
+    "examples/interview_record.json": "ef5c840e797810af9e7872b689dc3aac158f3e1559bc1471a683c8aab6288392",
+    "examples/policy_baseline.json": "f592dc2823a70f7bcbac70f38daf43db6eb7ba83f50b984209a6ebc9b667e8f2"
+  },
+  "notes": [
+    "환경 탐색과 문서 검사는 실제 제품 시험이 아니다.",
+    "제품 구현은 계획 검토 대기 상태다.",
+    "Git 저장소와 원격 목적지가 없어 commit/push 미수행."
+  ]
+}
