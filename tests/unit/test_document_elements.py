@@ -7,6 +7,35 @@ from workflow.runtime.publishing import build_docx
 from workflow.runtime.validation import ValidationError
 
 class DocumentElementTests(unittest.TestCase):
+    def test_toc_label_is_not_a_chapter_heading(self):
+        from docx import Document
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'book.docx'
+            build_docx({'blocks': [{'id': 'H1', 'text': '첫 장', 'heading_level': 1}]}, path)
+            document = Document(path)
+            self.assertEqual(document.paragraphs[0].style.name, 'TOC Heading')
+            self.assertEqual(document.paragraphs[2].style.name, 'Heading 1')
+
+    def test_footnote_has_a_number_and_reference_style(self):
+        from lxml import etree
+        namespace = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'book.docx'
+            build_docx({'blocks': [{'id': 'B1', 'text': '각주 본문', 'footnotes': ['각주 설명']}]}, path)
+            with zipfile.ZipFile(path) as archive:
+                notes = etree.fromstring(archive.read('word/footnotes.xml'))
+                main = etree.fromstring(archive.read('word/document.xml'))
+                self.assertEqual(len(notes.xpath('//w:footnote[@w:id="1"]//w:footnoteRef', namespaces=namespace)), 1)
+                self.assertEqual(len(main.xpath('//w:r[w:footnoteReference]/w:rPr/w:rStyle[@w:val="FootnoteReference"]', namespaces=namespace)), 1)
+
+    def test_long_table_repeats_its_header(self):
+        from docx import Document
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'book.docx'
+            build_docx({'blocks': [{'id': 'T1', 'text': '표', 'table': [['이름', '값'], ['항목', '1']]}]}, path)
+            table = Document(path).tables[0]
+            self.assertEqual(len(table.rows[0]._tr.xpath('./w:trPr/w:tblHeader')), 1)
+
     def test_ragged_table_rejected_instead_of_losing_cells(self):
         with tempfile.TemporaryDirectory() as d:
             block={'id':'B1','text':'표','content_type':'hypothetical_example','table':[['a'],['b','lost']]}

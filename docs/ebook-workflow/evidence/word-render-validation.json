@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-10-14T17:05:37.899250+00:00",
+  "kind": "real_word_conversion_smoke",
+  "result": "passed",
+  "script_sha256": "f2e289fa258590c4af54f774090bf5aef26817c816335bce86495d1278effbf1",
+  "renderer": "Microsoft Word 16.0",
+  "page_count": 4,
+  "pdf_hash": "1ec130a692e67150ca2d8bd69cb41ffd682fefb443111b41f5958552733d2189",
+  "docx_hash": "2e35483167c4f3aed078894d520dcb33b7d0c99efdc78d20cef4a24cfce667bf",
+  "pages": [
+    {
+      "page": 1,
+      "path": "tmp/render-recheck/elements-v4/publication/render/page-1.png",
+      "hash": "63ebf60bc5943793af8ea27e052a2fb0c1286bf79a2ec72bae177353f6c82955"
+    },
+    {
+      "page": 2,
+      "path": "tmp/render-recheck/elements-v4/publication/render/page-2.png",
+      "hash": "e502662e6531f93b4d6315401c4b23def63d58d7597f24f6a236e781590c2441"
+    },
+    {
+      "page": 3,
+      "path": "tmp/render-recheck/elements-v4/publication/render/page-3.png",
+      "hash": "c7aa4499bb288490eda26ef182d9313fcd02f14c4b1767add6e23f70d80bcff2"
+    },
+    {
+      "page": 4,
+      "path": "tmp/render-recheck/elements-v4/publication/render/page-4.png",
+      "hash": "ae020a83f2ad085579d5d76f95fddcb72cd0d704d1cbda7eb044325a7f8780ac"
+    }
+  ],
+  "content_correspondence": "text_blocks_checked",
+  "extra_text_checks": [
+    "TOC",
+    "link label",
+    "footnote",
+    "image caption"
+  ],
+  "missing_input_returncode": 1,
+  "new_word_processes": [],
+  "execution_policy_unchanged": true,
+  "execution_policies": [
+    {
+      "Scope": 4,
+      "ExecutionPolicy": 5
+    },
+    {
+      "Scope": 3,
+      "ExecutionPolicy": 5
+    },
+    {
+      "Scope": 0,
+      "ExecutionPolicy": 5
+    },
+    {
+      "Scope": 1,
+      "ExecutionPolicy": 1
+    },
+    {
+      "Scope": 2,
+      "ExecutionPolicy": 5
+    }
+  ],
+  "visual_status": "passed_all_pages",
+  "limitations": [
+    "Synthetic smoke manuscript, not a completed book.",
+    "Visual inspection and human publication approval are separate."
+  ],
+  "visual_review": [
+    {
+      "page": 1,
+      "hash": "63ebf60bc5943793af8ea27e052a2fb0c1286bf79a2ec72bae177353f6c82955",
+      "passed": true,
+      "evidence": "목차에 자기 항목 없음. 한글 본문과 각주 참조·각주 번호가 읽히며 표 상단과 1~14행에 누락·겹침 없음."
+    },
+    {
+      "page": 2,
+      "hash": "e502662e6531f93b4d6315401c4b23def63d58d7597f24f6a236e781590c2441",
+      "passed": true,
+      "evidence": "긴 표 머리글 반복 및 15~40행이 모두 읽힘. 행·열 잘림이나 겹침 없음."
+    },
+    {
+      "page": 3,
+      "hash": "c7aa4499bb288490eda26ef182d9313fcd02f14c4b1767add6e23f70d80bcff2",
+      "passed": true,
+      "evidence": "이미지 소개·막대 그림·캡션이 같은 페이지에 있음. 본문 1~6 문단의 한글 줄바꿈에 잘림·겹침 없음."
+    },
+    {
+      "page": 4,
+      "hash": "ae020a83f2ad085579d5d76f95fddcb72cd0d704d1cbda7eb044325a7f8780ac",
+      "passed": true,
+      "evidence": "본문 7~12 문단과 두 번째 장 제목·마지막 문장이 읽힘. 목차의 두 번째 장 4페이지와 실제 위치가 일치함."
+    }
+  ],
+  "source_fixture": "tmp/render-recheck/elements-v4",
+  "reproduce": "python scripts/verify_word.py --output tmp/word-check-new",
+  "policy_bypass_used": false,
+  "libreoffice": "not_installed_not_needed_word_succeeded",
+  "sandbox_result": "existing Windows PowerShell execution policy still rejects scripts under restricted sandbox account",
+  "source_hashes": {
+    "scripts/verify_word.py": "6b0908db4d0d734ad83abaf50d3d8c043d67f076bc9467ac010a79862f33e7a8",
+    "plugins/ebook-workflow/scripts/render_with_word.ps1": "f2e289fa258590c4af54f774090bf5aef26817c816335bce86495d1278effbf1",
+    "plugins/ebook-workflow/workflow/runtime/publishing.py": "3a53295f45315cf5a90c2b71782f02ebb5b9ab91b13a2e4121bbdfcd315cc1a9",
+    "plugins/ebook-workflow/workflow/runtime/docx_builder.py": "69b10e453cc98a58ba4e6115d5da5281c0ec1138c8432820e62d59ade1bec0b1"
+  }
+}

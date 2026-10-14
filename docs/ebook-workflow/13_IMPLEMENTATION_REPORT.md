@@ -2,6 +2,8 @@
 
 > 이 문서는 0.1.0 시점의 기록이다. 2026-10-15의 전체 8개·Writer 4개 변경 및 이후 검증은 [14_CONCURRENCY_UPDATE.md](14_CONCURRENCY_UPDATE.md)를 따른다.
 
+> 이후 Word 사용자 세션의 변환 확인과 개발 검사 추가는 [15_TOOLING_AND_WORD_VALIDATION.md](15_TOOLING_AND_WORD_VALIDATION.md)에 기록한다. 아래 과거 환경 차단 기록은 당시 증거로 보존한다.
+
 상태: **소스·로컬 패키지 구현, 제품 최종 수용 미완료**. 사용자가 승인한 Native 방식으로 주 Agent가 구현했고, 독립 검토자의 지적을 회귀 시험으로 재현해 수정했다. 실제 책의 원고·PDF 완성을 개발 완료로 대체하지 않았다.
 
 ## 구현 범위

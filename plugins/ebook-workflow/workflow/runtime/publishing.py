@@ -25,7 +25,7 @@ def render_docx(docx_path,output_dir,renderer='word'):
         profile=(output_dir/'lo-profile').as_uri()
         command=[soffice,f'-env:UserInstallation={profile}','--headless','--convert-to','pdf','--outdir',str(output_dir),str(docx_path)]
     else: raise ValidationError('unsupported renderer')
-    try: run=subprocess.run(command,capture_output=True,text=True,timeout=55)
+    try: run=subprocess.run(command,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=55)
     except (OSError,subprocess.TimeoutExpired) as exc: raise ValidationError(f'DOCX renderer unavailable: {exc}') from exc
     (output_dir/'renderer.txt').write_text(run.stdout+'\n'+run.stderr,encoding='utf-8')
     if renderer=='libreoffice' and (output_dir/(docx_path.stem+'.pdf')).is_file():

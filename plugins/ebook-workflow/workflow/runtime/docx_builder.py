@@ -6,6 +6,7 @@ from .validation import require
 def build_docx(manuscript,destination,project_root=None):
     from docx import Document
     from docx.shared import Pt,Inches
+    from docx.enum.style import WD_STYLE_TYPE
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.opc.part import Part
@@ -14,8 +15,14 @@ def build_docx(manuscript,destination,project_root=None):
     from lxml import etree
     doc=Document(); normal=doc.styles['Normal'];normal.font.name='Malgun Gothic';normal.font.size=Pt(11)
     normal.element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Malgun Gothic')
+    if 'Footnote Reference' not in doc.styles:
+        style=doc.styles.add_style('Footnote Reference',WD_STYLE_TYPE.CHARACTER)
+        style.font.superscript=True
+    if 'Footnote Text' not in doc.styles:
+        style=doc.styles.add_style('Footnote Text',WD_STYLE_TYPE.PARAGRAPH)
+        style.base_style=normal;style.font.size=Pt(10)
     if manuscript.get('include_toc',True):
-        doc.add_heading('목차',level=1)
+        doc.add_paragraph('목차',style='TOC Heading')
         field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'TOC \\o "1-3" \\h \\z \\u')
         doc.add_paragraph()._p.append(field)
     notes=OxmlElement('w:footnotes'); note_id=0
@@ -31,9 +38,11 @@ def build_docx(manuscript,destination,project_root=None):
             run=OxmlElement('w:r');text=OxmlElement('w:t');text.text=link['text'];run.append(text);element.append(run);paragraph._p.append(element)
         for text in block.get('footnotes',[]):
             note_id+=1
-            ref=OxmlElement('w:footnoteReference');ref.set(qn('w:id'),str(note_id));paragraph.add_run()._r.append(ref)
+            ref=OxmlElement('w:footnoteReference');ref.set(qn('w:id'),str(note_id));paragraph.add_run(style='Footnote Reference')._r.append(ref)
             foot=OxmlElement('w:footnote');foot.set(qn('w:id'),str(note_id))
-            p=OxmlElement('w:p');r=OxmlElement('w:r');t=OxmlElement('w:t');t.text=str(text);r.append(t);p.append(r);foot.append(p);notes.append(foot)
+            p=OxmlElement('w:p');ppr=OxmlElement('w:pPr');pstyle=OxmlElement('w:pStyle');pstyle.set(qn('w:val'),'FootnoteText');ppr.append(pstyle);p.append(ppr)
+            number=OxmlElement('w:r');rpr=OxmlElement('w:rPr');rstyle=OxmlElement('w:rStyle');rstyle.set(qn('w:val'),'FootnoteReference');rpr.append(rstyle);number.append(rpr);number.append(OxmlElement('w:footnoteRef'));p.append(number)
+            r=OxmlElement('w:r');t=OxmlElement('w:t');t.set(qn('xml:space'),'preserve');t.text=' '+str(text);r.append(t);p.append(r);foot.append(p);notes.append(foot)
         if block.get('table') is not None:
             rows=block['table']
             require(isinstance(rows,list) and rows and all(isinstance(row,list) and len(row)==len(rows[0]) and len(row)>0 for row in rows),'ragged or empty table')
@@ -41,12 +50,15 @@ def build_docx(manuscript,destination,project_root=None):
             for row in rows:
                 cells=table.add_row().cells
                 for index,value in enumerate(row): cells[index].text=str(value)
+            table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
         if block.get('image'):
             image=block['image'];require(project_root is not None,'image production root required')
             from .storage import safe_path
             path=safe_path(Path(project_root).resolve(),image['relative_path'])
             require(image.get('alt') and image.get('source'),'image description and source required')
+            paragraph.paragraph_format.keep_with_next=True
             shape=doc.add_picture(str(path),width=Inches(5.5));shape._inline.docPr.set('descr',image['alt'])
+            doc.paragraphs[-1].paragraph_format.keep_with_next=True
             doc.add_paragraph(image['alt']+' — '+image['source'])
         for citation in block.get('citations',[]): doc.add_paragraph(str(citation))
     if note_id:

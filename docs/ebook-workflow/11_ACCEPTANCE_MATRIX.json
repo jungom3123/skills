@@ -7,9 +7,9 @@
   "source": "05_QUALITY_AND_ACCEPTANCE.md",
   "total": 48,
   "summary": {
-    "not_run": 23,
-    "passed": 23,
-    "blocked": 2
+    "passed": 24,
+    "blocked": 1,
+    "not_run": 23
   },
   "rules": [
     "모의 증거는 실제 Agent 증거를 대체하지 않는다.",
@@ -1214,8 +1214,8 @@
         "live_host",
         "visual_all_pages"
       ],
-      "status": "blocked",
-      "reason": "DOCX XML 요소 시험은 통과. 실제 Word 변환은 기존 PowerShell 실행 정책으로 차단되어 PDF/모든 페이지 시각 검사는 not_run.",
+      "status": "passed",
+      "reason": "Word 16.0을 사용자 PowerShell에서 실제 실행. 한글·40행 긴 표·목차·링크·각주·이미지가 포함된 가상 원고 4페이지를 원문 대조하고 전 페이지 시각 검사했다. 제한된 실행 계정의 차단은 유지하며 실제 책의 최종 출판 승인과는 별도다.",
       "evidence": [
         {
           "kind": "automated",
@@ -1227,9 +1227,17 @@
         {
           "kind": "environment_block",
           "report": "evidence/renderer-block.json"
+        },
+        {
+          "kind": "live_host",
+          "report": "evidence/word-render-validation.json"
+        },
+        {
+          "kind": "visual_all_pages",
+          "report": "evidence/word-render-validation.json"
         }
       ],
-      "environment_limitation": null
+      "environment_limitation": "성공은 Word가 설치되고 기존 정책이 허용하는 실제 사용자 세션에 한정. 샌드박스 계정은 기존 실행 정책으로 차단된다."
     },
     {
       "id": "AT-44",
@@ -1356,8 +1364,8 @@
       "environment_limitation": null
     }
   ],
-  "updated_at": "2026-10-14T15:40:06.138275+00:00",
-  "automated_unique_tests_passed": 65,
+  "updated_at": "2026-10-14T17:08:09.389189+00:00",
+  "automated_unique_tests_passed": 68,
   "current_concurrency": {
     "max_active_subagents": 8,
     "max_active_writers": 4,
