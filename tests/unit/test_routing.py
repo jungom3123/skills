@@ -10,12 +10,15 @@ from workflow.runtime.validation import ValidationError
 class RoutingTests(unittest.TestCase):
     def test_actual_dependency_waits_and_branching_is_parallel(self):
         graph=[{'chapter_id':'CH1','requires_actual':[]}, {'chapter_id':'CH2','requires_actual':['CH1']},
-               {'chapter_id':'CH3','requires_actual':['CH1']}, {'chapter_id':'CH4','requires_actual':['CH2','CH3']}]
+               {'chapter_id':'CH3','requires_actual':['CH1']}, {'chapter_id':'CH4','requires_actual':['CH1']}, {'chapter_id':'CH5','requires_actual':['CH2','CH3','CH4']}]
         self.assertEqual(ready_chapters(graph,set()),['CH1'])
-        self.assertEqual(ready_chapters(graph,{'CH1'}),['CH2','CH3'])
-        self.assertNotIn('CH4',ready_chapters(graph,{'CH1','CH2'}))
-        graph[0]['requires_actual']=['CH4']
+        self.assertEqual(ready_chapters(graph,{'CH1'}),['CH2','CH3','CH4'])
+        self.assertNotIn('CH5',ready_chapters(graph,{'CH1','CH2'}))
+        graph[0]['requires_actual']=['CH5']
         with self.assertRaises(ValidationError): validate_graph(graph)
+        sequential=[{'chapter_id':'CH1','requires_actual':[]},{'chapter_id':'CH2','requires_actual':['CH1']},{'chapter_id':'CH3','requires_actual':['CH2']},{'chapter_id':'CH4','requires_actual':['CH1','CH2','CH3']},{'chapter_id':'CH5','requires_actual':['CH4']}]
+        self.assertEqual(ready_chapters(sequential,{'CH1','CH2','CH3'}),['CH4'])
+        self.assertEqual(ready_chapters(sequential,{'CH1','CH2','CH3','CH4'}),['CH5'])
     def test_budget_reserves_qa_and_inflight_work(self):
         self.assertFalse(admit({'attempts':158},{'attempts':1},{'attempts':2})['allowed'])
         self.assertTrue(admit({'attempts':158},{},{'attempts':1})['allowed'])
@@ -30,6 +33,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(decide_retry([dict(failure,kind='transient')]*4,dict(failure,kind='transient'))['action'],'failed')
     def test_selective_fields_do_not_nest_previous_summaries(self):
         source={'H1':{'introduced_terms':['a'],'covered_topics':['b'],'constraints_and_caveats':['limit'],'unverified_items':['unknown']},
+                'UNRELATED':{'covered_topics':['large unrelated manuscript '*10000]},
                 'H4':{'covered_topics':['own'],'constraints_and_caveats':['only two'],'unverified_items':[]}}
         selected=select_handoffs([{'id':'H4','fields':['covered_topics'],'reason':'direct'},
                                   {'id':'H1','fields':['introduced_terms'],'reason':'term'}],source)

@@ -12,10 +12,23 @@ class Coordinator:
     def __init__(self, root):
         self.root=Path(root).absolute()
         require(not self.root.is_symlink(),'project root may not be symlink')
+        if self.root.exists():require(not(getattr(self.root.lstat(),'st_file_attributes',0)&0x400),'project root may not be reparse point')
         self.root=self.root.resolve(); self.state={}
 
     def _load(self):
         self.state,previous,sequence=replay(self.root)
+        if self.state and 'policy_snapshot' not in self.state:
+            # Early v1 journals used these fixed PRD defaults, before snapshots
+            # were persisted. Preserve the run and record the compatibility step.
+            from .policy import baseline
+            policy=baseline()
+            resources=policy['resources']
+            require(resources['max_root_dispatched_task_attempts']==200 and resources['max_research_search_requests']==120 and resources['max_automatic_run_seconds']==14400,'legacy policy cannot be inferred from changed defaults')
+            self.state['policy_snapshot']=policy;self.state['policy_hash']=digest(canonical(policy))
+            self.state['decisions'].append({'migration':'legacy_v1_policy_snapshot','reason':'adopt unchanged fixed v1 PRD defaults; preserve completed work','at':now()})
+        for source in self.state.get('materials',[]):
+            path=safe_path(self.root,source['relative_path'])
+            require(path.is_file() and digest(path.read_bytes())==source['content_hash'],'source material changed')
         for artifact in self.state.get('artifacts',{}).values():
             path=safe_path(self.root,artifact['relative_path'])
             require(path.is_file() and digest(path.read_bytes())==artifact['content_hash'],
@@ -48,12 +61,18 @@ class Coordinator:
 
     def start(self,data):
         brief=normalize_brief(data)
+        from .policy import baseline
+        policy=baseline()
         with self.transaction('start'):
             require(not self.state or self.state['status'] in ('completed','cancelled'),'active project run exists')
             require(not safe_path(self.root,f"books/{brief['book_id']}").exists(),'book id already used')
             self.state={'schema_version':'1.0','run_id':uid('RUN'),'brief':brief,'status':'running','phase':'persona_design',
+                        'policy_snapshot':policy,'policy_hash':digest(canonical(policy)),
                         'created_at':now(),'tasks':{},'artifacts':{},'latest':{},'submissions':{},'decisions':[],
                         'usage':{'attempts':0,'searches':0,'seconds':0},'release':None}
+            from .materials import import_materials
+            self.state['materials']=import_materials(self.root,brief['book_id'],data.get('materials',[]))
+            brief['author_perspective_refs']=[m['material_id'] for m in self.state['materials'] if m['purpose']=='author_perspective']
             atomic_write(safe_path(self.root,f"books/{brief['book_id']}/brief/brief.json"),canonical(brief))
         return copy.deepcopy(self.state)
 
@@ -71,8 +90,9 @@ class Coordinator:
 
     def issue(self,task_id,role,output_types,input_refs=None,details=None):
         identifier(task_id); require(role in ROLES,'unknown role')
-        from .contracts import KINDS
+        from .contracts import KINDS,ROLE_OUTPUTS
         require(isinstance(output_types,list) and output_types and set(output_types)<=KINDS,'invalid output contract')
+        require(set(output_types)<=ROLE_OUTPUTS[role]|{'context_request','change_request'},'role cannot produce requested artifacts')
         with self.transaction('issue'):
             require(self.state.get('status')=='running','run not running')
             require(task_id not in self.state['tasks'],'task already exists')
@@ -101,8 +121,20 @@ class Coordinator:
             require(manifest['book_id']==self.state['brief']['book_id'] and manifest['run_id']==self.state['run_id'],'wrong run')
             task=self.state['tasks'].get(manifest['task_id'])
             require(task and task['status'] in ('running','submitted') and task['attempt_id']==manifest['attempt_id'],'inactive or old attempt')
+            if self.state['brief'].get('execution_mode','live')=='live':
+                require(task.get('agent_id') and task.get('dispatch_state')=='terminal' and task.get('host_status')=='completed','live submission requires completed host execution evidence')
+                packet_raw=safe_path(self.root,task['packet_path']).read_bytes()
+                require(digest(packet_raw)==task['packet_hash'],'dispatch packet changed')
+                packet=json.loads(packet_raw)
+                require(packet['input_snapshot']==task['input_refs'] and digest(packet['instructions'].encode())==packet['instruction_hash'],'dispatch input or role mismatch')
             for ref in task['input_refs']: self.check_ref(ref)
-            require(set(f['artifact_type'] for f in manifest['files'])==set(task['output_types']),'output contract mismatch')
+            request_types={'context_request','change_request'}
+            actual_types={f['artifact_type'] for f in manifest['files']}
+            requests_only=actual_types<=request_types
+            require(requests_only or actual_types-request_types==set(task['output_types']),'output contract mismatch')
+            if task.get('expected_artifacts') and not requests_only:
+                expected={(a['artifact_id'],a['artifact_type']) for a in task['expected_artifacts']}
+                require({(a['artifact_id'],a['artifact_type']) for a in manifest['files'] if a['artifact_type'] not in request_types}==expected,'revision must preserve logical artifact identities')
             prepared=[]
             for item in manifest['files']:
                 path=safe_path(self.root,task['submission_dir']+'/'+item['relative_path'])
@@ -110,6 +142,30 @@ class Coordinator:
                 raw=path.read_bytes(); require(digest(raw)==item['content_hash'],'submitted hash mismatch')
                 require(item['media_type']=='application/json','v1 payloads must use JSON with stable block IDs')
                 payload=validate_payload(item['artifact_type'],json.loads(raw))
+                kind=item['artifact_type']
+                if kind in ('chapter_draft','integrated_manuscript'):
+                    from .materials import validate_author_attribution
+                    validate_author_attribution(payload['blocks'],self.state.get('materials',[]))
+                if kind=='persona_set':
+                    people=payload['personas']; require(isinstance(people,list) and len(people)==10,'exactly ten personas required')
+                    require(len({identifier(p['persona_id']) for p in people})==10,'persona ids must be unique')
+                if kind=='interview_record':
+                    from .interview import validate_interview
+                    validate_interview(payload,task['details'].get('task',{}).get('persona',{}))
+                if kind=='research_asset':
+                    from .research import validate_research_asset
+                    validate_research_asset(payload)
+                if kind=='qa_report':
+                    require(task['role'] in ('editor','fact-checker','integrator','publisher'),'QA role required')
+                    require(payload['reviewer_task']==task['task_id'],'wrong reviewer identity')
+                    require(payload['target_refs'] and all(r in task['input_refs'] for r in payload['target_refs']),'QA target outside task inputs')
+                if kind=='dependency_plan':
+                    from .scheduler import validate_graph
+                    validate_graph(payload['chapters'])
+                if kind=='interview_synthesis':
+                    expected=[r for r in task['input_refs'] if self.check_ref(r)['artifact_type']=='interview_record']
+                    require(len(payload['interview_refs'])==10 and {ref_key(r) for r in payload['interview_refs']}=={ref_key(r) for r in expected},'synthesis must cite exactly the ten assigned records')
+                    for ref in payload['interview_refs']:self.check_ref(ref)
                 oldkey=self.state['latest'].get(item['artifact_id']); old=self.state['artifacts'].get(oldkey)
                 if old: require(old['producer_role']==task['role'] and old['artifact_type']==item['artifact_type'],'artifact ownership/type conflict')
                 else: require(item['artifact_id'].casefold() not in {k.casefold() for k in self.state['latest']},'artifact id alias')
@@ -118,22 +174,69 @@ class Coordinator:
                 metadata=dict(schema_version='1.0',artifact_id=item['artifact_id'],artifact_type=item['artifact_type'],version=version,
                               book_id=manifest['book_id'],run_id=manifest['run_id'],task_id=task['task_id'],attempt_id=task['attempt_id'],
                               producer_role=task['role'],role_version=task['role_version'],policy_version=task['policy_version'],skill_version=task['skill_version'],
-                              input_refs=copy.deepcopy(task['input_refs']),relative_path=destination,media_type=item['media_type'],content_hash=digest(raw),
+                              input_refs=copy.deepcopy(task['input_refs']+task['details'].get('provenance_refs',[])),relative_path=destination,media_type=item['media_type'],content_hash=digest(raw),
                               created_at=now(),validity_status='accepted',impact_status='clean',qa_report_refs=[],
                               supersedes_ref=artifact_ref(old) if old else None,sensitivity='project_private',usage_constraints=['no_automatic_distribution'])
+                metadata['execution_mode']=self.state['brief'].get('execution_mode','live')
+                metadata['instruction_hash']=task.get('instruction_hash')
+                metadata['packet_hash']=task.get('packet_hash')
                 prepared.append((metadata,raw,payload))
+            candidates={ref_key(a):(a,p) for a,_,p in prepared}
+            for metadata,raw,payload in prepared:
+                if metadata['artifact_type']=='handoff_summary':
+                    source=payload['source_ref']; validate_ref(source)
+                    if ref_key(source) in candidates:
+                        a,draft=candidates[ref_key(source)]
+                        require(a['content_hash']==source['content_hash'],'summary source hash mismatch')
+                    else:
+                        a=self.check_ref(source); draft=self.read(source)
+                    require(a['artifact_type']=='chapter_draft' and draft['chapter_id']==payload['chapter_id'],'summary source chapter mismatch')
+                    if source not in metadata['input_refs']: metadata['input_refs'].append(source)
+                    anchors={b['id'] for b in draft['blocks']}
+                    for field in ('covered_topics','introduced_terms','constraints_and_caveats','open_loops'):
+                        for entry in payload[field]:
+                            if isinstance(entry,dict) and entry.get('source_anchor'):
+                                require(entry['source_anchor'] in anchors,'summary anchor missing')
+                if metadata['supersedes_ref']:
+                    from .impact import affected_consumers
+                    for key in affected_consumers(metadata['supersedes_ref'],self.state['artifacts']):
+                        self.state['artifacts'][key]['impact_status']='needs_impact_review'
+                    self.state['release']=None
             for metadata,raw,_ in prepared:
                 atomic_write(safe_path(self.root,metadata['relative_path']),raw)
                 self.state['artifacts'][ref_key(metadata)]=metadata
                 self.state['latest'][metadata['artifact_id']]=ref_key(metadata)
             refs=[artifact_ref(a) for a,_,_ in prepared]
+            if task['role']=='fact-checker':
+                from .claim_cache import reusable_verdicts,remember_verdicts
+                from .quality import validate_fact_report
+                inputs=[self.check_ref(r) for r in task['input_refs']]
+                drafts=[a for a in inputs if a['artifact_type']=='chapter_draft']
+                claims=[self.read(artifact_ref(a))['claims'] for a in inputs if a['artifact_type']=='claim_register']
+                sources=[artifact_ref(a) for a in inputs if a['artifact_type']=='research_asset']
+                assets={self.read(r)['asset_id']:self.read(r) for r in sources}
+                for a,_,report in prepared:
+                    if a['artifact_type']=='qa_report' and report['verdict']=='pass' and drafts and claims:
+                        validate_fact_report(self.read(artifact_ref(drafts[0])),claims[0],report,assets,reusable_verdicts(self,claims[0],sources))
+                        for verdict in report.get('claim_verdicts',[]):
+                            if verdict.get('reused_from') and verdict['reused_from'] not in a['input_refs']:a['input_refs'].append(verdict['reused_from'])
+                        remember_verdicts(self,claims[0],sources,report,artifact_ref(a))
             self.state['submissions'][manifest['submission_id']]={'manifest_hash':digest(canonical(manifest)),'refs':refs}
-            task['status']='accepted'; task['output_refs']=refs
+            requests=[artifact_ref(a) for a,_,_ in prepared if a['artifact_type'] in request_types]
+            main_refs=[artifact_ref(a) for a,_,_ in prepared if a['artifact_type'] not in request_types]
+            task['status']='blocked' if requests else 'accepted'
+            if requests:task['request_refs']=requests
+            if main_refs:task['output_refs']=main_refs
         return refs
 
     def set_status(self,status,reason):
         allowed={'running':{'paused','blocked','cancelled'},'paused':{'running','cancelled'},'blocked':{'running','cancelled'}}
         with self.transaction('run status'):
             require(status in allowed.get(self.state['status'],set()),'invalid run transition')
+            from datetime import datetime,timezone
+            if status in ('paused','blocked'): self.state['paused_at']=now()
+            elif status=='running' and self.state.get('paused_at'):
+                elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(self.state.pop('paused_at'))).total_seconds()
+                self.state['paused_seconds']=self.state.get('paused_seconds',0)+max(0,elapsed)
             self.state['status']=status; self.state['decisions'].append({'at':now(),'status':status,'reason':reason})
         return copy.deepcopy(self.state)

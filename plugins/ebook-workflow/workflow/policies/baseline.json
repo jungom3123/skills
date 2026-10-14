@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "POLICY-BASELINE-1.0",
+  "concurrency": {
+    "max_active_subagents": 4,
+    "max_active_runs_per_project": 1,
+    "allow_unmanaged_child_delegation": false,
+    "includes_interview_research_writer_review_integration": true,
+    "primary_coordination_thread_counts_as_subagent": false
+  },
+  "interview": {
+    "persona_count": 10,
+    "personas_redesigned_per_book": true,
+    "cross_persona_answer_sharing": false,
+    "synthesis_requires_all_valid_interviews": true,
+    "default_evidence_type": "simulated_statement",
+    "default_finding_validation_status": "hypothesis"
+  },
+  "context": {
+    "handoff_target_tokens": 350,
+    "handoff_default_max_tokens": 600,
+    "writer_packet_target_tokens": 6000,
+    "writer_packet_default_max_tokens": 8000,
+    "budget_scope": "project_managed_initial_task_input",
+    "automatic_parent_context_is_counted_separately_when_observable": true,
+    "allow_full_manuscript_by_default": false,
+    "allow_unlogged_critical_information_truncation": false,
+    "require_original_source_for_fact_verification": true,
+    "budget_exception_requires_logged_reason": true
+  },
+  "quality": {
+    "core_rubric_min_score": 3,
+    "rubric_max_score": 4,
+    "high_risk_claim_verification_ratio": 1.0,
+    "medium_risk": {
+      "critical_premises_ratio": 1.0,
+      "remaining_sample_ratio": 0.2,
+      "minimum_per_chapter": 5
+    },
+    "low_risk": {
+      "sample_ratio": 0.1,
+      "minimum_per_chapter": 3
+    },
+    "nonfactual_classification_audit": {
+      "sample_ratio": 0.05,
+      "minimum_blocks_per_chapter": 3
+    },
+    "sample_rounding": "ceil_then_cap_at_population",
+    "sample_seed_recorded": true,
+    "major_sample_error_escalation": "full_affected_chapter_stratum_and_related_source_or_failure_scope",
+    "final_editorial_raw_text_coverage_ratio": 1.0,
+    "all_rendered_pages_reviewed": true,
+    "automatic_final_human_approval": false
+  },
+  "retries": {
+    "same_cause_quality_failure_limit": 3,
+    "quality_attempts_per_logical_task_limit": 6,
+    "transient_technical_attempt_limit": 5,
+    "permanent_auth_or_permission_retry": false,
+    "failure_signature_fields": [
+      "rule_id",
+      "target_id",
+      "root_cause_category"
+    ]
+  },
+  "resources": {
+    "warning_fraction": 0.8,
+    "stop_new_dispatch_fraction": 1.0,
+    "qa_and_publishing_reserve_fraction": 0.2,
+    "max_root_dispatched_task_attempts": 200,
+    "max_research_search_requests": 120,
+    "max_automatic_run_seconds": 14400,
+    "monetary_budget": null,
+    "monetary_budget_rule": "use_an_explicit_existing_budget_when_available_otherwise_report_unknown_and_enforce_observable_resource_limits",
+    "actual_and_estimated_usage_must_be_distinguished": true,
+    "reservation_required_for_inflight_work": true,
+    "new_paid_service_enrollment_allowed": false
+  },
+  "publication": {
+    "language_default": "ko",
+    "length_tolerance_ratio_default": 0.1,
+    "same_frozen_manuscript_for_all_outputs": true,
+    "output_formats": [
+      "docx",
+      "pdf"
+    ],
+    "final_approval_bound_to_artifact_hashes": true,
+    "automatic_public_distribution": false
+  },
+  "implementation_note": "Runtime defaults; host-only controls remain policy_and_detection until evidenced."
+}

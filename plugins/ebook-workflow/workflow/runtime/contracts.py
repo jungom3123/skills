@@ -7,6 +7,11 @@ from uuid import uuid4
 SCHEMA_VERSION = '1.0'
 ROLES = {'interview', 'research', 'architect', 'writer', 'fact-checker',
          'editor', 'integrator', 'publisher'}
+ROLE_OUTPUTS = {
+    'interview':{'persona_set','interview_questions','interview_answers','interview_record','interview_synthesis'},
+    'research':{'research_asset'},'architect':{'book_bible','chapter_blueprint','dependency_plan'},
+    'writer':{'chapter_draft','handoff_summary','claim_register'},'fact-checker':{'qa_report','research_asset'},
+    'editor':{'qa_report'},'integrator':{'integrated_manuscript','qa_report'},'publisher':{'qa_report'}}
 KINDS = {'persona_set', 'interview_questions', 'interview_answers', 'interview_record',
          'interview_synthesis', 'research_asset', 'book_bible', 'chapter_blueprint',
          'dependency_plan', 'chapter_draft', 'handoff_summary', 'claim_register',

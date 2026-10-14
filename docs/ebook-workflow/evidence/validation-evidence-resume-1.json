@@ -1,0 +1,86 @@
+{
+  "validation_type": "actual product execution with fictional content",
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "phase": "interview",
+  "status": "stopped_at_next_runtime_blocker",
+  "prior_blocker": "UTF-8 CLI output regression fixed by parent; existing run resumed without repeating persona design",
+  "counts": {
+    "persona_sets_accepted": 1,
+    "personas": 10,
+    "question_artifacts_accepted": 0,
+    "interview_records_accepted": 0,
+    "qa_reports_accepted": 0,
+    "syntheses_accepted": 0,
+    "actual_workers_spawned": 2
+  },
+  "worker": {
+    "agent_id": "/root/skill_baseline/int_persona_desk_01_q",
+    "host_status": "completed",
+    "fork_turns": "none",
+    "packet_id": "PACKET-056e14b0011f4bf69904aaaa66003546",
+    "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-056e14b0011f4bf69904aaaa66003546.json",
+    "packet_hash": "51f44df15cfb13156458f7dfbc118f1ba20a8ec4b38247cf3be9fcfc012a1d35",
+    "manifest": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-Q\\ATTEMPT-49d7d9b15e4043afb24ec393da2849cb\\submission_manifest.json",
+    "artifact": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-Q\\ATTEMPT-49d7d9b15e4043afb24ec393da2849cb\\interview_questions.json",
+    "artifact_keys": [
+      "schema_version",
+      "interview_id",
+      "persona_id",
+      "persona_version",
+      "skill_version",
+      "data_type",
+      "stage",
+      "simulation_notice",
+      "questions"
+    ]
+  },
+  "blocker": {
+    "operation": "submit",
+    "error": "missing mode",
+    "observed_exec_exit_code": 1,
+    "reproduction_powershell": "& 'C:\\Users\\pwns3\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\plugins\\ebook-workflow\\scripts\\ebook_workflow.py' submit --project-root 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews' --payload 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-Q\\ATTEMPT-49d7d9b15e4043afb24ec393da2849cb\\submission_manifest.json' --output 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\submit-int-01-q.json'",
+    "observation": "The questions payload has no mode field; the worker packet names output type interview_questions but does not specify its required intermediate payload fields."
+  },
+  "orchestration_mistake": {
+    "description": "The operator put next and dispatch after submit in one exec without branching on its exit status. Both calls ran after the rejection.",
+    "actual_effects": [
+      "next issued INT-PERSONA-DESK-02-Q with no dispatch",
+      "dispatch INT-PERSONA-DESK-01-A failed because that task does not exist"
+    ],
+    "no_additional_worker_spawned": true
+  },
+  "phase_gate": {
+    "persona_design_to_interview": "passed",
+    "interview_to_synthesis": "not_run"
+  },
+  "task_states": [
+    {
+      "task_id": "INT-PERSONA-DESK-01-Q",
+      "status": "running",
+      "agent_id": "/root/skill_baseline/int_persona_desk_01_q",
+      "dispatch_state": "terminal",
+      "host_status": "completed"
+    },
+    {
+      "task_id": "INT-PERSONA-DESK-02-Q",
+      "status": "running",
+      "agent_id": null,
+      "dispatch_state": null,
+      "host_status": null
+    },
+    {
+      "task_id": "PERSONAS",
+      "status": "accepted",
+      "agent_id": "/root/skill_baseline/personas",
+      "dispatch_state": "terminal",
+      "host_status": "completed"
+    }
+  ],
+  "scope": {
+    "product_code_modified": false,
+    "settings_modified": false,
+    "git_modified": false,
+    "notion_modified": false,
+    "rendering": "not_attempted"
+  }
+}

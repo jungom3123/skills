@@ -1,0 +1,51 @@
+{
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "phase": "interview",
+  "blocker": {
+    "operation": "dispatch",
+    "error": "'policy_snapshot'",
+    "observed_exec_exit_code": 1,
+    "task_id": "INT-PERSONA-DESK-05-Q",
+    "state_keys": [
+      "artifacts",
+      "brief",
+      "created_at",
+      "decisions",
+      "latest",
+      "phase",
+      "release",
+      "run_id",
+      "schema_version",
+      "status",
+      "submissions",
+      "tasks",
+      "updated_at",
+      "usage"
+    ],
+    "reproduction_powershell": "'{\"task_id\": \"INT-PERSONA-DESK-05-Q\", \"host_child_capacity\": 2}' | & 'C:\\Users\\pwns3\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\plugins\\ebook-workflow\\scripts\\ebook_workflow.py' dispatch --project-root 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews' --payload -",
+    "source_observation": "dispatch.py indexes state policy_snapshot resources, but the existing run state has no policy_snapshot or policy_hash"
+  },
+  "accepted_counts": {
+    "Q": 4,
+    "A": 4,
+    "F": 4,
+    "R": 4
+  },
+  "accepted_qa": 3,
+  "active_workers": [],
+  "product_modified": false,
+  "reconciliation": "Existing PERSONA-04-R completed, terminal recorded, manifest accepted; no further dispatches",
+  "resolution": {
+    "type": "compatibility migration, not task regeneration",
+    "run_id_unchanged": true,
+    "policy_snapshot_present": true,
+    "policy_hash_present": true,
+    "migration_decisions": [
+      {
+        "at": "2026-10-14T15:12:47.696065+00:00",
+        "migration": "legacy_v1_policy_snapshot",
+        "reason": "adopt unchanged fixed v1 PRD defaults; preserve completed work"
+      }
+    ]
+  }
+}

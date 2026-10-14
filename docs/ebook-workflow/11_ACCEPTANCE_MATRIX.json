@@ -3,20 +3,20 @@
   "date": "2026-10-14",
   "timezone": "Asia/Seoul",
   "scope": "implementation_acceptance_tracking_not_test_results",
-  "implementation_status": "awaiting_plan_review",
+  "implementation_status": "source_implemented_acceptance_incomplete",
   "source": "05_QUALITY_AND_ACCEPTANCE.md",
   "total": 48,
   "summary": {
-    "passed": 0,
-    "failed": 0,
-    "blocked": 0,
-    "not_run": 48
+    "not_run": 22,
+    "passed": 24,
+    "blocked": 2
   },
   "rules": [
     "모의 증거는 실제 Agent 증거를 대체하지 않는다.",
     "automated는 구현 후 프로그램/프로세스 검증 예정이며 현재 결과가 아니다.",
     "live_host의 의미 판정은 실제 역할 실행과 원문 근거를 포함한다.",
-    "실제 3개 책과 각 책 10개 인터뷰의 종단 실행은 T11에서 별도로 필수 검증한다."
+    "실제 3개 책과 각 책 10개 인터뷰의 종단 실행은 T11에서 별도로 필수 검증한다.",
+    "각 AT의 status는 전체 조건의 수용 상태다. 부분 자동 시험과 실제 부분 실행은 evidence에 별도로 남긴다."
   ],
   "cases": [
     {
@@ -33,7 +33,7 @@
         "automated"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -50,10 +50,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_contracts.ContractTests.test_four_inputs_normalize_and_isolate_books"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-03",
@@ -69,10 +81,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_cli.CLITests.test_start_status_pause_resume_from_new_processes"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-04",
@@ -90,9 +114,17 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": "현재 호스트는 부모 포함 4슬롯으로 자식 4개의 실제 동시 시험 불가. 모의 4개 및 실제 3개 결과를 정확히 4개 시험 통과로 대체하지 않음."
+      "reason": "네 프로세스 동시 독립 제출 통과. 실제 자식 4개 동시 실행은 현재 부모 포함 4슬롯 환경에서 not_run.",
+      "evidence": [
+        {
+          "kind": "process_simulation",
+          "tests": [
+            "tests.integration.test_parallel_submissions.ParallelSubmissionTests.test_four_processes_submit_separate_files_single_registrar_accepts"
+          ]
+        }
+      ],
+      "environment_limitation": "현재 호스트는 부모 포함 4슬롯으로 자식 4개의 실제 동시 시험 불가. 모의 4개 및 실제 3개 결과를 정확히 4개 시험 통과로 대체하지 않음.",
+      "automated_status": "passed"
     },
     {
       "id": "AT-05",
@@ -112,7 +144,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -132,10 +164,23 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_crash.CrashTests.test_process_exit_before_journal_commit_keeps_old_state",
+            "tests.integration.test_storage.StorageTests.test_uncommitted_artifact_is_orphan_not_accepted"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-07",
@@ -151,10 +196,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_crash.CrashTests.test_process_exit_after_commit_before_index_replays"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-08",
@@ -170,10 +227,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_storage.StorageTests.test_duplicate_submission_is_idempotent_and_recovery_ignores_index"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-09",
@@ -193,10 +262,26 @@
         "automated",
         "live_host"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "자동 슬롯 경계 검사와 실제 23개 worker 실행에서 최대 동시 product worker 2개(별도 조정 Agent 포함 자식 3개)로 상한 이내 운영.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_dispatch.DispatchTests.test_capacity_and_terminal_confirmation"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        },
+        {
+          "kind": "live_host",
+          "report": "evidence/live-validation-summary.json"
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-10",
@@ -213,10 +298,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_storage.StorageTests.test_second_active_run_and_lock_are_blocked"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-11",
@@ -233,9 +330,14 @@
         "automated",
         "live_host"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
+      "status": "blocked",
+      "reason": "실제 인터뷰 4건 완료·3건 독립 QA 통과 후 새 Agent 생성이 agent thread limit reached로 차단. 10건 미충족, 종합 0건.",
+      "evidence": [
+        {
+          "kind": "live_host_partial",
+          "report": "evidence/live-validation-summary.json"
+        }
+      ],
       "environment_limitation": null
     },
     {
@@ -254,8 +356,16 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
+      "reason": "2개 sentinel 분리 입력 smoke와 4개 실제 독립 인터뷰 단계 기록은 확보. 10명 전체 독립성 시나리오는 host 한도로 미완료.",
+      "evidence": [
+        {
+          "kind": "live_host_partial",
+          "reports": [
+            "evidence/live-host-smoke.json",
+            "evidence/live-worker-ledger.json"
+          ]
+        }
+      ],
       "environment_limitation": null
     },
     {
@@ -272,10 +382,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_quality.QualityTests.test_interview_cannot_cite_nonexistent_answer"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-14",
@@ -292,8 +414,15 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
+      "reason": "소스/ZIP의 전용 Skill 2개 검사 통과. 호스트에 플러그인을 설치해 탐색하는 시험은 미실행; 기존 설정 자동 수정 없음.",
+      "evidence": [
+        {
+          "kind": "package_static",
+          "tests": [
+            "tests.unit.test_packaging.PackagingTests.test_package_contains_two_skills_and_no_runtime_data"
+          ]
+        }
+      ],
       "environment_limitation": null
     },
     {
@@ -312,10 +441,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_quality.QualityTests.test_simulated_effect_cannot_be_promoted_to_verified_fact"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-16",
@@ -331,10 +472,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_quality.QualityTests.test_search_summary_cannot_verify_claim"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-17",
@@ -352,10 +505,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_actual_dependency_waits_and_branching_is_parallel"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-18",
@@ -375,10 +540,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_actual_dependency_waits_and_branching_is_parallel"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-19",
@@ -396,7 +573,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -414,10 +591,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_selective_fields_do_not_nest_previous_summaries"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-21",
@@ -435,7 +624,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -455,7 +644,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -473,10 +662,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_budget_does_not_silently_truncate_and_source_anchor_must_exist"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-24",
@@ -492,10 +693,23 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_review_regressions.ReviewRegressionTests.test_writer_revision_invalidates_review_and_preserves_artifact_identity",
+            "tests.unit.test_routing.RoutingTests.test_transitive_impact_includes_consumed_weak_link"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-25",
@@ -511,10 +725,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_review_regressions.ReviewRegressionTests.test_equivalence_reuse_tracks_subsequent_source_revision"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-26",
@@ -531,10 +757,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_actual_dependency_waits_and_branching_is_parallel"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-27",
@@ -553,7 +791,7 @@
         "automated"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -572,7 +810,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -593,7 +831,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -612,7 +850,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -631,7 +869,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -649,7 +887,7 @@
         "automated"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -669,8 +907,15 @@
         "automated"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
+      "reason": "조건·시점·원자료 버전의 정확 일치 재사용 키와 캐시 구현/단위 시험 존재. 실제 반복 주장 검증 재사용 시나리오는 미실행.",
+      "evidence": [
+        {
+          "kind": "automated_partial",
+          "tests": [
+            "tests.unit.test_claim_cache.ClaimCacheTests.test_only_same_claim_conditions_time_and_source_can_reuse"
+          ]
+        }
+      ],
       "environment_limitation": null
     },
     {
@@ -687,10 +932,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_flow.FlowTests.test_quality_retries_get_new_attempt_then_block"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-35",
@@ -706,10 +963,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_retry_limits_same_cause_alternating_and_permanent"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-36",
@@ -725,10 +994,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_retry_limits_same_cause_alternating_and_permanent"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-37",
@@ -745,10 +1026,22 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_routing.RoutingTests.test_budget_reserves_qa_and_inflight_work"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-38",
@@ -765,10 +1058,23 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_operations.OperationTests.test_search_budget_rejects_overrun_before_reservation",
+            "tests.unit.test_routing.RoutingTests.test_budget_reserves_qa_and_inflight_work"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-39",
@@ -787,7 +1093,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -810,7 +1116,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -831,7 +1137,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "필수 시나리오 전체 미실행. 자동 시험 부분 결과를 실제 Agent/출판 수용 통과로 승격하지 않음.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -852,10 +1158,23 @@
       "required_evidence_modes": [
         "automated"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "명시된 프로그램 동작 시험 통과; 실제 책 품질이나 출판 완료 주장은 아님.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_integration.IntegrationTests.test_missing_reordered_and_modified_blocks_rejected",
+            "tests.unit.test_review_regressions.ReviewRegressionTests.test_writer_revision_invalidates_review_and_preserves_artifact_identity"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-43",
@@ -873,9 +1192,21 @@
         "live_host",
         "visual_all_pages"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
+      "status": "blocked",
+      "reason": "DOCX XML 요소 시험은 통과. 실제 Word 변환은 기존 PowerShell 실행 정책으로 차단되어 PDF/모든 페이지 시각 검사는 not_run.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.unit.test_document_elements.DocumentElementTests.test_links_footnotes_table_text_and_toc_survive_docx",
+            "tests.unit.test_document_elements.DocumentElementTests.test_ragged_table_rejected_instead_of_losing_cells"
+          ]
+        },
+        {
+          "kind": "environment_block",
+          "report": "evidence/renderer-block.json"
+        }
+      ],
       "environment_limitation": null
     },
     {
@@ -894,7 +1225,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "버전·승인·검토 범위의 자동 방어 시험은 존재하나, 실제 렌더 결과/사용자 승인/전체 원문 실제 편집 시나리오는 미실행.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -914,7 +1245,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "버전·승인·검토 범위의 자동 방어 시험은 존재하나, 실제 렌더 결과/사용자 승인/전체 원문 실제 편집 시나리오는 미실행.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -936,7 +1267,7 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "버전·승인·검토 범위의 자동 방어 시험은 존재하나, 실제 렌더 결과/사용자 승인/전체 원문 실제 편집 시나리오는 미실행.",
       "evidence": [],
       "environment_limitation": null
     },
@@ -959,10 +1290,26 @@
         "automated",
         "live_host"
       ],
-      "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
-      "evidence": [],
-      "environment_limitation": null
+      "status": "passed",
+      "reason": "모의 전체 흐름과 실제 일부 실행을 별도 기록. 모의 성공을 실제 전체 수용으로 표시하지 않음.",
+      "evidence": [
+        {
+          "kind": "automated",
+          "tests": [
+            "tests.integration.test_simulated_flow.SimulatedFlowTests.test_explicit_pipeline_reaches_publication_but_never_human_completion"
+          ],
+          "reports": [
+            "evidence/automated-tests.json",
+            "evidence/automated-fast-tests.json"
+          ]
+        },
+        {
+          "kind": "live_host",
+          "report": "evidence/live-validation-summary.json"
+        }
+      ],
+      "environment_limitation": null,
+      "automated_status": "passed"
     },
     {
       "id": "AT-48",
@@ -982,9 +1329,11 @@
         "live_host"
       ],
       "status": "not_run",
-      "reason": "제품 구현 전 승인용 계획 단계",
+      "reason": "버전·승인·검토 범위의 자동 방어 시험은 존재하나, 실제 렌더 결과/사용자 승인/전체 원문 실제 편집 시나리오는 미실행.",
       "evidence": [],
       "environment_limitation": null
     }
-  ]
+  ],
+  "updated_at": "2026-10-14T15:40:06.138275+00:00",
+  "automated_unique_tests_passed": 59
 }

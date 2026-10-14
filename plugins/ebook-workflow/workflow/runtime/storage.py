@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import ctypes
 from pathlib import Path
 from uuid import uuid4
 from .contracts import canonical, digest
@@ -18,11 +19,19 @@ def safe_path(root, relative):
         require(not any(ord(c)<32 or c in '<>"|?*' for c in part),'unsafe path character')
     result=root
     for part in parts:
-        if result.exists():
-            matches=[p.name for p in result.iterdir() if p.name.casefold()==part.casefold()]
-            require(not matches or matches==[part],'case alias rejected')
         result=result/part
         if result.exists() or result.is_symlink():
+            if os.name=='nt':
+                buffer=ctypes.create_unicode_buffer(32768)
+                try: native_path=str(result.relative_to(Path.cwd().resolve()))
+                except ValueError: native_path=str(result)
+                length=ctypes.windll.kernel32.GetLongPathNameW(native_path,buffer,len(buffer))
+                if 0<length<len(buffer):
+                    require(Path(buffer.value).name==part,'filesystem alias rejected')
+                else:
+                    # Sandboxes may deny ancestor enumeration to this API while
+                    # granting the project itself. Check this component locally.
+                    require(part in {entry.name for entry in result.parent.iterdir()},'filesystem alias rejected')
             stat=result.lstat()
             require(not result.is_symlink() and not (getattr(stat,'st_file_attributes',0)&0x400),'reparse point rejected')
             require(not result.is_file() or stat.st_nlink==1,'hardlink rejected')

@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-14",
+  "kind": "live_host_contract_smoke",
+  "cases": [
+    {
+      "task_id": "SKILL-P01",
+      "agent_id": "/root/live_interview_p01",
+      "fork_turns": "none",
+      "packet_hash": "6178d047f0225a4be74c835dece8357c0a87b32f2d720e7843ece10b02579db7",
+      "manifest_hash": "4a0273cb445047e49c97781e74c5bf15c47a51862ac550e3ea1eb29f0d24f13a",
+      "accepted_refs": [
+        {
+          "artifact_id": "ARTIFACT-f7a917191f324194920bb5e1aa19b74b",
+          "version": 1,
+          "content_hash": "d31af588a1545bbb238d642a744e1e771b0c905559b00252d629f67368df2e49"
+        }
+      ],
+      "foreign_sentinel_absent": true
+    },
+    {
+      "task_id": "SKILL-P02",
+      "agent_id": "/root/live_interview_p02",
+      "fork_turns": "none",
+      "packet_hash": "a907b37fb0f2333bee8e658e9813cb5e42436ade93ccfc8563f8f52c796edee1",
+      "manifest_hash": "4f07ea86b48cb1505d6f3b51373b83206fbe6680caf72182bc842996b74302c2",
+      "accepted_refs": [
+        {
+          "artifact_id": "ARTIFACT-578ab0b83e71444eaa3c7f32b080cdda",
+          "version": 1,
+          "content_hash": "322f0a2f5a623016d1ff70a396e490d10355d97ec03d0c87b9486ee5933aab59"
+        }
+      ],
+      "foreign_sentinel_absent": true
+    }
+  ],
+  "limitations": [
+    "Two isolated input packets and accepted structured records; not ten interviews.",
+    "No four-stage interview validation in these two smoke cases.",
+    "Output sentinel absence does not prove OS read isolation."
+  ]
+}

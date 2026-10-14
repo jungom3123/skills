@@ -21,6 +21,14 @@ def apply_impact(c,old,new,kind,reason):
             a=c.state['artifacts'][key]
             a['impact_status']='affected' if kind=='meaning_changed' else 'reviewed_no_change'
             if kind=='meaning_changed': a['validity_status']='stale'; a['handoff_ready']=False
+            else:
+                if new not in a['input_refs']:a['input_refs'].append(new)
+                if a['artifact_type']=='handoff_summary':
+                    import json
+                    from .storage import safe_path
+                    payload=json.loads(safe_path(c.root,a['relative_path']).read_bytes())
+                    if payload['source_ref']['artifact_id']==new['artifact_id']:
+                        a['equivalent_source_ref']=new
         c.state['decisions'].append({'at':now(),'old':old,'new':new,'kind':kind,'reason':reason,'affected':affected})
         # A byte change always invalidates output approval, even if meaning is equivalent.
         c.state['release']=None

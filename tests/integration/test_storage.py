@@ -36,6 +36,14 @@ class StorageTests(unittest.TestCase):
         with ProjectLock(self.root):
             with self.assertRaises(ValidationError):
                 with ProjectLock(self.root): pass
+    def test_legacy_run_recovers_pinned_policy_without_restarting(self):
+        original=self.c.state['run_id']
+        with self.c.transaction('legacy fixture'):
+            self.c.state.pop('policy_snapshot');self.c.state.pop('policy_hash')
+        c=Coordinator(self.root);state=c.recover()
+        self.assertEqual(state['run_id'],original)
+        self.assertEqual(state['policy_snapshot']['resources']['max_root_dispatched_task_attempts'],200)
+        self.assertTrue(any(d.get('migration')=='legacy_v1_policy_snapshot' for d in state['decisions']))
     def test_old_attempt_and_cancelled_task_are_not_accepted(self):
         task=self.task(); m=submit(self.c,task)
         self.c.cancel(task['task_id'])
@@ -52,6 +60,8 @@ class StorageTests(unittest.TestCase):
         task=self.task(); m=submit(self.c,task); m['files'][0]['content_hash']='0'*64
         with self.assertRaises(ValidationError): self.c.accept(m)
         self.assertEqual(self.c.state['artifacts'],{})
+    def test_fact_checker_cannot_be_assigned_manuscript_writes(self):
+        with self.assertRaises(ValidationError):self.c.issue('FACT-WRITE','fact-checker',['chapter_draft'])
     def test_uncommitted_artifact_is_orphan_not_accepted(self):
         p=self.root/'books'/self.c.state['brief']['book_id']/'artifacts'/'orphan.json'
         p.parent.mkdir(parents=True,exist_ok=True); p.write_text('{}')

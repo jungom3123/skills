@@ -48,10 +48,7 @@ def validate_submission(data):
         validate_ref(dict(artifact_id=item['artifact_id'], version=1, content_hash=item['content_hash']))
     return data
 
-def validate_payload(kind, data):
-    require(kind in KINDS, 'unknown payload')
-    fields(data, ('schema_version',))
-    require(data['schema_version']=='1.0','unsupported schema version')
+def payload_fields(kind):
     required={
         'persona_set':('personas',), 'interview_questions':('persona_id','questions','mode'),
         'interview_answers':('persona_id','transcript','mode'),
@@ -66,7 +63,69 @@ def validate_payload(kind, data):
         'integrated_manuscript':('chapter_refs','blocks'),
         'context_request':('requester_task','missing_information','why_needed','requested_refs_or_topics','blocking','max_scope','known_versions'),
         'change_request':('target_ref','reason','change_kind')}
-    fields(data, required[kind])
+    return ['schema_version']+list(required[kind])
+
+def payload_schema(kind):
+    string={'type':'string'}
+    reference={'type':'object','required':['artifact_id','version','content_hash'],'properties':{'artifact_id':string,'version':{'type':'integer','minimum':1},'content_hash':{'type':'string','pattern':'^[a-f0-9]{64}$'}}}
+    strings={'type':'array','items':string}
+    properties={'schema_version':{'const':'1.0'}}
+    if kind=='qa_report':
+        properties.update(target_refs={'type':'array','minItems':1,'items':reference},verdict={'enum':['pass','fail','needs_review']},
+                          reviewer_task=string,coverage=strings,
+                          rules={'type':'array','minItems':1,'items':{'type':'object','required':['id','severity','passed','evidence'],'properties':{'id':string,'severity':{'enum':['critical','major','minor']},'passed':{'type':'boolean'},'evidence':string}}},
+                          scores={'type':'object','additionalProperties':{'type':'number','minimum':0,'maximum':4}},
+                          sampling_seed={'type':'integer'},selected_claim_ids=strings,
+                          claim_verdicts={'type':'array','items':{'type':'object','required':['claim_id','status','reason'],'properties':{'claim_id':string,'status':{'enum':['verified','partially_supported','unsupported','contradicted','not_applicable','needs_review']},'reason':string,'evidence':{'type':'array','items':{'type':'object','required':['asset_id','location']}}}}})
+    if kind in ('interview_questions','interview_answers','interview_record'):
+        properties.update(persona_id=string,mode={'enum':['Q','A','F','R']})
+    if kind=='interview_questions':properties['questions']={'type':'array','items':{'type':'object','required':['topic','question'],'properties':{'topic':string,'question':string}}}
+    if kind in ('interview_answers','interview_record'):
+        properties['transcript']={'type':'array','items':{'type':'object','required':['turn_id','topic','question','answer'],'properties':{k:string for k in ['turn_id','topic','question','answer']}}}
+    if kind=='interview_record':
+        properties.update(persona_version=string,skill_version=string,data_type={'const':'simulated_interview'},open_questions=strings,
+                          findings={'type':'array','minItems':1,'items':{'type':'object','required':['finding_id','problem','evidence_type','validation_status','evidence_turn_ids'],'properties':{'finding_id':string,'problem':string,'evidence_type':{'const':'simulated_statement'},'validation_status':{'const':'hypothesis'},'evidence_turn_ids':strings}}})
+    if kind=='handoff_summary':properties.update(source_ref=reference,basis={'const':'observed'},summary_scope={'const':'own_chapter_only'})
+    if kind in ('chapter_draft','integrated_manuscript'):
+        block={'type':'object','required':['id','text','content_type'],'properties':{'id':string,'text':string,'content_type':{'enum':['external_fact','procedure','author_view','author_experience','fiction','hypothetical_example','simulated_statement']},'heading_level':{'type':'integer','minimum':1,'maximum':3},'footnotes':strings,'citations':strings,'table':{'type':'array','minItems':1,'items':{'type':'array','minItems':1}},'links':{'type':'array','items':{'type':'object','required':['text','url'],'properties':{'text':string,'url':string}}},'author_source':{'type':'object','required':['material_id','locator']}}}
+        properties.update(blocks={'type':'array','minItems':1,'items':block},chapter_id=string)
+    if kind=='claim_register':
+        properties['claims']={'type':'array','items':{'type':'object','required':['id','chapter_id','block_id','risk','content_type','text'],'properties':{'id':string,'chapter_id':string,'block_id':string,'risk':{'enum':['high','medium','low']},'content_type':string,'text':string,'conditions':strings,'scope':string,'as_of':string,'source_refs':{'type':'array','items':reference}}}}
+    if kind=='dependency_plan':
+        properties['chapters']={'type':'array','minItems':1,'items':{'type':'object','required':['chapter_id','requires_actual','context_links'],'properties':{'chapter_id':string,'requires_actual':strings,'context_links':strings,'scope':string}}}
+    if kind=='chapter_blueprint':properties.update(chapter_id=string,purpose=string,scope=string,exclusions=strings,output_requirements=strings)
+    if kind=='book_bible':properties.update(book_type={'enum':['practical','essay','fiction','mixed']},core={'type':'object'},chapters=strings)
+    if kind=='research_asset':
+        properties.update(access_status={'enum':['available','partial','unavailable']},supported_claims=strings,
+                          evidence_locators={'type':'array','items':{'type':'object','required':['claim_id','location','excerpt'],'properties':{'claim_id':string,'location':string,'excerpt':string}}})
+    if kind=='interview_synthesis':properties['interview_refs']={'type':'array','minItems':10,'items':reference}
+    if kind=='integrated_manuscript':properties['chapter_refs']={'type':'array','minItems':1,'items':reference}
+    return {'type':'object','required':payload_fields(kind),'properties':properties}
+
+def validate_shape(value,schema,path='payload'):
+    kind=schema.get('type')
+    tests={'object':lambda x:isinstance(x,dict),'array':lambda x:isinstance(x,list),'string':lambda x:isinstance(x,str),
+           'boolean':lambda x:type(x) is bool,'integer':lambda x:type(x) is int,'number':lambda x:type(x) in (int,float)}
+    if kind:require(tests[kind](value),f'{path}: expected {kind}')
+    if 'const' in schema:require(value==schema['const'],f'{path}: wrong constant')
+    if 'enum' in schema:require(value in schema['enum'],f'{path}: unsupported value')
+    if 'minimum' in schema:require(value>=schema['minimum'],f'{path}: below minimum')
+    if 'maximum' in schema:require(value<=schema['maximum'],f'{path}: above maximum')
+    if 'pattern' in schema:require(re.fullmatch(schema['pattern'],value),f'{path}: invalid format')
+    if kind=='object':
+        fields(value,schema.get('required',[]))
+        for key,item in value.items():
+            child=schema.get('properties',{}).get(key,schema.get('additionalProperties'))
+            if isinstance(child,dict):validate_shape(item,child,path+'.'+key)
+    if kind=='array':
+        require(len(value)>=schema.get('minItems',0),f'{path}: insufficient items')
+        for index,item in enumerate(value):validate_shape(item,schema.get('items',{}),f'{path}[{index}]')
+
+def validate_payload(kind, data):
+    require(kind in KINDS, 'unknown payload')
+    fields(data, payload_fields(kind))
+    validate_shape(data,payload_schema(kind))
+    require(data['schema_version']=='1.0','unsupported schema version')
     if kind in ('chapter_draft','integrated_manuscript'):
         require(isinstance(data['blocks'],list) and data['blocks'],'empty manuscript')
         ids=[]

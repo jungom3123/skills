@@ -1,0 +1,11 @@
+{
+  "kind": "environment_block",
+  "command": "publishing.publish with renderer=word, then render_with_word.ps1",
+  "result": "blocked",
+  "error": "\nFile C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\plugins\\ebook-workflow\\scripts\\render_with_word.ps1 cannot be lo\naded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/g\no.microsoft.com/fwlink/?LinkID=135170.\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n",
+  "pdf_created": false,
+  "visual_pages_reviewed": 0,
+  "execution_policy_modified": false,
+  "bypass_used": false,
+  "source_docx_only": "tmp/render-smoke/book.docx"
+}

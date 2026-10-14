@@ -1,0 +1,213 @@
+{
+  "validation_kind": "real isolated host workers; fictional book/persona content; not a real reader study",
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "book_id": "BOOK-LIVE-DESK-NOTES",
+  "status": "stopped_environment_cumulative_agent_thread_limit",
+  "phase": "interview",
+  "counts": {
+    "accepted_personas": 10,
+    "accepted_stages": {
+      "Q": 5,
+      "A": 4,
+      "F": 4,
+      "R": 4
+    },
+    "complete_four_stage_records": 4,
+    "qa_valid_four_stage_records": 3,
+    "accepted_editor_qa_reports": 3,
+    "accepted_syntheses": 0,
+    "actual_worker_executions_including_rejected_attempts": 23,
+    "unique_actual_agent_ids": 23
+  },
+  "checked_records": [
+    {
+      "persona_id": "PERSONA-DESK-01",
+      "valid": true
+    },
+    {
+      "persona_id": "PERSONA-DESK-02",
+      "valid": true
+    },
+    {
+      "persona_id": "PERSONA-DESK-03",
+      "valid": true
+    },
+    {
+      "persona_id": "PERSONA-DESK-04",
+      "valid": false
+    }
+  ],
+  "can_synthesize": false,
+  "phase_gate": {
+    "persona_design_to_interview": "passed via actual CLI advance",
+    "interview_to_synthesis": "not_run; ten valid reviewed records absent"
+  },
+  "persona_matrix": [
+    {
+      "persona_id": "PERSONA-DESK-01",
+      "stages": {
+        "Q": "accepted",
+        "A": "accepted",
+        "F": "accepted",
+        "R": "accepted"
+      },
+      "qa_status": "accepted",
+      "qa_executed": true
+    },
+    {
+      "persona_id": "PERSONA-DESK-02",
+      "stages": {
+        "Q": "accepted",
+        "A": "accepted",
+        "F": "accepted",
+        "R": "accepted"
+      },
+      "qa_status": "accepted",
+      "qa_executed": true
+    },
+    {
+      "persona_id": "PERSONA-DESK-03",
+      "stages": {
+        "Q": "accepted",
+        "A": "accepted",
+        "F": "accepted",
+        "R": "accepted"
+      },
+      "qa_status": "accepted",
+      "qa_executed": true
+    },
+    {
+      "persona_id": "PERSONA-DESK-04",
+      "stages": {
+        "Q": "accepted",
+        "A": "accepted",
+        "F": "accepted",
+        "R": "accepted"
+      },
+      "qa_status": "running",
+      "qa_executed": false
+    },
+    {
+      "persona_id": "PERSONA-DESK-05",
+      "stages": {
+        "Q": "accepted",
+        "A": "not_run",
+        "F": "not_run",
+        "R": "not_run"
+      },
+      "qa_status": "not_run",
+      "qa_executed": false
+    },
+    {
+      "persona_id": "PERSONA-DESK-06",
+      "stages": {
+        "Q": "not_run",
+        "A": "not_run",
+        "F": "not_run",
+        "R": "not_run"
+      },
+      "qa_status": "not_run",
+      "qa_executed": false
+    },
+    {
+      "persona_id": "PERSONA-DESK-07",
+      "stages": {
+        "Q": "not_run",
+        "A": "not_run",
+        "F": "not_run",
+        "R": "not_run"
+      },
+      "qa_status": "not_run",
+      "qa_executed": false
+    },
+    {
+      "persona_id": "PERSONA-DESK-08",
+      "stages": {
+        "Q": "not_run",
+        "A": "not_run",
+        "F": "not_run",
+        "R": "not_run"
+      },
+      "qa_status": "not_run",
+      "qa_executed": false
+    },
+    {
+      "persona_id": "PERSONA-DESK-09",
+      "stages": {
+        "Q": "not_run",
+        "A": "not_run",
+        "F": "not_run",
+        "R": "not_run"
+      },
+      "qa_status": "not_run",
+      "qa_executed": false
+    },
+    {
+      "persona_id": "PERSONA-DESK-10",
+      "stages": {
+        "Q": "not_run",
+        "A": "not_run",
+        "F": "not_run",
+        "R": "not_run"
+      },
+      "qa_status": "not_run",
+      "qa_executed": false
+    }
+  ],
+  "worker_ledger": "live-worker-ledger.json",
+  "failed_spawn": {
+    "task_id": "QA-INT-PERSONA-DESK-04",
+    "attempt_id": "ATTEMPT-3acde1a9eeed4d68a355e60bc0715119",
+    "requested_task_name": "qa_int_persona_desk_04",
+    "error": "collab spawn failed: agent thread limit reached",
+    "actual_agent_id": null,
+    "packet": {
+      "packet_id": "PACKET-056fb86f83e84b0587373d2cfcfe3ca0",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-056fb86f83e84b0587373d2cfcfe3ca0.json",
+      "packet_hash": "a4a397b1c714866862b02f469a437136d3a8d2d3ecd34ce5a281bfad4a841b51"
+    },
+    "host_absence_evidence": "Following failed spawn, collaboration.list_agents returned no qa_int_persona_desk_04 worker; no ID was returned by spawn",
+    "reconciled_via": "actual CLI reconcile",
+    "dispatch_state_after_reconcile": null,
+    "dispatch_history": [
+      {
+        "at": "2026-10-14T15:15:55.474545+00:00",
+        "evidence": "collaboration.spawn_agent returned 'collab spawn failed: agent thread limit reached' and no agent ID. Subsequent collaboration.list_agents with path_prefix /root/skill_baseline listed no qa_int_persona_desk_04 worker. Host absence confirmed; this intent has no spawned execution.",
+        "lease_id": "LEASE-91935fa3d8dc4d1698204e31888f919b",
+        "packet_hash": "a4a397b1c714866862b02f469a437136d3a8d2d3ecd34ce5a281bfad4a841b51"
+      }
+    ]
+  },
+  "remaining_not_run": [
+    "PERSONA-DESK-04 Editor QA",
+    "PERSONA-DESK-05 A/F/R and Editor QA",
+    "PERSONA-DESK-06 through PERSONA-DESK-10 Q/A/F/R and Editor QA",
+    "interview synthesis",
+    "architecture and all later phases",
+    "rendering/publication"
+  ],
+  "constraints": {
+    "max_concurrent_live_workers": 2,
+    "no_reused_worker_context": true,
+    "no_fabricated_ids_or_artifacts": true,
+    "fake_host_pipeline_counted": false,
+    "product_code_edited_by_this_validator": false,
+    "git_or_notion_modified_by_this_validator": false
+  },
+  "earlier_runtime_defect_evidence": [
+    "validation-evidence.json",
+    "validation-evidence-resume-1.json",
+    "validation-evidence-resume-2.json",
+    "validation-evidence-resume-3.json",
+    "validation-evidence-resume-4.json"
+  ],
+  "compatibility_migration": [
+    {
+      "at": "2026-10-14T15:12:47.696065+00:00",
+      "migration": "legacy_v1_policy_snapshot",
+      "reason": "adopt unchanged fixed v1 PRD defaults; preserve completed work"
+    }
+  ],
+  "all_recorded_packet_hashes_match": true,
+  "active_bound_workers": []
+}

@@ -20,10 +20,12 @@ def normalize_brief(data):
     else: origin='provided'
     require(book_type in {'practical','essay','fiction','mixed'},'unknown book type')
     result.update(schema_version=SCHEMA_VERSION,book_id=identifier(data.get('book_id',uid('BOOK'))),
+                  execution_mode=data.get('execution_mode','live'),
                   language=text(data.get('language','ko'),'language'),book_type=book_type,
                   length=dict(value=value,unit=length['unit'],tolerance_ratio=tolerance),
                   input_artifact_refs=copy.deepcopy(data.get('input_artifact_refs',[])),
                   author_perspective_refs=copy.deepcopy(data.get('author_perspective_refs',[])),
                   outputs=['docx','pdf'],decisions={'book_type':origin,'language':'provided' if 'language' in data else 'default_ko',
                   'length_tolerance':'provided' if 'tolerance_ratio' in length else 'default_10_percent'})
+    require(result['execution_mode'] in ('live','simulation'),'invalid execution mode')
     return result
