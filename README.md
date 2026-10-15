@@ -12,6 +12,30 @@
 
 전용 Skill은 Interview와 Research Asset 두 개다. 나머지 역할은 버전이 있는 지침과 프로그램 검증으로 관리한다. 새 서버·계정·원격 상태 저장소를 요구하지 않는다.
 
+## Codex에 설치
+
+저장소를 복제한 폴더에서 실행한다. 비공개 저장소이므로 복제에는 해당 저장소에 접근 가능한 GitHub 인증이 필요하다.
+
+```powershell
+codex plugin marketplace add .
+codex plugin add ebook-workflow@ebook-workflow-dev
+codex plugin list --marketplace ebook-workflow-dev --json
+```
+
+`.agents/plugins/marketplace.json`이 로컬 소스를 제공한다. 마지막 출력에서 `installed: true`, `enabled: true`, 버전 `0.1.2`를 확인한다. 설치는 플러그인을 Codex 캐시에 복사하고 사용자 설정에 이 소스와 플러그인의 활성화를 기록한다. 다른 플러그인·모델·권한 설정은 보존한다. 로컬 소스 폴더는 이후 갱신에도 사용하므로 유지한다.
+
+Codex를 재시작하고 새 채팅에서 [사용 안내](plugins/ebook-workflow/README.md)의 시작 요청을 사용한다. 소스를 수정하거나 `git pull`로 갱신한 뒤에는 같은 `codex plugin add` 명령으로 설치본을 갱신한다. 실제 책 제작 폴더는 이 개발 저장소 밖의 별도 경로로 지정한다.
+
+Python 3.10 이상이 필요하다. 문서 회귀 시험에는 관련 Python 라이브러리가 필요하며, 실제 출판에는 python-docx·pypdf·Pillow·Poppler와 Word 또는 LibreOffice가 필요하다. Codex에서는 `load_workspace_dependencies`로 번들 Python 경로를 확인해 사용한다. 일반 `python`과 번들 Python의 라이브러리는 다를 수 있으므로 사용할 인터프리터로 먼저 검사한다.
+
+```powershell
+& '<번들 Python의 절대 경로>' plugins/ebook-workflow/scripts/ebook_workflow.py preflight --project-root '<별도 책 제작 폴더>'
+```
+
+`preflight`의 라이브러리와 렌더러 경로는 설치 상태만 확인한다. 실제 Word 변환과 페이지 시각 검토, 실제 Agent 실행은 별도 검증이다. 전역 Python에 라이브러리를 자동 설치하거나 PowerShell 실행 정책을 변경하지 않는다. 설치 자체에는 npm이 필요하지 않으며, 아래 npm 명령은 개발 검사에만 사용한다.
+
+설치 형식은 [OpenAI 공식 플러그인 문서](https://developers.openai.com/plugins/build/plugins)를 따른다. CLI의 설치 명령 지원 여부는 `codex plugin add --help`로 확인한다.
+
 ```powershell
 python scripts/verify.py --fast
 python scripts/verify.py
