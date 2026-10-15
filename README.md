@@ -8,7 +8,7 @@
 - [요구사항 및 수용 시험](docs/ebook-workflow/11_ACCEPTANCE_MATRIX.json)
 - [원본 PRD](docs/ebook-workflow/01_PRD.md)
 
-현재 버전은 `0.1.2`이다. 동시 실행 상한은 **전체 Subagent 8개·Writer 4개**이고 주 Orchestrator는 제외한다. 실제 가용 슬롯이 더 적으면 호스트 한도를 따른다. 실제 사용자 PowerShell에서 Word 변환을 검증했으며, 제한된 실행 계정에서는 기존 정책에 따라 여전히 차단될 수 있다. 새 Agent 생성 한도, 최종 제품 수용과 실제 책 3종 출판은 별도 미완료 항목이다.
+현재 버전은 `0.1.3`이다. 동시 실행 상한은 **전체 Subagent 8개·Writer 4개**이고 주 Orchestrator는 제외한다. 실제 가용 슬롯이 더 적으면 호스트 한도를 따른다. 실제 사용자 PowerShell에서 Word 변환을 검증했으며, 제한된 실행 계정에서는 기존 정책에 따라 여전히 차단될 수 있다. 새 Agent 생성 한도, 최종 제품 수용과 실제 책 3종 출판은 별도 미완료 항목이다.
 
 전용 Skill은 Interview와 Research Asset 두 개다. 나머지 역할은 버전이 있는 지침과 프로그램 검증으로 관리한다. 새 서버·계정·원격 상태 저장소를 요구하지 않는다.
 
@@ -22,7 +22,7 @@ codex plugin add ebook-workflow@ebook-workflow-dev
 codex plugin list --marketplace ebook-workflow-dev --json
 ```
 
-`.agents/plugins/marketplace.json`이 로컬 소스를 제공한다. 마지막 출력에서 `installed: true`, `enabled: true`, 버전 `0.1.2`를 확인한다. 설치는 플러그인을 Codex 캐시에 복사하고 사용자 설정에 이 소스와 플러그인의 활성화를 기록한다. 다른 플러그인·모델·권한 설정은 보존한다. 로컬 소스 폴더는 이후 갱신에도 사용하므로 유지한다.
+`.agents/plugins/marketplace.json`이 로컬 소스를 제공한다. 마지막 출력에서 `installed: true`, `enabled: true`, 버전 `0.1.3`를 확인한다. 설치는 플러그인을 Codex 캐시에 복사하고 사용자 설정에 이 소스와 플러그인의 활성화를 기록한다. 다른 플러그인·모델·권한 설정은 보존한다. 로컬 소스 폴더는 이후 갱신에도 사용하므로 유지한다.
 
 Codex를 재시작하고 새 채팅에서 [사용 안내](plugins/ebook-workflow/README.md)의 시작 요청을 사용한다. 소스를 수정하거나 `git pull`로 갱신한 뒤에는 같은 `codex plugin add` 명령으로 설치본을 갱신한다. 실제 책 제작 폴더는 이 개발 저장소 밖의 별도 경로로 지정한다.
 

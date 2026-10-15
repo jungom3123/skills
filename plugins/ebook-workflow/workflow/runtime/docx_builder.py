@@ -3,6 +3,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from .validation import require
 
+DOCUMENT_FONT='Pretendard'
+
 def build_docx(manuscript,destination,project_root=None):
     from docx import Document
     from docx.shared import Pt,Inches
@@ -13,14 +15,22 @@ def build_docx(manuscript,destination,project_root=None):
     from docx.opc.packuri import PackURI
     from docx.opc.constants import RELATIONSHIP_TYPE as RT
     from lxml import etree
-    doc=Document(); normal=doc.styles['Normal'];normal.font.name='Malgun Gothic';normal.font.size=Pt(11)
-    normal.element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Malgun Gothic')
+    doc=Document(); normal=doc.styles['Normal'];normal.font.size=Pt(11)
     if 'Footnote Reference' not in doc.styles:
         style=doc.styles.add_style('Footnote Reference',WD_STYLE_TYPE.CHARACTER)
         style.font.superscript=True
     if 'Footnote Text' not in doc.styles:
         style=doc.styles.add_style('Footnote Text',WD_STYLE_TYPE.PARAGRAPH)
         style.base_style=normal;style.font.size=Pt(10)
+    for level in range(1,4):
+        name=f'TOC {level}'
+        if name not in doc.styles:
+            doc.styles.add_style(name,WD_STYLE_TYPE.PARAGRAPH).base_style=normal
+    for style in doc.styles: style.element.get_or_add_rPr().get_or_add_rFonts()
+    for element in doc.styles.element.xpath('.//w:rFonts'):
+        for attribute in list(element.attrib):
+            if 'theme' in attribute.lower(): del element.attrib[attribute]
+        for script in ('ascii','hAnsi','eastAsia','cs'): element.set(qn('w:'+script),DOCUMENT_FONT)
     if manuscript.get('include_toc',True):
         doc.add_paragraph('목차',style='TOC Heading')
         field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'TOC \\o "1-3" \\h \\z \\u')

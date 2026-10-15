@@ -84,6 +84,29 @@ def main():
         if "".join(text.split()) not in normalized:
             raise AssertionError(f"PDF content missing: {text}")
 
+    from pypdf import PdfReader
+    used_fonts = {}
+    def record_font(text, _cm, _tm, font, _size):
+        if text.strip():
+            if font is None:
+                raise AssertionError("PDF text has an unidentified font")
+            used_fonts[id(font)] = font
+    for page in PdfReader(rendered["pdf_path"]).pages:
+        page.extract_text(visitor_text=record_font)
+    pdf_fonts = {}
+    for font in used_fonts.values():
+        face = str(font["/BaseFont"])
+        descendants = font.get("/DescendantFonts")
+        descriptor = (descendants[0].get_object() if descendants else font).get("/FontDescriptor")
+        descriptor = descriptor.get_object() if descriptor else {}
+        streams = [descriptor[key].get_object() for key in ("/FontFile", "/FontFile2", "/FontFile3") if key in descriptor]
+        embedded_bytes = sum(len(stream.get_data()) for stream in streams)
+        if not face.lstrip("/").split("+")[-1].startswith("Pretendard") or not embedded_bytes:
+            raise AssertionError(f"PDF font substituted or not embedded: {face}")
+        pdf_fonts[face] = {"font": face, "embedded": True, "embedded_bytes": embedded_bytes}
+    if not pdf_fonts:
+        raise AssertionError("PDF has no embedded Pretendard fonts")
+
     failed = subprocess.run(
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-STA", "-File", str(script),
          "-InputPath", str(output / "does-not-exist.docx"), "-OutputPath", str(output / "invalid.pdf")],
@@ -108,6 +131,7 @@ def main():
         "docx_hash": rendered["docx_hash"], "pages": rendered["pages"],
         "content_correspondence": rendered["content_correspondence"],
         "extra_text_checks": ["TOC", "link label", "footnote", "image caption"],
+        "pdf_fonts": list(pdf_fonts.values()),
         "missing_input_returncode": failed.returncode,
         "new_word_processes": new_processes, "execution_policy_unchanged": True,
         "execution_policies": after["policies"], "visual_status": "pending",

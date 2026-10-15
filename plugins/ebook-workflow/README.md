@@ -10,6 +10,10 @@ Codex에 다음처럼 요청한다.
 
 설치 전 소스에서도 이 폴더의 `WORKFLOW.md`와 `scripts/ebook_workflow.py`를 명시해 실행할 수 있다. Python 3.10 이상이 필요하다. 출판에는 python-docx, pypdf, Pillow, Poppler 및 사용 가능한 DOCX 변환기가 추가로 필요하다. Codex 번들 의존성은 호스트에서 발견한 경로를 사용하고 전역 Python에 자동 설치하지 않는다.
 
+0.1.3부터 DOCX의 본문·제목·목차·표·각주는 **Pretendard**를 사용한다. 한글·영문·숫자 글꼴을 지정하고 테마 글꼴의 덮어쓰기를 제거했다. Word/LibreOffice가 사용할 수 있도록 Pretendard 데스크톱 TTF/OTF를 설치해야 한다. 웹용 WOFF/WOFF2를 Word에 직접 지정하지 않는다. 제공된 웹폰트와 이 사용자 환경의 설치 TTF는 같은 1.3.9 버전이다.
+
+PDF는 이 DOCX를 변환한다. DOCX에는 글꼴 이름을 지정하며 글꼴 파일 자체를 내장하지 않으므로 다른 PC에서 편집할 때도 Pretendard 설치가 필요하다. 개발 저장소의 `scripts/verify_word.py`는 실제 PDF 글자에 사용된 모든 글꼴이 Pretendard인지, 내장 글꼴 스트림이 있는지 검사한다. 사용되지 않은 PDF 글꼴 리소스는 글꼴 대체로 판정하지 않는다. 새 환경과 다른 렌더러는 별도 변환·페이지 검토로 확인한다.
+
 다음 기본 명령은 별도 프로세스의 시작·상태·중단·재개 시험에서 실행했다. 셸의 `python`이 필요한 인터프리터인지 `preflight`로 확인한다. 경로는 실제 패키지 위치와 제작 폴더로 바꾼다.
 
 ```powershell

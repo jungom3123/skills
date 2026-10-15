@@ -1,6 +1,6 @@
 {
   "name": "ebook-workflow",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Local, versioned ebook production with Codex subagents and explicit quality gates.",
   "skills": "./skills/",
   "interface": {"displayName": "전자책 제작 워크플로", "shortDescription": "요약으로 연결하는 전자책 제작", "defaultPrompt": "Use the ebook-workflow Interview skill to start the local ebook workflow. Read its WORKFLOW.md and preserve existing project instructions."}

@@ -6,7 +6,7 @@ from pathlib import Path
 from .contracts import canonical,digest,uid
 from .validation import require,validate_payload,ValidationError
 from .storage import atomic_write
-from .docx_builder import build_docx
+from .docx_builder import build_docx,DOCUMENT_FONT
 
 def freeze_manuscript(manuscript,source_ref):
     validate_payload('integrated_manuscript',manuscript)
@@ -53,6 +53,6 @@ def publish(frozen,output_dir,renderer='word',project_root=None):
     missing=[b['id'] for b in frozen['manuscript']['blocks'] if any(normalize(part) not in actual for part in [b['text']]+[str(cell) for row in b.get('table',[]) for cell in row])]
     require(not missing,'PDF text correspondence missing blocks: '+','.join(missing))
     result=dict(rendered,docx_path=str(docx.resolve()),docx_hash=digest(docx.read_bytes()),source_ref=frozen['source_ref'],
-                frozen_hash=frozen['frozen_hash'],template_version='1.0',font='Malgun Gothic',content_correspondence='text_blocks_checked',visual_status='pending')
+                frozen_hash=frozen['frozen_hash'],template_version='1.1',font=DOCUMENT_FONT,content_correspondence='text_blocks_checked',visual_status='pending')
     atomic_write(output_dir/'render-result.json',canonical(result))
     return result

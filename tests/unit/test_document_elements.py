@@ -7,6 +7,29 @@ from workflow.runtime.publishing import build_docx
 from workflow.runtime.validation import ValidationError
 
 class DocumentElementTests(unittest.TestCase):
+    def test_pretendard_covers_all_document_styles_without_theme_overrides(self):
+        from docx import Document
+        from docx.oxml.ns import qn
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'book.docx'
+            build_docx({'blocks': [{'id': 'B1', 'text': '본문 ABC 123', 'footnotes': ['각주']} ]}, path)
+            document = Document(path)
+            for name in ('Normal', 'Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Heading 3',
+                         'TOC Heading', 'TOC 1', 'TOC 2', 'TOC 3', 'Table Grid',
+                         'Footnote Text', 'Footnote Reference'):
+                with self.subTest(style=name):
+                    self.assertIn(name, document.styles)
+                    fonts = document.styles[name].element.get_or_add_rPr().rFonts
+                    self.assertIsNotNone(fonts)
+                    for script in ('ascii', 'hAnsi', 'eastAsia', 'cs'):
+                        self.assertEqual(fonts.get(qn('w:' + script)), 'Pretendard')
+                    self.assertFalse(any('theme' in key.lower() for key in fonts.attrib))
+            defaults = document.styles.element.xpath('./w:docDefaults/w:rPrDefault/w:rPr/w:rFonts')[0]
+            self.assertEqual(defaults.get(qn('w:eastAsia')), 'Pretendard')
+            self.assertFalse(any('theme' in key.lower() for key in defaults.attrib))
+            for fonts in document.styles.element.xpath('.//w:rFonts'):
+                self.assertFalse(any('theme' in key.lower() for key in fonts.attrib))
+
     def test_toc_label_is_not_a_chapter_heading(self):
         from docx import Document
         with tempfile.TemporaryDirectory() as d:
