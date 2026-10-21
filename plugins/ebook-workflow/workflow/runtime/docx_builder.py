@@ -80,7 +80,7 @@ def build_docx(manuscript,destination,project_root=None):
         heading=doc.add_heading(BIBLIOGRAPHY_TITLE,level=1);heading.paragraph_format.page_break_before=True
         for entry in entries:
             paragraph=doc.add_paragraph(f"{entry['number']}. {entry['text']}")
-            if entry['url']:hyperlink(paragraph,entry['url'],entry['url'])
+            if entry['url']:paragraph.add_run(' — ');hyperlink(paragraph,entry['url'],entry['url'])
     if note_id:
         part=Part(PackURI('/word/footnotes.xml'),'application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml',etree.tostring(notes,xml_declaration=True,encoding='UTF-8',standalone=True),doc.part.package)
         doc.part.relate_to(part,RT.FOOTNOTES)

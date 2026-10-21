@@ -96,7 +96,7 @@ class SourceAppendixTests(unittest.TestCase):
             heading=paragraphs[appendix]
             self.assertEqual(heading.style.name,'Heading 1');self.assertTrue(heading.paragraph_format.page_break_before)
             entries=[p.text for p in paragraphs[appendix+1:] if p.text]
-            self.assertEqual(entries,['1. 머리글 출처','2. SEC, 비상자금 안내https://example.org/a','3. FINRA, 위험 감수https://example.org/b'])
+            self.assertEqual(entries,['1. 머리글 출처','2. SEC, 비상자금 안내 — https://example.org/a','3. FINRA, 위험 감수 — https://example.org/b'])
             with zipfile.ZipFile(path) as z:
                 xml=z.read('word/document.xml').decode()
                 self.assertEqual(xml.count('<w:hyperlink'),3)  # resource link in body + two source urls
