@@ -87,6 +87,8 @@ Story Bible에서 인물의 속성·목표·알고 있는 정보, 시점, 사건
 
 조작된 출처·잘못된 직접 인용·저자 경험의 허위 귀속이 없어야 한다. 중요한 근거 미확보·해결하지 못한 안전·권리 문제가 없어야 한다. 실제 발생한 일과 가상 설정의 구분이 유지되어야 한다. 선행 조건·설정의 중대한 모순, 누락된 장·필수 요구사항, 오래된 입력·요약·QA의 사용이 없어야 한다.
 
+장 편집 QA는 기존 필수 규칙에 더해 voice_match, storyline_followed, examples_before_rules, reader_flow, hook_payoff를, 최종 분할 검토와 release는 voice_match, reader_flow를 블록 근거와 함께 통과해야 한다. 목차는 QA-OUTLINE의 storyline_arc, section_progression, keyword_coverage, reader_fit를 통과해야 research로 넘어간다. 본문 블록 텍스트의 URL·출처 문구, blueprint 절과 다른 절 제목은 제출 단계에서 결정적으로 거부된다.
+
 모든 장은 자신에게 적용된 검토를 통과하고, 전체 원고의 편집 검토 범위가 100% 기록되어야 한다. 이 100%는 **본문 구간을 편집 검토했다는 의미**이며 모든 문장을 외부 원자료로 전수 사실 검증했다는 뜻이 아니다.
 
 ## 8. 요약 품질 게이트

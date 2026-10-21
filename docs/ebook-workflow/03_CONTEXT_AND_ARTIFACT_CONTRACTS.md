@@ -109,6 +109,24 @@ Writer는 자신의 원고와 자신의 장만을 요약한 Handoff 후보를 �
 
 구간 ID는 문장 순번보다 안정적인 장·절·블록 ID를 우선한다. 문장 재배치 시 앵커 매핑을 갱신하고, 사라진 앵커를 계속 참조하지 않는다.
 
+### 7.1 산출물 ID 규칙
+
+Coordinator가 `issue` 시점에 ID를 배정하고 패킷 `output_targets`(고정 개수)와 `output_patterns`(가변 개수)로 전달한다. manifest의 다른 ID는 거부한다. 규칙은 `<TYPE>-<SCOPE>[-<QUALIFIER>][-<nnn>]`이며 SCOPE는 작업의 `chapter_id`(CHnn) → `persona_id`(PERSONA-nn) → `BOOK` 순으로 정한다.
+
+| artifact_type | ID 예시 |
+|---|---|
+| persona_set, interview_synthesis, book_bible, dependency_plan, integrated_manuscript | `PERSONA-SET`, `INTERVIEW-SYNTHESIS`, `BOOK-BIBLE`, `DEPENDENCY-PLAN`, `INTEGRATED-MANUSCRIPT` |
+| interview_questions / interview_answers | `INTERVIEW-QUESTIONS-PERSONA-01-INITIAL`, `INTERVIEW-ANSWERS-PERSONA-01-INITIAL`, `INTERVIEW-QUESTIONS-PERSONA-01-FOLLOWUP` |
+| interview_record | `INTERVIEW-RECORD-PERSONA-01` |
+| chapter_blueprint / chapter_draft / handoff_summary / claim_register | `CHAPTER-BLUEPRINT-CH03`, `CHAPTER-DRAFT-CH03`, `HANDOFF-SUMMARY-CH03`, `CLAIM-REGISTER-CH03` |
+| research_asset (가변) | `RESEARCH-ASSET-CH03-001`, `RESEARCH-ASSET-BOOK-001` — 접두사별로 001부터 연속, 재작업은 기존 번호를 모두 다시 제출 |
+| qa_report | `QA-REPORT-PERSONA-01-INTERVIEW`, `QA-REPORT-CH03-EDITOR`, `QA-REPORT-CH03-FACT`, `QA-REPORT-BOOK-OUTLINE`, `QA-REPORT-BOOK-FINAL-001` |
+| context_request / change_request (가변) | `CONTEXT-REQUEST-<task_id>-001` |
+
+### 7.2 Book Bible과 Chapter Blueprint의 설계 필드
+
+Book Bible `core`는 `reader_start`, `reader_outcome`, `through_line`, `voice{register, stance, rhythm, avoid[], sample}`를 요구한다. `outline`은 `chapters`와 같은 순서로 `{chapter_id, title, keywords[], storyline}`를 담는다. Chapter Blueprint는 `title, keywords[], storyline{hook, beats[2+], payoff}, sections[]`를 요구하고 각 절은 `{section_id: CHnn-Snn 연속, title, purpose, keywords[], storyline}`이다. 장 원고의 `heading_level: 2` 블록은 절 title과 순서가 같아야 한다. 출처는 블록의 `citations`(문구)와 `links`(출처 링크는 `text`가 citations 문구와 동일)에만 적는다.
+
 ## 8. Handoff Summary 계약
 
 요약은 최소한 다음을 포함한다.

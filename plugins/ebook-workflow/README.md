@@ -35,6 +35,10 @@ python 'scripts/ebook_workflow.py' next --project-root 'C:/Books/my-book'
 
 제공 자료는 선택적인 `materials` 배열에 `path`와 `purpose`(research 또는 author_perspective)를 적는다. 파일은 책 폴더에 복사하고 해시로 보존한다. 실제 저자 경험을 귀속하려면 author_perspective 자료와 원문 위치가 필요하다. 기본적으로 민감 자료의 외부 검색 전송은 허용하지 않는다.
 
+## 0.2.0: 목차 설계·책다운 문체·출처 부록
+
+산출물 ID는 Coordinator가 `CHAPTER-DRAFT-CH03`, `QA-REPORT-CH03-EDITOR`, `RESEARCH-ASSET-CH03-001`처럼 유형-범위-구분자 규칙으로 배정하며 Agent가 고른 이름은 거부된다. 설계는 Book Bible(독자 출발·도착 상태, through_line, voice 규정과 예시 문단, 장별 제목·키워드·스토리라인) → 장별 blueprint(hook/beats/payoff와 절 단위 키워드·스토리라인) → dependency plan → 목차 편집 QA 순서로 진행한다. 원고의 절 제목은 blueprint의 절과 같아야 하고 본문에는 URL·출처 문구를 쓸 수 없으며, 장 편집 QA는 문체·스토리라인·사례 우선·읽기 흐름·장 도입과 마무리를 블록 근거로 판정한다. 출판 시 출처는 본문 위첨자 번호와 책 끝 ‘출처 및 참고자료’ 부록으로 옮겨진다. 이미 제작된 책 폴더는 바꾸지 않는다.
+
 ## 진행과 재개
 
 동시 실행 정책은 **전체 Subagent 최대 8개·Writer 최대 4개**이며 주 Orchestrator는 제외한다. 예를 들어 Writer 4개+다른 역할 4개 또는 비Writer 8개를 허용한다. 실제 동시 수는 호스트의 자식 가용량이 더 작으면 그 한도로 제한한다. Writer 상한과 호스트 상한을 모두 검사하며, 예약과 중단 확인 전 작업도 센다.

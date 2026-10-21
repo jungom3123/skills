@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-21
+
+- 0.2.0: Coordinator가 모든 산출물 ID를 `<TYPE>-<SCOPE>[-<QUALIFIER>][-<nnn>]` 규칙으로 배정하고 다른 ID의 제출을 거부한다. 페르소나·장 ID 형식(PERSONA-nn, CHnn)을 계약으로 고정했다. 기존 책 폴더는 변경하지 않는다.
+- 설계 단계를 Book Bible → 장별 blueprint(병렬) → dependency plan → 목차 편집 QA로 나누고, Bible에 독자 여정·voice·장별 outline을, blueprint에 키워드·hook/beats/payoff 스토리라인·CHnn-Snn 절 설계를 요구한다. 조사는 장별로 배정하고 Writer는 자기 장 자료만 받는다.
+- 원고의 절 제목이 blueprint 절과 일치해야 하고 본문에 URL·출처 문구를 쓸 수 없다. 장 편집 QA에 voice_match·storyline_followed·examples_before_rules·reader_flow·hook_payoff, 최종 검토·release에 voice_match·reader_flow를 필수 규칙으로 추가했다. Architect·Writer·Editor 지침을 책다운 글쓰기 규칙으로 재작성했다.
+- 출판 시 블록별 출처를 첫 등장 순서로 번호 매겨 본문에는 위첨자 [n]만 남기고 책 끝 ‘출처 및 참고자료’ 부록을 생성한다. DOCX·PDF 대조가 본문·표·부록 순서를 함께 검사한다.
+
 ## 2026-10-15
 
 - 0.1.3: DOCX 본문·제목·목차·표·각주를 Pretendard로 통일하고 테마 글꼴 지정과 목차 자동 생성의 영향을 처리했다. 출판 메타데이터의 서체와 템플릿 버전을 갱신하고 실제 Word PDF의 사용 글꼴·내장 데이터 검사를 추가했다.
