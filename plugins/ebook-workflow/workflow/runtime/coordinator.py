@@ -157,7 +157,8 @@ class Coordinator:
                 kind=item['artifact_type']
                 if kind in ('chapter_draft','integrated_manuscript'):
                     from .materials import validate_author_attribution
-                    validate_author_attribution(payload['blocks'],self.state.get('materials',[]))
+                    from .quality import lint_prose
+                    validate_author_attribution(payload['blocks'],self.state.get('materials',[]));lint_prose(payload['blocks'])
                 if kind=='persona_set':
                     people=payload['personas']; require(isinstance(people,list) and len(people)==10,'exactly ten personas required')
                     require(len({identifier(p['persona_id']) for p in people})==10,'persona ids must be unique')
@@ -174,6 +175,12 @@ class Coordinator:
                 if kind=='dependency_plan':
                     from .scheduler import validate_graph
                     validate_graph(payload['chapters'])
+                if kind in ('book_bible','chapter_blueprint'):
+                    from .quality import check_design_payload
+                    check_design_payload(kind,payload)
+                if kind=='chapter_draft':
+                    from .quality import check_draft_structure
+                    check_draft_structure(payload['blocks'],task['details'].get('task',{}).get('sections'))
                 if kind=='interview_synthesis':
                     expected=[r for r in task['input_refs'] if self.check_ref(r)['artifact_type']=='interview_record']
                     require(len(payload['interview_refs'])==10 and {ref_key(r) for r in payload['interview_refs']}=={ref_key(r) for r in expected},'synthesis must cite exactly the ten assigned records')

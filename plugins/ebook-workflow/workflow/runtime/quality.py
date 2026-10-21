@@ -39,9 +39,25 @@ def evaluate_gates(reports,required_rules=(),required_scores=()):
             require(type(score) in (int,float) and 3<=score<=4,'core rubric below threshold')
     return True
 
-def editorial_requirements(book_type):
+CHAPTER_READING_RULES={'voice_match','storyline_followed','examples_before_rules','reader_flow','hook_payoff'}
+FINAL_READING_RULES={'voice_match','reader_flow'}
+
+def editorial_requirements(book_type,scope='chapter'):
+    """Required editor rule ids and rubric scores; scope is 'chapter' (whole draft) or 'final' (10-block slices)."""
     rule={'practical':'procedure_feasibility','essay':'author_perspective','fiction':'story_continuity','mixed':'mixed_content'}[book_type]
-    return {'content_integrity','type_consistency','author_attribution','rights_safety',rule}, {'clarity','coherence','requirements'}
+    reading={'chapter':CHAPTER_READING_RULES,'final':FINAL_READING_RULES}[scope]
+    return {'content_integrity','type_consistency','author_attribution','rights_safety',rule}|reading, {'clarity','coherence','requirements'}
+
+def lint_prose(blocks):
+    """Deterministic part of reader flow: sources live in citations/links, never inside body text."""
+    import re
+    for block in blocks:
+        if block.get('heading_level'):continue
+        text=block['text']
+        require(not re.search(r'https?://',text,re.I),f"{block['id']}: URLs belong in links, not in body text")
+        for citation in block.get('citations',[]):
+            require(citation.strip() not in text,f"{block['id']}: source titles belong in citations, not in body text")
+    return True
 
 def validate_fact_report(draft,claims,report,asset_payloads,cached=None):
     evaluate_gates([report],{'claim_inventory','risk_sampling','source_alignment'})
@@ -113,3 +129,21 @@ def approve_handoff(c,handoff_ref,qa_ref):
         source_refs=[artifact_ref(a) for a in artifacts(c,'research_asset')]
         for fact_report in fact_reports: validate_fact_report(c.read(summary['source_ref']),registers[0],fact_report,assets,reusable_verdicts(c,registers[0],source_refs))
         handoff['handoff_ready']=True; handoff['qa_report_refs']=[qa_ref]
+
+OUTLINE_RULES={'storyline_arc','section_progression','keyword_coverage','reader_fit'}
+
+def check_design_payload(kind,payload):
+    """Cross-field outline checks the schema cannot express."""
+    if kind=='book_bible':
+        require([o['chapter_id'] for o in payload['outline']]==payload['chapters'],'Bible outline must list the chapters in order')
+    if kind=='chapter_blueprint':
+        ids=[s['section_id'] for s in payload['sections']]
+        require(ids==[f"{payload['chapter_id']}-S{i:02d}" for i in range(1,len(ids)+1)],'section ids must run CHnn-S01, S02, ... in order')
+    return payload
+
+def check_draft_structure(blocks,sections):
+    """Level-2 headings of a draft are the blueprint sections, in order."""
+    if not sections:return True
+    headings=[b['text'].strip() for b in blocks if b.get('heading_level')==2]
+    require(headings==[s['title'].strip() for s in sections],'draft section headings must match the blueprint sections in order')
+    return True

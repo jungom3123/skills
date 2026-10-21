@@ -1,13 +1,12 @@
 """Deterministic fake-host integration, NEVER evidence of actual model quality."""
 import tempfile
 import unittest
-from tests.support import brief
+from tests.support import brief, bible_payload, blueprint_payload
 from workflow.runtime.coordinator import Coordinator
 from workflow.runtime.flow import next_work,advance_phase,artifacts
 from workflow.runtime.dispatch import prepare_dispatch,record_spawn,record_terminal
 from workflow.runtime.contracts import canonical,digest,artifact_ref
 from workflow.runtime.interview import TOPICS
-from workflow.runtime.quality import editorial_requirements
 
 def fixture_payloads(c,t):
     details=t['details']['task'];result=[]
@@ -23,23 +22,20 @@ def fixture_payloads(c,t):
                                transcript=[{'turn_id':f'T{i}','topic':x,'question':'Q','answer':'Fictional A'} for i,x in enumerate(sorted(TOPICS))],
                                findings=[{'finding_id':'F1','problem':'hypothesis','evidence_type':'simulated_statement','validation_status':'hypothesis','evidence_turn_ids':['T0']}],open_questions=[])
         elif kind=='interview_synthesis':payload.update(interview_refs=t['input_refs'],hypotheses=['fictional'],counterexamples=['fictional'])
-        elif kind=='book_bible':payload.update(book_type=c.state['brief']['book_type'],core={'style':'brief'},chapters=['CH01','CH02'])
+        elif kind=='book_bible':payload.update(bible_payload(book_type=c.state['brief']['book_type']))
         elif kind=='dependency_plan':payload['chapters']=[{'chapter_id':'CH01','requires_actual':[],'context_links':[]},{'chapter_id':'CH02','requires_actual':['CH01'],'context_links':[]}]
-        elif kind=='chapter_blueprint':
-            for cid in ('CH01','CH02'):
-                result.append((f'CHAPTER-BLUEPRINT-{cid}',kind,dict(payload,chapter_id=cid,purpose='fixture',scope='own chapter',exclusions=[],output_requirements=['draft'])))
-            continue
+        elif kind=='chapter_blueprint':payload.update(blueprint_payload(details['chapter_id']))
         elif kind=='research_asset':
             payload.update(asset_id='SOURCE',title='fictional disposition',source_type='user_input',source_url_or_path='fixture',author_or_publisher=None,published_at=None,updated_at=None,retrieved_at='2026-10-14T00:00:00+09:00',access_status='unavailable',evidence_locators=[],supported_claims=[],limitations=['No factual evidence claimed'],usage_rights='test fixture',conflicting_sources=[],snapshot_ref=None,content_hash=None)
-        elif kind=='chapter_draft':payload.update(chapter_id=details['chapter_id'],blocks=[{'id':details['chapter_id']+'-B1','text':'명시적으로 가상의 예시입니다.','content_type':'hypothetical_example'}])
+        elif kind=='chapter_draft':
+            cid=details['chapter_id'];headings=[{'id':f'{cid}-H{i}','text':s['title'],'content_type':'author_view','heading_level':2} for i,s in enumerate(details['sections'],1)]
+            payload.update(chapter_id=cid,blocks=headings+[{'id':cid+'-B1','text':'명시적으로 가상의 예시입니다.','content_type':'hypothetical_example'}])
         elif kind=='handoff_summary':
             aid,_,draft=next(x for x in result if x[1]=='chapter_draft')
             payload.update(chapter_id=details['chapter_id'],source_ref={'artifact_id':aid,'version':1,'content_hash':digest(canonical(draft))},basis='observed',summary_scope='own_chapter_only',covered_topics=[],introduced_terms=[],constraints_and_caveats=[],open_loops=[],unverified_items=[],read_more_refs=[])
         elif kind=='claim_register':payload['claims']=[]
         elif kind=='qa_report':
-            rules=set(details.get('required_rules',[]));scores={}
-            if not rules:
-                rules,scoreset=editorial_requirements(c.state['brief']['book_type']);rules|={'summary_fidelity','unverified_preserved'};scores={s:3 for s in scoreset}
+            rules=set(details['required_rules']);scores={s:3 for s in details.get('required_scores',[])}
             coverage=[]
             for ref in t['input_refs']:
                 data=c.read(ref);coverage.extend(b['id'] for b in data.get('blocks',[]))

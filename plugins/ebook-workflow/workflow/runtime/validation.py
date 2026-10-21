@@ -55,8 +55,8 @@ def payload_fields(kind):
         'interview_record':('persona_id','persona_version','skill_version','data_type','transcript','findings','open_questions'),
         'interview_synthesis':('interview_refs','hypotheses','counterexamples'),
         'research_asset':('asset_id','title','source_url_or_path','access_status','evidence_locators','supported_claims','limitations','usage_rights'),
-        'book_bible':('book_type','core','chapters'),
-        'chapter_blueprint':('chapter_id','purpose','scope','exclusions','output_requirements'),
+        'book_bible':('book_type','core','chapters','outline'),
+        'chapter_blueprint':('chapter_id','title','purpose','scope','exclusions','output_requirements','keywords','storyline','sections'),
         'dependency_plan':('chapters',), 'chapter_draft':('chapter_id','blocks'),
         'handoff_summary':('chapter_id','source_ref','basis','summary_scope','covered_topics','introduced_terms','constraints_and_caveats','open_loops','unverified_items','read_more_refs'),
         'claim_register':('claims',), 'qa_report':('target_refs','verdict','rules','coverage','reviewer_task'),
@@ -96,8 +96,17 @@ def payload_schema(kind):
         properties['personas']={'type':'array','items':{'type':'object','required':['persona_id'],'properties':{'persona_id':{'type':'string','pattern':'PERSONA-[0-9]{2,}'}}}}
     if kind=='dependency_plan':
         properties['chapters']={'type':'array','minItems':1,'items':{'type':'object','required':['chapter_id','requires_actual','context_links'],'properties':{'chapter_id':chapter,'requires_actual':strings,'context_links':strings,'scope':string}}}
-    if kind=='chapter_blueprint':properties.update(chapter_id=string,purpose=string,scope=string,exclusions=strings,output_requirements=strings)
-    if kind=='book_bible':properties.update(book_type={'enum':['practical','essay','fiction','mixed']},core={'type':'object'},chapters={'type':'array','minItems':1,'items':chapter})
+    keywords={'type':'array','minItems':1,'items':string}
+    if kind=='chapter_blueprint':
+        section={'type':'object','required':['section_id','title','purpose','keywords','storyline'],'properties':{'section_id':{'type':'string','pattern':'CH[0-9]{2,}-S[0-9]{2,}'},'title':string,'purpose':string,'keywords':keywords,'storyline':string}}
+        properties.update(chapter_id=chapter,title=string,purpose=string,scope=string,exclusions=strings,output_requirements=strings,keywords=keywords,
+                          storyline={'type':'object','required':['hook','beats','payoff'],'properties':{'hook':string,'beats':{'type':'array','minItems':2,'items':string},'payoff':string}},
+                          sections={'type':'array','minItems':1,'items':section})
+    if kind=='book_bible':
+        voice={'type':'object','required':['register','stance','rhythm','avoid','sample'],'properties':{'register':string,'stance':string,'rhythm':string,'avoid':strings,'sample':string}}
+        core={'type':'object','required':['reader_start','reader_outcome','through_line','voice'],'properties':{'reader_start':string,'reader_outcome':string,'through_line':string,'voice':voice}}
+        properties.update(book_type={'enum':['practical','essay','fiction','mixed']},core=core,chapters={'type':'array','minItems':1,'items':chapter},
+                          outline={'type':'array','minItems':1,'items':{'type':'object','required':['chapter_id','title','keywords','storyline'],'properties':{'chapter_id':chapter,'title':string,'keywords':keywords,'storyline':string}}})
     if kind=='research_asset':
         properties.update(access_status={'enum':['available','partial','unavailable']},supported_claims=strings,
                           evidence_locators={'type':'array','items':{'type':'object','required':['claim_id','location','excerpt'],'properties':{'claim_id':string,'location':string,'excerpt':string}}})

@@ -44,3 +44,29 @@ class QualityTests(unittest.TestCase):
         report['coverage'].append('B2'); self.assertTrue(review_coverage(ref,['B1','B2'],[report])['complete'])
         ref['version']=2
         self.assertFalse(review_coverage(dict(ref,content_hash='b'*64),['B1','B2'],[report])['complete'])
+
+class ProseGateTests(unittest.TestCase):
+    def test_reading_rules_are_required_per_review_scope(self):
+        from workflow.runtime.quality import editorial_requirements, CHAPTER_READING_RULES, FINAL_READING_RULES
+        self.assertEqual(CHAPTER_READING_RULES,{'voice_match','storyline_followed','examples_before_rules','reader_flow','hook_payoff'})
+        self.assertEqual(FINAL_READING_RULES,{'voice_match','reader_flow'})
+        chapter_rules,scores=editorial_requirements('practical','chapter')
+        self.assertTrue({'procedure_feasibility','content_integrity'}|CHAPTER_READING_RULES<=chapter_rules)
+        final_rules,_=editorial_requirements('essay','final')
+        self.assertTrue({'author_perspective'}|FINAL_READING_RULES<=final_rules)
+        self.assertNotIn('hook_payoff',final_rules)
+        self.assertEqual(scores,{'clarity','coherence','requirements'})
+        with self.assertRaises(ValidationError): evaluate_gates([dict(verdict='pass',rules=[dict(id=r,severity='critical',passed=True,evidence='B1') for r in editorial_requirements('practical','final')[0]])],chapter_rules)
+    def test_lint_rejects_urls_and_source_strings_inside_body_text(self):
+        from workflow.runtime.quality import lint_prose
+        lint_prose([{'id':'B1','text':'기관의 안내에 따르면 비상자금을 먼저 둔다.','content_type':'external_fact','citations':['SEC Investor.gov, 비상자금 안내'],'links':[{'text':'SEC Investor.gov, 비상자금 안내','url':'https://example.org/a'}]}])
+        for text in ('자세한 내용은 https://example.org/a 참고.','출처: SEC Investor.gov, 비상자금 안내 에 따르면 그렇다.'):
+            with self.subTest(text=text), self.assertRaises(ValidationError):
+                lint_prose([{'id':'B1','text':text,'content_type':'external_fact','citations':['SEC Investor.gov, 비상자금 안내']}])
+    def test_bible_core_requires_reader_journey_and_voice(self):
+        from tests.support import bible_payload
+        from workflow.runtime.validation import validate_payload
+        validate_payload('book_bible',bible_payload())
+        for mutate in (lambda c:c.pop('reader_start'),lambda c:c.pop('through_line'),lambda c:c.pop('voice'),lambda c:c['voice'].pop('sample'),lambda c:c['voice'].pop('register'),lambda c:c['voice'].update(avoid='not a list')):
+            payload=bible_payload();mutate(payload['core'])
+            with self.subTest(mutate=mutate), self.assertRaises(ValidationError): validate_payload('book_bible',payload)

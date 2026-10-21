@@ -78,3 +78,69 @@ class NamingFlowTests(unittest.TestCase):
             with self.assertRaises(ValidationError): c.accept(self._manifest(c,t,[self._file(c,t,'RESEARCH-ASSET-CH02-001','research_asset',asset('a2'))]))
             refs=c.accept(self._manifest(c,t,[self._file(c,t,'RESEARCH-ASSET-CH02-00'+str(i),'research_asset',asset('v'+str(i))) for i in (1,2,3)]))
             self.assertEqual([r['version'] for r in refs],[2,2,1])
+
+class ArchitectureFlowTests(unittest.TestCase):
+    def _submit(self,c,t,payloads):
+        files=[]
+        for kind,payload in payloads:
+            aid=next(a['artifact_id'] for a in t['expected_artifacts'] if a['artifact_type']==kind) if kind!='research_asset' else t['output_patterns'][kind]+'001'
+            raw=canonical(payload);name=aid+'.json';(c.root/t['submission_dir']/name).write_bytes(raw)
+            files.append(dict(artifact_id=aid,artifact_type=kind,relative_path=name,content_hash=digest(raw),media_type='application/json'))
+        return c.accept(dict(submission_id='SUB-'+t['attempt_id'],book_id=c.state['brief']['book_id'],run_id=c.state['run_id'],task_id=t['task_id'],attempt_id=t['attempt_id'],files=files))
+    def test_outline_is_designed_in_four_steps_and_gated_by_outline_qa(self):
+        from tests.support import bible_payload, blueprint_payload
+        from workflow.runtime.quality import OUTLINE_RULES
+        from workflow.runtime.dispatch import prepare_dispatch,record_spawn,record_terminal
+        def take(c):
+            work=next_work(c);prepare_dispatch(c,work['task_id'],8)
+            record_spawn(c,work['task_id'],'SIM-'+work['task_id']);record_terminal(c,'SIM-'+work['task_id'],'completed','simulation only')
+            return work
+        with tempfile.TemporaryDirectory() as d:
+            c=Coordinator(d);c.start(brief())
+            with c.transaction('fixture'): c.state['phase']='architecture'
+            t=take(c);self.assertEqual((t['task_id'],t['role'],t['output_types']),('BOOK-BIBLE','architect',['book_bible']))
+            self.assertEqual(next_work(c)['operation'],'advance_or_wait')
+            self._submit(c,t,[('book_bible',bible_payload())])
+            first=take(c);second=take(c)
+            self.assertEqual({first['task_id'],second['task_id']},{'BLUEPRINT-CH01','BLUEPRINT-CH02'})
+            self.assertEqual(first['details']['chapter_id'],'CH01');self.assertEqual(first['details']['task']['outline']['chapter_id'],'CH01')
+            self.assertEqual(next_work(c)['operation'],'advance_or_wait')
+            for t in (first,second): self._submit(c,t,[('chapter_blueprint',blueprint_payload(t['details']['chapter_id']))])
+            t=take(c);self.assertEqual(t['task_id'],'DEPENDENCY-PLAN')
+            self.assertEqual(len([r for r in t['input_refs'] if r['artifact_id'].startswith('CHAPTER-BLUEPRINT')]),2)
+            self._submit(c,t,[('dependency_plan',dict(schema_version='1.0',chapters=[dict(chapter_id='CH01',requires_actual=[],context_links=[]),dict(chapter_id='CH02',requires_actual=['CH01'],context_links=[])]))])
+            t=take(c);self.assertEqual((t['task_id'],t['role']),('QA-OUTLINE','editor'))
+            self.assertEqual(t['expected_artifacts'][0]['artifact_id'],'QA-REPORT-BOOK-OUTLINE')
+            self.assertEqual(set(t['details']['task']['required_rules']),OUTLINE_RULES)
+            with self.assertRaises(ValidationError): advance_phase(c)
+            report=dict(schema_version='1.0',target_refs=t['input_refs'],verdict='pass',rules=[dict(id=r,severity='critical',passed=True,evidence='fixture') for r in sorted(OUTLINE_RULES)],coverage=[],reviewer_task='QA-OUTLINE')
+            self._submit(c,t,[('qa_report',report)])
+            self.assertEqual(advance_phase(c),'research')
+            tasks={take(c)['task_id'],take(c)['task_id']}
+            self.assertEqual(tasks,{'RESEARCH-CH01','RESEARCH-CH02'})
+            with self.assertRaises(ValidationError): advance_phase(c)
+            asset=lambda cid:dict(schema_version='1.0',asset_id='A-'+cid,title='disposition',source_type='user_input',source_url_or_path='fixture',author_or_publisher=None,published_at=None,updated_at=None,retrieved_at='2026-10-21T00:00:00+09:00',access_status='unavailable',evidence_locators=[],supported_claims=[],limitations=['none'],usage_rights='test',conflicting_sources=[],snapshot_ref=None,content_hash=None)
+            for tid in ('RESEARCH-CH01','RESEARCH-CH02'): self._submit(c,c.state['tasks'][tid],[('research_asset',asset(tid[-4:]))])
+            self.assertEqual(sorted(c.state['latest']),sorted(['BOOK-BIBLE','CHAPTER-BLUEPRINT-CH01','CHAPTER-BLUEPRINT-CH02','DEPENDENCY-PLAN','QA-REPORT-BOOK-OUTLINE','RESEARCH-ASSET-CH01-001','RESEARCH-ASSET-CH02-001']))
+            self.assertEqual(advance_phase(c),'writing')
+            write=take(c);self.assertEqual(write['task_id'],'WRITE-CH01')
+            self.assertEqual([r['artifact_id'] for r in write['input_refs'] if r['artifact_id'].startswith('RESEARCH')],['RESEARCH-ASSET-CH01-001'])
+            self.assertEqual([s['section_id'] for s in write['details']['task']['sections']],['CH01-S01','CH01-S02'])
+            draft=dict(schema_version='1.0',chapter_id='CH01',blocks=[{'id':'CH01-H1','text':'절 하나','content_type':'author_view','heading_level':2},{'id':'CH01-H2','text':'절 둘','content_type':'author_view','heading_level':2},{'id':'CH01-B1','text':'가상 예시.','content_type':'hypothetical_example'}])
+            summary=dict(schema_version='1.0',chapter_id='CH01',source_ref=dict(artifact_id='CHAPTER-DRAFT-CH01',version=1,content_hash=digest(canonical(draft))),basis='observed',summary_scope='own_chapter_only',covered_topics=[],introduced_terms=[],constraints_and_caveats=[],open_loops=[],unverified_items=[],read_more_refs=[])
+            self._submit(c,write,[('chapter_draft',draft),('handoff_summary',summary),('claim_register',dict(schema_version='1.0',claims=[]))])
+            from workflow.runtime.quality import editorial_requirements
+            reviews={take(c)['task_id']:None for _ in range(2)}
+            self.assertEqual(set(reviews),{'QA-editor-CH01','QA-fact-checker-CH01'})
+            editor=c.state['tasks']['QA-editor-CH01']
+            self.assertEqual(editor['expected_artifacts'][0]['artifact_id'],'QA-REPORT-CH01-EDITOR')
+            self.assertTrue(editorial_requirements('practical','chapter')[0]|{'summary_fidelity','unverified_preserved'}<=set(editor['details']['task']['required_rules']))
+    def test_draft_must_follow_blueprint_sections(self):
+        from tests.support import blueprint_payload
+        with tempfile.TemporaryDirectory() as d:
+            c=Coordinator(d);c.start(brief())
+            t=c.issue('WRITE-CH01','writer',['chapter_draft'],details={'chapter_id':'CH01','task':blueprint_payload('CH01')})
+            body={'id':'CH01-B01','text':'본문','content_type':'author_view'}
+            with self.assertRaises(ValidationError): self._submit(c,t,[('chapter_draft',dict(schema_version='1.0',chapter_id='CH01',blocks=[body]))])
+            heading=lambda n,s:{'id':f'CH01-H{n}','text':s,'content_type':'author_view','heading_level':2}
+            self._submit(c,t,[('chapter_draft',dict(schema_version='1.0',chapter_id='CH01',blocks=[heading(1,'절 하나'),body,heading(2,'절 둘')]))])

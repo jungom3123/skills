@@ -4,7 +4,7 @@ from .contracts import artifact_ref,ref_key,uid,now
 from .validation import require
 from .scheduler import ready_chapters,validate_graph
 from .interview import validate_interview,can_synthesize
-from .quality import evaluate_gates,approve_handoff,review_coverage,editorial_requirements,validate_fact_report
+from .quality import evaluate_gates,approve_handoff,review_coverage,editorial_requirements,validate_fact_report,OUTLINE_RULES
 from .retry import decide_retry
 from .storage import safe_path
 
@@ -51,13 +51,21 @@ def phase_ready(c):
         require(bible['chapters']==[p['chapter_id'] for p in graph],'Book Bible and dependency plan chapter order differ')
         blueprints={c.read(artifact_ref(a))['chapter_id'] for a in artifacts(c,'chapter_blueprint')}
         require(blueprints=={p['chapter_id'] for p in graph},'blueprint coverage mismatch')
-    elif phase=='research': require(bool(artifacts(c,'research_asset')),'research disposition pending')
+        plan=artifacts(c,'dependency_plan')[0]
+        targets={ref_key(a) for a in artifacts(c,'book_bible')+artifacts(c,'chapter_blueprint')+[plan]}
+        qa=[r for r in _qa(c,plan,'editor') if targets<={ref_key(x) for x in r['target_refs']}]
+        require(qa,'outline editorial QA pending')
+        evaluate_gates(qa,OUTLINE_RULES)
+    elif phase=='research':
+        chapters=c.read(artifact_ref(artifacts(c,'book_bible')[0]))['chapters']
+        covered={c.state['tasks'][a['task_id']]['details'].get('chapter_id') for a in artifacts(c,'research_asset')}
+        require(set(chapters)<=covered,'chapter research dispositions pending')
     elif phase=='writing':
         graph=c.read(artifact_ref(artifacts(c,'dependency_plan')[0]))['chapters']
         ready={c.read(artifact_ref(a))['chapter_id'] for a in artifacts(c,'handoff_summary') if a.get('handoff_ready')}
         require(ready=={p['chapter_id'] for p in graph},'chapter handoff QA incomplete')
         assets={c.read(artifact_ref(a))['asset_id']:c.read(artifact_ref(a)) for a in artifacts(c,'research_asset')}
-        rules,scores=editorial_requirements(c.state['brief']['book_type'])
+        rules,scores=editorial_requirements(c.state['brief']['book_type'],'chapter')
         for draft in artifacts(c,'chapter_draft'):
             evaluate_gates(_qa(c,draft,'editor'),rules,scores)
             registers=[c.read(r)['claims'] for r in c.state['tasks'][draft['task_id']]['output_refs'] if c.check_ref(r)['artifact_type']=='claim_register']
@@ -76,7 +84,7 @@ def phase_ready(c):
         validate_integration(c.read(artifact_ref(artifacts(c,'integrated_manuscript')[0])),ordered)
     elif phase=='review':
         manuscript=artifacts(c,'integrated_manuscript')[0]; ref=artifact_ref(manuscript)
-        qa=_qa(c,manuscript,'editor'); evaluate_gates(qa,*editorial_requirements(c.state['brief']['book_type']))
+        qa=_qa(c,manuscript,'editor'); evaluate_gates(qa,*editorial_requirements(c.state['brief']['book_type'],'final'))
         require(review_coverage(ref,[b['id'] for b in c.read(ref)['blocks']],qa)['complete'],'full editorial review missing')
     else: require(False,'publication advances only through render and human approval')
     return True
@@ -124,8 +132,24 @@ def next_work(c,host_child_capacity=None):
             if last and last['status']=='accepted':
                 add(f'QA-INT-{pid}','editor',['qa_report'],last['output_refs'],task={'persona':persona,'required_rules':['persona_consistency','simulation_labels','domain_coverage','independence'],'review':'Eight domains, persona consistency, own answer refs, hypothesis labels, and independence evidence.'},qa_variant='INTERVIEW')
     elif phase=='synthesis': add('SYNTHESIS','interview',['interview_synthesis'],refs('interview_record'),task={'mode':'synthesis'},mode='synthesis')
-    elif phase=='architecture': add('ARCHITECTURE','architect',['book_bible','dependency_plan','chapter_blueprint'],refs('interview_synthesis'),task={'requirements':'Produce every chapter blueprint as a separate file. Distinguish actual dependencies from weak links. Include five chapters for a practical pilot.'})
-    elif phase=='research': add('RESEARCH','research',['research_asset'],refs('book_bible'),task={'research':'Resolve chapter evidence needs. If no external factual evidence is needed, submit an explicit disposition with supported_claims empty and limitations. Do not manufacture sources.'})
+    elif phase=='architecture':
+        bibles=refs('book_bible')
+        if not bibles:
+            add('BOOK-BIBLE','architect',['book_bible'],refs('interview_synthesis'),task={'design_stage':'bible','requirements':'Define the reader journey, voice and an ordered chapter outline (title, keywords, storyline per chapter). Choose the chapter count from the reader goal, not a fixed number.'})
+        else:
+            bible=c.read(bibles[0]);blueprints=refs('chapter_blueprint');existing={c.read(r)['chapter_id'] for r in blueprints}
+            for entry in bible['outline']:
+                cid=entry['chapter_id']
+                if cid not in existing:add('BLUEPRINT-'+cid,'architect',['chapter_blueprint'],bibles+refs('interview_synthesis'),task={'chapter_id':cid,'design_stage':'blueprint','outline':entry,'requirements':'Design this chapter only: storyline (hook, beats, payoff) and ordered sections with keywords and storyline each.'},chapter_id=cid)
+            if existing==set(bible['chapters']):
+                plans=refs('dependency_plan')
+                if not plans:add('DEPENDENCY-PLAN','architect',['dependency_plan'],bibles+blueprints,task={'design_stage':'dependencies','requirements':'Distinguish actual manuscript prerequisites (requires_actual) from weak context links using the blueprints.'})
+                else:add('QA-OUTLINE','editor',['qa_report'],bibles+blueprints+plans,task={'review_scope':'outline','required_rules':sorted(OUTLINE_RULES),'review':'Review the whole reader journey: chapter storylines, section progression, keyword placement and fit for the reader. Fail with evidence when the outline does not carry the reader.'},qa_variant='OUTLINE')
+    elif phase=='research':
+        bible=c.read(refs('book_bible')[0])
+        for cid in bible['chapters']:
+            blueprint=[r for r in refs('chapter_blueprint') if c.read(r)['chapter_id']==cid]
+            add('RESEARCH-'+cid,'research',['research_asset'],refs('book_bible')+blueprint,task={'chapter_id':cid,'research':'Resolve this chapter evidence needs only. If no external factual evidence is needed, submit an explicit disposition with supported_claims empty and limitations. Do not manufacture sources.'},chapter_id=cid)
     elif phase=='writing':
         handoffs=artifacts(c,'handoff_summary')
         for h in handoffs:
@@ -138,7 +162,7 @@ def next_work(c,host_child_capacity=None):
         active={t['details'].get('chapter_id') for t in c.state['tasks'].values() if t['role']=='writer' and (t['status']=='running' or (t['status']=='accepted' and all(c.state['artifacts'][ref_key(r)]['validity_status']=='accepted' for r in t.get('output_refs',[]))))}
         for cid in ready_chapters(graph,ready,active):
             contract=next(a for a in artifacts(c,'chapter_blueprint') if c.read(artifact_ref(a))['chapter_id']==cid)
-            spec=next(x for x in graph if x['chapter_id']==cid); selected=[]; inputs=[artifact_ref(contract)]+refs('research_asset')
+            spec=next(x for x in graph if x['chapter_id']==cid); selected=[]; inputs=[artifact_ref(contract)]+[artifact_ref(a) for a in artifacts(c,'research_asset') if c.state['tasks'][a['task_id']]['details'].get('chapter_id') in (None,cid)]
             for h in artifacts(c,'handoff_summary'):
                 predecessor=c.read(artifact_ref(h))['chapter_id']
                 if predecessor in spec.get('requires_actual',[])+spec.get('context_links',[]) and h.get('handoff_ready'):
@@ -148,14 +172,16 @@ def next_work(c,host_child_capacity=None):
             add(f'WRITE-{cid}','writer',['chapter_draft','handoff_summary','claim_register'],inputs,task=c.read(artifact_ref(contract)),chapter_id=cid,requires_actual=spec.get('requires_actual',[]),handoff_selections=selected,planned_context_links=planned)
         for draft in artifacts(c,'chapter_draft'):
             cid=c.read(artifact_ref(draft))['chapter_id']; task=c.state['tasks'][draft['task_id']]
-            for role in ('editor','fact-checker'):
-                add(f'QA-{role}-{cid}','editor' if role=='editor' else 'fact-checker',['qa_report'],task['output_refs']+refs('research_asset'),task={'review':'Review actual draft. Editor must target draft and summary with summary_fidelity/unverified_preserved rules. Fact checker must inspect omitted claims and risk-based sources.'},chapter_id=cid)
+            chapter_rules,chapter_scores=editorial_requirements(c.state['brief']['book_type'],'chapter')
+            add(f'QA-editor-{cid}','editor',['qa_report'],task['output_refs']+refs('research_asset'),task={'required_rules':sorted(chapter_rules|{'summary_fidelity','unverified_preserved'}),'required_scores':sorted(chapter_scores),'review':'Read the whole draft as the Bible reader. Target draft and summary; report every required rule with block evidence. Fail reader_flow when sources, caveats or notices interrupt the narrative.'},chapter_id=cid)
+            add(f'QA-fact-checker-{cid}','fact-checker',['qa_report'],task['output_refs']+refs('research_asset'),task={'required_rules':['claim_inventory','risk_sampling','source_alignment'],'review':'Inspect omitted claims and risk-based sources against the research assets.'},chapter_id=cid)
     elif phase=='integration': add('INTEGRATE','integrator',['integrated_manuscript'],refs('chapter_draft')+refs('handoff_summary'),task={'instruction':'Read summaries first, then chapters in bounded slices. Preserve chapter block IDs and order; submit change_request if semantic changes are needed.'})
     elif phase=='review':
         ref=refs('integrated_manuscript')[0]; blocks=c.read(ref)['blocks']
         for i in range(0,len(blocks),10):
             anchors=[b['id'] for b in blocks[i:i+10]]
-            add(f'FINAL-EDITOR-{i}','editor',['qa_report'],[ref],task={'review':'Final raw-text editorial coverage','anchors':anchors},source_slices=[{'ref':ref,'anchors':anchors}],qa_variant='FINAL',qa_index=i//10+1)
+            final_rules,final_scores=editorial_requirements(c.state['brief']['book_type'],'final')
+            add(f'FINAL-EDITOR-{i}','editor',['qa_report'],[ref],task={'review':'Final raw-text editorial coverage of these blocks in the Bible voice','anchors':anchors,'required_rules':sorted(final_rules),'required_scores':sorted(final_scores)},source_slices=[{'ref':ref,'anchors':anchors}],qa_variant='FINAL',qa_index=i//10+1)
     elif phase=='publication': return {'operation':'publish','message':'Freeze accepted manuscript, render both formats, inspect every page, prepare final review.'}
     for p in proposals:
         if p['task_id'] not in c.state['tasks'] and slot_availability(c.state,p['role'],host_child_capacity)['allowed']:

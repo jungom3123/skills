@@ -1,6 +1,6 @@
 from pathlib import Path
 from .contracts import canonical,digest,uid,now,artifact_ref
-from .quality import evaluate_gates,review_coverage
+from .quality import evaluate_gates,review_coverage,editorial_requirements
 from .validation import require,ValidationError
 from .storage import atomic_write,safe_path
 
@@ -76,7 +76,7 @@ def prepare_release(c,render,reviews):
         require(manuscript['artifact_type']=='integrated_manuscript','integrated manuscript required')
         require(render['frozen_hash']==digest(canonical(payload)),'frozen manuscript mismatch')
         qa=[c.read(artifact_ref(a)) for a in artifacts(c,'qa_report') if a['producer_role']=='editor' and render['source_ref'] in c.read(artifact_ref(a))['target_refs']]
-        evaluate_gates(qa)
+        evaluate_gates(qa,*editorial_requirements(c.state['brief']['book_type'],'final'))
         require(review_coverage(render['source_ref'],[b['id'] for b in payload['blocks']],qa)['complete'],'incomplete editorial coverage')
         validate_page_review(render,reviews)
         validate_render_files(c,render,payload)
