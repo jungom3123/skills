@@ -14,7 +14,7 @@ class ParallelSubmissionTests(unittest.TestCase):
             c=Coordinator(d);c.start(brief())
             task_paths=[]
             for i in range(4):
-                t=c.issue(f'TASK-{i}','writer',['chapter_draft'])
+                t=c.issue(f'TASK-{i}','writer',['chapter_draft'],details={'chapter_id':f'CH0{i+1}'})
                 p=c.root/t['submission_dir']/'task.json'
                 p.write_text(json.dumps({'task':t,'brief':c.state['brief'],'run_id':c.state['run_id']}),encoding='utf-8');task_paths.append(str(p))
             script='''import sys,json
@@ -24,7 +24,7 @@ from tests.integration.test_storage import submit
 c=Coordinator(sys.argv[1]);i=sys.argv[2]
 data=json.loads(Path(sys.argv[3]).read_text(encoding='utf-8'));c.state=data
 task=data['task']
-manifest=submit(c,task,'DRAFT-'+i)
+manifest=submit(c,task)
 (c.root/task['submission_dir']/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
 '''
             env=dict(os.environ,PYTHONPATH=str(ROOT/'plugins/ebook-workflow')+os.pathsep+str(ROOT))

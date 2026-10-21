@@ -106,6 +106,9 @@ class Coordinator:
             task=dict(task_id=task_id,role=role,attempt_id=attempt,status='running',output_types=output_types,
                       input_refs=input_refs or [],submission_dir=directory,details=details or {},agent_id=None,
                       role_version='1.0',policy_version=self.state['policy_snapshot'].get('policy_id','1.0'),skill_version='1.0' if role in ('interview','research') else None)
+            from .naming import expected_outputs,variable_prefix,VARIABLE_KINDS
+            task['expected_artifacts']=expected_outputs(task)
+            task['output_patterns']={kind:variable_prefix(kind,task) for kind in sorted((set(output_types)|{'context_request','change_request'})&VARIABLE_KINDS)}
             self.state['tasks'][task_id]=task
         return copy.deepcopy(task)
 
@@ -135,9 +138,15 @@ class Coordinator:
             actual_types={f['artifact_type'] for f in manifest['files']}
             requests_only=actual_types<=request_types
             require(requests_only or actual_types-request_types==set(task['output_types']),'output contract mismatch')
-            if task.get('expected_artifacts') and not requests_only:
-                expected={(a['artifact_id'],a['artifact_type']) for a in task['expected_artifacts']}
-                require({(a['artifact_id'],a['artifact_type']) for a in manifest['files'] if a['artifact_type'] not in request_types}==expected,'revision must preserve logical artifact identities')
+            from .naming import VARIABLE_KINDS,variable_prefix,check_variable_ids
+            if not requests_only:
+                expected={(a['artifact_id'],a['artifact_type']) for a in task.get('expected_artifacts',[])}
+                require({(a['artifact_id'],a['artifact_type']) for a in manifest['files'] if a['artifact_type'] not in VARIABLE_KINDS}==expected,'artifact ids must match the assigned output targets')
+            for kind in actual_types&VARIABLE_KINDS:
+                prefix=variable_prefix(kind,task)
+                registered={aid for aid in self.state['latest'] if aid.startswith(prefix)}
+                own={a['artifact_id'] for a in self.state['artifacts'].values() if a['task_id']==task['task_id'] and a['artifact_type']==kind} if kind=='research_asset' else set()
+                check_variable_ids(prefix,[f['artifact_id'] for f in manifest['files'] if f['artifact_type']==kind],own,registered)
             prepared=[]
             for item in manifest['files']:
                 path=safe_path(self.root,task['submission_dir']+'/'+item['relative_path'])

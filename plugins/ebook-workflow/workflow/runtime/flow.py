@@ -122,7 +122,7 @@ def next_work(c,host_child_capacity=None):
                 chain.append(tid)
             last=c.state['tasks'].get(f'INT-{pid}-R')
             if last and last['status']=='accepted':
-                add(f'QA-INT-{pid}','editor',['qa_report'],last['output_refs'],task={'persona':persona,'required_rules':['persona_consistency','simulation_labels','domain_coverage','independence'],'review':'Eight domains, persona consistency, own answer refs, hypothesis labels, and independence evidence.'})
+                add(f'QA-INT-{pid}','editor',['qa_report'],last['output_refs'],task={'persona':persona,'required_rules':['persona_consistency','simulation_labels','domain_coverage','independence'],'review':'Eight domains, persona consistency, own answer refs, hypothesis labels, and independence evidence.'},qa_variant='INTERVIEW')
     elif phase=='synthesis': add('SYNTHESIS','interview',['interview_synthesis'],refs('interview_record'),task={'mode':'synthesis'},mode='synthesis')
     elif phase=='architecture': add('ARCHITECTURE','architect',['book_bible','dependency_plan','chapter_blueprint'],refs('interview_synthesis'),task={'requirements':'Produce every chapter blueprint as a separate file. Distinguish actual dependencies from weak links. Include five chapters for a practical pilot.'})
     elif phase=='research': add('RESEARCH','research',['research_asset'],refs('book_bible'),task={'research':'Resolve chapter evidence needs. If no external factual evidence is needed, submit an explicit disposition with supported_claims empty and limitations. Do not manufacture sources.'})
@@ -149,13 +149,13 @@ def next_work(c,host_child_capacity=None):
         for draft in artifacts(c,'chapter_draft'):
             cid=c.read(artifact_ref(draft))['chapter_id']; task=c.state['tasks'][draft['task_id']]
             for role in ('editor','fact-checker'):
-                add(f'QA-{role}-{cid}','editor' if role=='editor' else 'fact-checker',['qa_report'],task['output_refs']+refs('research_asset'),task={'review':'Review actual draft. Editor must target draft and summary with summary_fidelity/unverified_preserved rules. Fact checker must inspect omitted claims and risk-based sources.'})
+                add(f'QA-{role}-{cid}','editor' if role=='editor' else 'fact-checker',['qa_report'],task['output_refs']+refs('research_asset'),task={'review':'Review actual draft. Editor must target draft and summary with summary_fidelity/unverified_preserved rules. Fact checker must inspect omitted claims and risk-based sources.'},chapter_id=cid)
     elif phase=='integration': add('INTEGRATE','integrator',['integrated_manuscript'],refs('chapter_draft')+refs('handoff_summary'),task={'instruction':'Read summaries first, then chapters in bounded slices. Preserve chapter block IDs and order; submit change_request if semantic changes are needed.'})
     elif phase=='review':
         ref=refs('integrated_manuscript')[0]; blocks=c.read(ref)['blocks']
         for i in range(0,len(blocks),10):
             anchors=[b['id'] for b in blocks[i:i+10]]
-            add(f'FINAL-EDITOR-{i}','editor',['qa_report'],[ref],task={'review':'Final raw-text editorial coverage','anchors':anchors},source_slices=[{'ref':ref,'anchors':anchors}])
+            add(f'FINAL-EDITOR-{i}','editor',['qa_report'],[ref],task={'review':'Final raw-text editorial coverage','anchors':anchors},source_slices=[{'ref':ref,'anchors':anchors}],qa_variant='FINAL',qa_index=i//10+1)
     elif phase=='publication': return {'operation':'publish','message':'Freeze accepted manuscript, render both formats, inspect every page, prepare final review.'}
     for p in proposals:
         if p['task_id'] not in c.state['tasks'] and slot_availability(c.state,p['role'],host_child_capacity)['allowed']:
@@ -180,7 +180,8 @@ def _reset_task(c,t):
     from .impact import affected_consumers
     outputs=t.get('output_refs',[])
     if outputs:
-        t['expected_artifacts']=[{'artifact_id':r['artifact_id'],'artifact_type':c.state['artifacts'][ref_key(r)]['artifact_type']} for r in outputs]
+        from .naming import VARIABLE_KINDS
+        t['expected_artifacts']=[{'artifact_id':r['artifact_id'],'artifact_type':c.state['artifacts'][ref_key(r)]['artifact_type']} for r in outputs if c.state['artifacts'][ref_key(r)]['artifact_type'] not in VARIABLE_KINDS]
     t.setdefault('attempt_history',[]).append({k:t.get(k) for k in ('attempt_id','submission_dir','agent_id','packet_hash','output_refs')})
     for ref in outputs:
         for key in [ref_key(ref)]+affected_consumers(ref,c.state['artifacts']):

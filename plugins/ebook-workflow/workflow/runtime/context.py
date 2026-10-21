@@ -68,7 +68,8 @@ def build_packet(c,task,role_text):
             'output_contract':task['output_types'],
             'output_schemas':{kind:payload_schema(kind) for kind in task['output_types']},
             'request_schemas':{kind:payload_schema(kind) for kind in ('context_request','change_request')},
-            'output_targets':[dict(a,next_version=c.state['artifacts'][c.state['latest'][a['artifact_id']]]['version']+1) for a in task.get('expected_artifacts',[])],
+            'output_targets':[dict(a,next_version=c.state['artifacts'][c.state['latest'][a['artifact_id']]]['version']+1 if a['artifact_id'] in c.state['latest'] else 1) for a in task.get('expected_artifacts',[])],
+            'output_patterns':task.get('output_patterns',{}),
             'submission_dir':task['submission_dir'],'selection_log':selections,'full_manuscript_included':False}
     bibles=[a for a in c.state['artifacts'].values() if a['artifact_type']=='book_bible' and c.state['latest'].get(a['artifact_id'])==f"{a['artifact_id']}@{a['version']}"]
     if bibles and task['role'] in ('writer','editor','integrator','fact-checker'):

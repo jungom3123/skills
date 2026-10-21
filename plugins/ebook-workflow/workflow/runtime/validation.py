@@ -91,10 +91,13 @@ def payload_schema(kind):
         properties.update(blocks={'type':'array','minItems':1,'items':block},chapter_id=string)
     if kind=='claim_register':
         properties['claims']={'type':'array','items':{'type':'object','required':['id','chapter_id','block_id','risk','content_type','text'],'properties':{'id':string,'chapter_id':string,'block_id':string,'risk':{'enum':['high','medium','low']},'content_type':string,'text':string,'conditions':strings,'scope':string,'as_of':string,'source_refs':{'type':'array','items':reference}}}}
+    chapter={'type':'string','pattern':'CH[0-9]{2,}'}
+    if kind=='persona_set':
+        properties['personas']={'type':'array','items':{'type':'object','required':['persona_id'],'properties':{'persona_id':{'type':'string','pattern':'PERSONA-[0-9]{2,}'}}}}
     if kind=='dependency_plan':
-        properties['chapters']={'type':'array','minItems':1,'items':{'type':'object','required':['chapter_id','requires_actual','context_links'],'properties':{'chapter_id':string,'requires_actual':strings,'context_links':strings,'scope':string}}}
+        properties['chapters']={'type':'array','minItems':1,'items':{'type':'object','required':['chapter_id','requires_actual','context_links'],'properties':{'chapter_id':chapter,'requires_actual':strings,'context_links':strings,'scope':string}}}
     if kind=='chapter_blueprint':properties.update(chapter_id=string,purpose=string,scope=string,exclusions=strings,output_requirements=strings)
-    if kind=='book_bible':properties.update(book_type={'enum':['practical','essay','fiction','mixed']},core={'type':'object'},chapters=strings)
+    if kind=='book_bible':properties.update(book_type={'enum':['practical','essay','fiction','mixed']},core={'type':'object'},chapters={'type':'array','minItems':1,'items':chapter})
     if kind=='research_asset':
         properties.update(access_status={'enum':['available','partial','unavailable']},supported_claims=strings,
                           evidence_locators={'type':'array','items':{'type':'object','required':['claim_id','location','excerpt'],'properties':{'claim_id':string,'location':string,'excerpt':string}}})

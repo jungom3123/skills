@@ -13,7 +13,7 @@ def fixture_payloads(c,t):
     details=t['details']['task'];result=[]
     for kind in t['output_types']:
         payload={'schema_version':'1.0'}
-        if kind=='persona_set': payload['personas']=[{'persona_id':f'P{i}','persona_version':'1.0','constraints':'fictional'} for i in range(10)]
+        if kind=='persona_set': payload['personas']=[{'persona_id':f'PERSONA-{i:02d}','persona_version':'1.0','constraints':'fictional'} for i in range(1,11)]
         elif kind in ('interview_questions','interview_answers','interview_record'):
             pid=details['persona']['persona_id'];payload.update(persona_id=pid,mode=details['mode'])
             if kind=='interview_questions':payload['questions']=[{'topic':x,'question':'Fictional question'} for x in sorted(TOPICS)]
@@ -23,11 +23,11 @@ def fixture_payloads(c,t):
                                transcript=[{'turn_id':f'T{i}','topic':x,'question':'Q','answer':'Fictional A'} for i,x in enumerate(sorted(TOPICS))],
                                findings=[{'finding_id':'F1','problem':'hypothesis','evidence_type':'simulated_statement','validation_status':'hypothesis','evidence_turn_ids':['T0']}],open_questions=[])
         elif kind=='interview_synthesis':payload.update(interview_refs=t['input_refs'],hypotheses=['fictional'],counterexamples=['fictional'])
-        elif kind=='book_bible':payload.update(book_type=c.state['brief']['book_type'],core={'style':'brief'},chapters=['CH1','CH2'])
-        elif kind=='dependency_plan':payload['chapters']=[{'chapter_id':'CH1','requires_actual':[],'context_links':[]},{'chapter_id':'CH2','requires_actual':['CH1'],'context_links':[]}]
+        elif kind=='book_bible':payload.update(book_type=c.state['brief']['book_type'],core={'style':'brief'},chapters=['CH01','CH02'])
+        elif kind=='dependency_plan':payload['chapters']=[{'chapter_id':'CH01','requires_actual':[],'context_links':[]},{'chapter_id':'CH02','requires_actual':['CH01'],'context_links':[]}]
         elif kind=='chapter_blueprint':
-            for cid in ('CH1','CH2'):
-                result.append((f'BLUEPRINT-{cid}',kind,dict(payload,chapter_id=cid,purpose='fixture',scope='own chapter',exclusions=[],output_requirements=['draft'])))
+            for cid in ('CH01','CH02'):
+                result.append((f'CHAPTER-BLUEPRINT-{cid}',kind,dict(payload,chapter_id=cid,purpose='fixture',scope='own chapter',exclusions=[],output_requirements=['draft'])))
             continue
         elif kind=='research_asset':
             payload.update(asset_id='SOURCE',title='fictional disposition',source_type='user_input',source_url_or_path='fixture',author_or_publisher=None,published_at=None,updated_at=None,retrieved_at='2026-10-14T00:00:00+09:00',access_status='unavailable',evidence_locators=[],supported_claims=[],limitations=['No factual evidence claimed'],usage_rights='test fixture',conflicting_sources=[],snapshot_ref=None,content_hash=None)
@@ -51,7 +51,9 @@ def fixture_payloads(c,t):
         elif kind=='integrated_manuscript':
             drafts=sorted(artifacts(c,'chapter_draft'),key=lambda a:c.read(artifact_ref(a))['chapter_id'])
             payload.update(chapter_refs=[artifact_ref(a) for a in drafts],blocks=[b for a in drafts for b in c.read(artifact_ref(a))['blocks']])
-        result.append((t['task_id']+'-'+kind,kind,payload))
+        if kind=='research_asset':aid=t['output_patterns'][kind]+'001'
+        else:aid=next(a['artifact_id'] for a in t['expected_artifacts'] if a['artifact_type']==kind)
+        result.append((aid,kind,payload))
     return result
 
 class SimulatedFlowTests(unittest.TestCase):
