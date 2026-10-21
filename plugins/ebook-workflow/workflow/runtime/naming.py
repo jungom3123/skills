@@ -52,3 +52,13 @@ def check_variable_ids(prefix,ids,own=(),registered=()):
     all_numbers=set(numbers.values())|{int(value[len(prefix):]) for value in registered}
     require(all_numbers==set(range(1,len(all_numbers)+1)),f'{prefix}NNN ids must be contiguous from 001')
     return sorted(numbers.values())
+
+def reservations(state,task):
+    """What a (re)dispatched agent must know about variable ids: keep its own, continue the numbering."""
+    result={}
+    for kind,prefix in task.get('output_patterns',{}).items():
+        registered=[aid for aid in state['latest'] if aid.startswith(prefix)]
+        own=sorted({a['artifact_id'] for a in state['artifacts'].values() if a['task_id']==task['task_id'] and a['artifact_type']==kind}) if kind=='research_asset' else []
+        numbers=[int(aid[len(prefix):]) for aid in registered]
+        result[kind]={'prefix':prefix,'must_include':own,'next_number':max(numbers,default=0)+1}
+    return result

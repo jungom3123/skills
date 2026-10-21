@@ -16,6 +16,18 @@ def bible_payload(chapters=('CH01','CH02'),book_type='practical'):
                 outline=[dict(chapter_id=cid,title=f'{cid} 제목',keywords=['핵심어'],storyline=f'{cid} 스토리라인') for cid in chapters])
 
 
+def realistic_blueprint(cid):
+    """Korean field sizes a real architect produces; used to check packet budgets."""
+    long=lambda label:(label+' 설명 문장이 이어진다. 독자가 이 절에서 무엇을 보고 무엇을 배우는지 구체적으로 적는다. ')*2
+    section=lambda n:dict(section_id=f'{cid}-S{n:02d}',title=f'{n}번째 절의 제목은 이렇게 길어질 수 있다',purpose=long('목적'),keywords=['키워드 하나','키워드 둘','키워드 셋'],storyline=long('절 스토리라인'))
+    payload=blueprint_payload(cid)
+    payload.update(title='장 제목도 실제 책처럼 길게 쓴다',purpose=long('장 목적'),scope=long('범위'),exclusions=[long('제외')],output_requirements=[long('산출물')],
+                   keywords=['장 키워드 하나','장 키워드 둘','장 키워드 셋','장 키워드 넷'],
+                   storyline={'hook':long('도입 장면'),'beats':[long('전개 하나'),long('전개 둘'),long('전개 셋'),long('전개 넷')],'payoff':long('마무리')},
+                   sections=[section(n) for n in range(1,7)])
+    return payload
+
+
 def blueprint_payload(cid):
     return dict(schema_version='1.0',chapter_id=cid,title=f'{cid} 제목',purpose='fixture',scope='own chapter',exclusions=[],output_requirements=['draft'],
                 keywords=['핵심어'],storyline={'hook':'장면으로 시작','beats':['전개 하나','전개 둘'],'payoff':'독자가 얻는 것'},

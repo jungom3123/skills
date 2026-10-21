@@ -11,7 +11,8 @@ from workflow.runtime.validation import ValidationError
 
 def submit(c, task, artifact_id=None):
     artifact_id=artifact_id or task['expected_artifacts'][0]['artifact_id']
-    payload={'schema_version':'1.0','chapter_id':'CH01','blocks':[{'id':'CH01-B01','text':'가상 예시입니다.','content_type':'hypothetical_example'}]}
+    chapter=task['details'].get('chapter_id','CH01')
+    payload={'schema_version':'1.0','chapter_id':chapter,'blocks':[{'id':'CH01-B01','text':'가상 예시입니다.','content_type':'hypothetical_example'}]}
     raw=canonical(payload)
     path=c.root/task['submission_dir']/'draft.json'; path.write_bytes(raw)
     return dict(submission_id='SUB-'+task['attempt_id'],book_id=c.state['brief']['book_id'],

@@ -32,6 +32,9 @@ def checked_records(c):
         results.append({'persona_id':data['persona_id'],'valid':bool(qa)})
     return results
 
+def _blueprints(c,chapters):
+    return [a for a in artifacts(c,'chapter_blueprint') if c.read(artifact_ref(a))['chapter_id'] in chapters]
+
 def _qa(c,target,role):
     return [c.read(artifact_ref(q)) for q in artifacts(c,'qa_report') if q['producer_role']==role and artifact_ref(target) in c.read(artifact_ref(q))['target_refs']]
 
@@ -49,10 +52,10 @@ def phase_ready(c):
         graph=c.read(artifact_ref(artifacts(c,'dependency_plan')[0]))['chapters']; validate_graph(graph)
         bible=c.read(artifact_ref(artifacts(c,'book_bible')[0]))
         require(bible['chapters']==[p['chapter_id'] for p in graph],'Book Bible and dependency plan chapter order differ')
-        blueprints={c.read(artifact_ref(a))['chapter_id'] for a in artifacts(c,'chapter_blueprint')}
-        require(blueprints=={p['chapter_id'] for p in graph},'blueprint coverage mismatch')
+        current=_blueprints(c,bible['chapters'])
+        require({c.read(artifact_ref(a))['chapter_id'] for a in current}=={p['chapter_id'] for p in graph},'blueprint coverage mismatch')
         plan=artifacts(c,'dependency_plan')[0]
-        targets={ref_key(a) for a in artifacts(c,'book_bible')+artifacts(c,'chapter_blueprint')+[plan]}
+        targets={ref_key(a) for a in artifacts(c,'book_bible')+current+[plan]}
         qa=[r for r in _qa(c,plan,'editor') if targets<={ref_key(x) for x in r['target_refs']}]
         require(qa,'outline editorial QA pending')
         evaluate_gates(qa,OUTLINE_RULES)
@@ -99,14 +102,30 @@ def next_work(c,host_child_capacity=None):
     from .dispatch import slot_availability
     c.recover(); require(c.state.get('status')=='running','run not running')
     for t in list(c.state['tasks'].values()):
-        if t.get('dispatch_state') in ('intent','spawned','interrupt_requested') or t['status'] in ('cancelled','failed','blocked'): continue
+        if t.get('dispatch_state') in ('intent','spawned','interrupt_requested') or t['status'] in ('cancelled','failed','blocked','retired'): continue
         changed=any(c.state['latest'].get(r['artifact_id'])!=ref_key(r) for r in t['input_refs'])
         affected=any(c.state['artifacts'][ref_key(r)]['impact_status'] not in ('clean','reviewed_no_change') for r in t.get('output_refs',[]))
         if t.get('output_refs') and all(c.state['artifacts'][ref_key(r)]['impact_status']=='reviewed_no_change' for r in t['output_refs']):continue
         if changed or affected:
-            upstream=[c.state['artifacts'][c.state['latest'][r['artifact_id']]] for r in t['input_refs']]
+            bibles=artifacts(c,'book_bible');chapters=c.read(artifact_ref(bibles[0]))['chapters'] if bibles else None
+            cid=t['details'].get('chapter_id')
+            if cid and chapters is not None and cid not in chapters:
+                with c.transaction('retire task of a removed chapter'):c.state['tasks'][t['task_id']]['status']='retired'
+                continue
+            dynamic=None
+            if chapters is not None and ('dependency_plan' in t['output_types'] or t['details'].get('task',{}).get('review_scope')=='outline'):
+                current=_blueprints(c,chapters)
+                if {c.read(artifact_ref(a))['chapter_id'] for a in current}!=set(chapters):continue
+                dynamic=[artifact_ref(a) for a in bibles+current]
+                if t['details'].get('task',{}).get('review_scope')=='outline':
+                    plans=artifacts(c,'dependency_plan')
+                    if len(plans)!=1:continue
+                    dynamic+=[artifact_ref(a) for a in plans]
+            upstream=[c.state['artifacts'][c.state['latest'][r['artifact_id']]] for r in (dynamic if dynamic is not None else t['input_refs'])]
             if not all(a['validity_status']=='accepted' and a['impact_status'] in ('clean','reviewed_no_change') for a in upstream):continue
             with c.transaction('replan changed inputs'):
+                if dynamic is not None:
+                    c.state['tasks'][t['task_id']].setdefault('input_history',[]).append(t['input_refs']);c.state['tasks'][t['task_id']]['input_refs']=dynamic
                 _reset_task(c,c.state['tasks'][t['task_id']])
                 c.state['decisions'].append({'replanned_task':t['task_id'],'reason':'upstream versions changed; not a content-quality failure'})
     for t in c.state['tasks'].values():
@@ -137,7 +156,7 @@ def next_work(c,host_child_capacity=None):
         if not bibles:
             add('BOOK-BIBLE','architect',['book_bible'],refs('interview_synthesis'),task={'design_stage':'bible','requirements':'Define the reader journey, voice and an ordered chapter outline (title, keywords, storyline per chapter). Choose the chapter count from the reader goal, not a fixed number.'})
         else:
-            bible=c.read(bibles[0]);blueprints=refs('chapter_blueprint');existing={c.read(r)['chapter_id'] for r in blueprints}
+            bible=c.read(bibles[0]);blueprints=[artifact_ref(a) for a in _blueprints(c,bible['chapters'])];existing={c.read(r)['chapter_id'] for r in blueprints}
             for entry in bible['outline']:
                 cid=entry['chapter_id']
                 if cid not in existing:add('BLUEPRINT-'+cid,'architect',['chapter_blueprint'],bibles+refs('interview_synthesis'),task={'chapter_id':cid,'design_stage':'blueprint','outline':entry,'requirements':'Design this chapter only: storyline (hook, beats, payoff) and ordered sections with keywords and storyline each.'},chapter_id=cid)
@@ -169,7 +188,7 @@ def next_work(c,host_child_capacity=None):
                     inputs.append(artifact_ref(h)); selected.append({'id':h['artifact_id'],'fields':['covered_topics','introduced_terms','open_loops'],'reason':f'{predecessor} to {cid}','relationship':'requires_actual' if predecessor in spec.get('requires_actual',[]) else 'context_link'})
             inputs+=refs('book_bible')+refs('dependency_plan')
             planned=[{'chapter_id':other['chapter_id'],'basis':'planned','scope':other.get('scope'),'reason':'weak relation; actual summary not ready'} for other in graph if other['chapter_id'] in spec.get('context_links',[]) and other['chapter_id'] not in ready]
-            add(f'WRITE-{cid}','writer',['chapter_draft','handoff_summary','claim_register'],inputs,task=c.read(artifact_ref(contract)),chapter_id=cid,requires_actual=spec.get('requires_actual',[]),handoff_selections=selected,planned_context_links=planned)
+            add(f'WRITE-{cid}','writer',['chapter_draft','handoff_summary','claim_register'],inputs,task={'chapter_id':cid,'blueprint':artifact_ref(contract)['artifact_id'],'instruction':'Write this chapter from its blueprint (read it via input_locations): hook, beats, payoff and the ordered sections as level-2 headings.'},chapter_id=cid,requires_actual=spec.get('requires_actual',[]),handoff_selections=selected,planned_context_links=planned)
         for draft in artifacts(c,'chapter_draft'):
             cid=c.read(artifact_ref(draft))['chapter_id']; task=c.state['tasks'][draft['task_id']]
             chapter_rules,chapter_scores=editorial_requirements(c.state['brief']['book_type'],'chapter')

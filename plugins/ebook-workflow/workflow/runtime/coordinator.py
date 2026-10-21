@@ -168,6 +168,12 @@ class Coordinator:
                 if kind=='research_asset':
                     from .research import validate_research_asset
                     validate_research_asset(payload)
+                    require(payload['asset_id']==item['artifact_id'],'research asset_id must equal its assigned artifact id')
+                from .naming import scope_of
+                scope=scope_of(task)
+                if scope.startswith('CH'):
+                    if kind in ('chapter_blueprint','chapter_draft','handoff_summary'):require(payload['chapter_id']==scope,'payload chapter outside the assigned scope')
+                    if kind=='claim_register':require(all(claim['chapter_id']==scope for claim in payload['claims']),'claim chapter outside the assigned scope')
                 if kind=='qa_report':
                     require(task['role'] in ('editor','fact-checker','integrator','publisher'),'QA role required')
                     require(payload['reviewer_task']==task['task_id'],'wrong reviewer identity')
@@ -180,7 +186,8 @@ class Coordinator:
                     check_design_payload(kind,payload)
                 if kind=='chapter_draft':
                     from .quality import check_draft_structure
-                    check_draft_structure(payload['blocks'],task['details'].get('task',{}).get('sections'))
+                    blueprints=[self.read(r) for r in task['input_refs'] if self.state['artifacts'][ref_key(r)]['artifact_type']=='chapter_blueprint']
+                    check_draft_structure(payload['blocks'],blueprints[0]['sections'] if blueprints else task['details'].get('task',{}).get('sections'))
                 if kind=='interview_synthesis':
                     expected=[r for r in task['input_refs'] if self.check_ref(r)['artifact_type']=='interview_record']
                     require(len(payload['interview_refs'])==10 and {ref_key(r) for r in payload['interview_refs']}=={ref_key(r) for r in expected},'synthesis must cite exactly the ten assigned records')

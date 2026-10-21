@@ -111,7 +111,7 @@ Writer는 자신의 원고와 자신의 장만을 요약한 Handoff 후보를 �
 
 ### 7.1 산출물 ID 규칙
 
-Coordinator가 `issue` 시점에 ID를 배정하고 패킷 `output_targets`(고정 개수)와 `output_patterns`(가변 개수)로 전달한다. manifest의 다른 ID는 거부한다. 규칙은 `<TYPE>-<SCOPE>[-<QUALIFIER>][-<nnn>]`이며 SCOPE는 작업의 `chapter_id`(CHnn) → `persona_id`(PERSONA-nn) → `BOOK` 순으로 정한다.
+Coordinator가 `issue` 시점에 ID를 배정하고 패킷 `output_targets`(고정 개수)와 `output_reservations`(가변 개수: prefix, must_include, next_number)로 전달한다. research_asset의 `asset_id`는 artifact_id와 같아야 하고, 장 범위 작업의 payload `chapter_id`는 배정된 장과 같아야 한다. manifest의 다른 ID는 거부한다. 규칙은 `<TYPE>-<SCOPE>[-<QUALIFIER>][-<nnn>]`이며 SCOPE는 작업의 `chapter_id`(CHnn) → `persona_id`(PERSONA-nn) → `BOOK` 순으로 정한다.
 
 | artifact_type | ID 예시 |
 |---|---|

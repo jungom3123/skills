@@ -26,9 +26,10 @@ def fixture_payloads(c,t):
         elif kind=='dependency_plan':payload['chapters']=[{'chapter_id':'CH01','requires_actual':[],'context_links':[]},{'chapter_id':'CH02','requires_actual':['CH01'],'context_links':[]}]
         elif kind=='chapter_blueprint':payload.update(blueprint_payload(details['chapter_id']))
         elif kind=='research_asset':
-            payload.update(asset_id='SOURCE',title='fictional disposition',source_type='user_input',source_url_or_path='fixture',author_or_publisher=None,published_at=None,updated_at=None,retrieved_at='2026-10-14T00:00:00+09:00',access_status='unavailable',evidence_locators=[],supported_claims=[],limitations=['No factual evidence claimed'],usage_rights='test fixture',conflicting_sources=[],snapshot_ref=None,content_hash=None)
+            payload.update(asset_id=t['output_patterns'][kind]+'001',title='fictional disposition',source_type='user_input',source_url_or_path='fixture',author_or_publisher=None,published_at=None,updated_at=None,retrieved_at='2026-10-14T00:00:00+09:00',access_status='unavailable',evidence_locators=[],supported_claims=[],limitations=['No factual evidence claimed'],usage_rights='test fixture',conflicting_sources=[],snapshot_ref=None,content_hash=None)
         elif kind=='chapter_draft':
-            cid=details['chapter_id'];headings=[{'id':f'{cid}-H{i}','text':s['title'],'content_type':'author_view','heading_level':2} for i,s in enumerate(details['sections'],1)]
+            cid=details['chapter_id'];sections=next(c.read(r) for r in t['input_refs'] if r['artifact_id']=='CHAPTER-BLUEPRINT-'+cid)['sections']
+            headings=[{'id':f'{cid}-H{i}','text':s['title'],'content_type':'author_view','heading_level':2} for i,s in enumerate(sections,1)]
             payload.update(chapter_id=cid,blocks=headings+[{'id':cid+'-B1','text':'명시적으로 가상의 예시입니다.','content_type':'hypothetical_example'}])
         elif kind=='handoff_summary':
             aid,_,draft=next(x for x in result if x[1]=='chapter_draft')
