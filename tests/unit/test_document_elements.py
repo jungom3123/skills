@@ -74,3 +74,36 @@ class DocumentElementTests(unittest.TestCase):
                 self.assertIn('hyperlink',xml);self.assertIn('footnoteReference',xml)
                 self.assertIn('TOC',xml);self.assertIn('표 설명',xml);self.assertIn('42',xml)
                 self.assertIn('시험용 각주',z.read('word/footnotes.xml').decode())
+
+class SourceAppendixTests(unittest.TestCase):
+    BLOCKS=[{'id':'H1','text':'제1장','content_type':'author_view','heading_level':1,'citations':['머리글 출처']},
+            {'id':'B1','text':'첫 문단','content_type':'external_fact','citations':['SEC, 비상자금 안내'],'links':[{'text':'SEC, 비상자금 안내','url':'https://example.org/a'}]},
+            {'id':'B2','text':'둘째 문단','content_type':'external_fact','citations':['FINRA, 위험 감수'],'links':[{'text':'연습 자료','url':'https://example.org/practice'},{'text':'FINRA, 위험 감수','url':'https://example.org/b'}]},
+            {'id':'B3','text':'셋째 문단','content_type':'external_fact','citations':['SEC, 비상자금 안내'],'footnotes':['설명 각주']}]
+    def test_sources_move_to_a_numbered_appendix_with_superscript_markers(self):
+        from docx import Document
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'book.docx';build_docx({'blocks':self.BLOCKS,'include_toc':False},path)
+            doc=Document(path);paragraphs=doc.paragraphs
+            texts=[p.text for p in paragraphs]
+            self.assertEqual(texts.count('출처 및 참고자료'),1);appendix=texts.index('출처 및 참고자료')
+            body=paragraphs[:appendix]
+            for citation in ('머리글 출처','SEC, 비상자금 안내','FINRA, 위험 감수'):
+                self.assertFalse(any(p.text.strip()==citation for p in body),citation)
+            self.assertEqual([p.text for p in body if p.text],['제1장','첫 문단[2]','둘째 문단연습 자료[3]','셋째 문단[2]'])
+            superscripts=[r.text for p in body for r in p.runs if r.font.superscript]
+            self.assertEqual(superscripts,['[2]','[3]','[2]'])
+            heading=paragraphs[appendix]
+            self.assertEqual(heading.style.name,'Heading 1');self.assertTrue(heading.paragraph_format.page_break_before)
+            entries=[p.text for p in paragraphs[appendix+1:] if p.text]
+            self.assertEqual(entries,['1. 머리글 출처','2. SEC, 비상자금 안내https://example.org/a','3. FINRA, 위험 감수https://example.org/b'])
+            with zipfile.ZipFile(path) as z:
+                xml=z.read('word/document.xml').decode()
+                self.assertEqual(xml.count('<w:hyperlink'),3)  # resource link in body + two source urls
+                self.assertNotIn('https://example.org/a</w:t>',xml.split('출처 및 참고자료')[0])
+    def test_no_sources_means_no_appendix(self):
+        from docx import Document
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'book.docx';build_docx({'blocks':[{'id':'B1','text':'본문','content_type':'author_view','links':[{'text':'링크','url':'https://example.org/x'}]}],'include_toc':False},path)
+            texts=[p.text for p in Document(path).paragraphs]
+            self.assertNotIn('출처 및 참고자료',texts);self.assertEqual([t for t in texts if t],['본문링크'])

@@ -58,7 +58,8 @@ def main():
     blocks = [
         {"id": "H1", "text": "한글 문서 변환 시험", "heading_level": 1},
         {"id": "B1", "text": "이 자료는 변환 검증용 가상 원고입니다.",
-         "links": [{"text": "검증 링크", "url": "https://example.com/"}],
+         "links": [{"text": "검증 링크", "url": "https://example.com/"}, {"text": "가상 검증 출처 A", "url": "https://example.com/source-a"}],
+         "citations": ["가상 검증 출처 A"],
          "footnotes": ["한글 각주 검증 문구"]},
         {"id": "T1", "text": "표 내용 보존 검사",
          "table": [["항목", "검증 값"], ["전체 Subagent", "8"], ["Writer", "4"]] +
@@ -69,9 +70,10 @@ def main():
     for index in range(12):
         blocks.append({"id": f"P{index}", "text": f"검증 문단 {index + 1}. " +
                        "이 문장은 가상 원고의 한글 줄바꿈과 페이지 흐름을 확인합니다. " * 3})
+    blocks[6]["citations"] = ["가상 검증 출처 B"]
     blocks.extend([
         {"id": "H2", "text": "두 번째 장의 확인 사항", "heading_level": 1},
-        {"id": "END", "text": "마지막 문단까지 누락 없이 변환되어야 합니다."},
+        {"id": "END", "text": "마지막 문단까지 누락 없이 변환되어야 합니다.", "citations": ["가상 검증 출처 A"]},
     ])
     for block in blocks:
         block["content_type"] = "hypothetical_example"
@@ -80,7 +82,7 @@ def main():
     frozen = freeze_manuscript(manuscript, {"artifact_id": "WORD-SMOKE", "version": 1, "content_hash": digest(canonical(manuscript))})
     rendered = publish(frozen, output / "publication", "word", project_root=output)
     normalized = "".join(rendered["extracted_text"].split())
-    for text in ("목차", "검증 링크", "한글 각주 검증 문구", "시험용 막대 세 개"):
+    for text in ("목차", "검증 링크", "한글 각주 검증 문구", "시험용 막대 세 개", "출처 및 참고자료", "1. 가상 검증 출처 A", "2. 가상 검증 출처 B"):
         if "".join(text.split()) not in normalized:
             raise AssertionError(f"PDF content missing: {text}")
 

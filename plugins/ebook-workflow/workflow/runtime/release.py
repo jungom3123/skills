@@ -3,6 +3,7 @@ from .contracts import canonical,digest,uid,now,artifact_ref
 from .quality import evaluate_gates,review_coverage,editorial_requirements
 from .validation import require,ValidationError
 from .storage import atomic_write,safe_path
+from .bibliography import expected_parts,check_ordered_text
 
 def validate_page_review(render,reviews):
     require(isinstance(render.get('pages'),list) and bool(render['pages']),'nonempty page renders required')
@@ -39,15 +40,8 @@ def validate_render_files(c,render,payload):
             with Image.open(path) as image: image.verify()
     except (OSError,ValueError,KeyError,PackageNotFoundError,PdfReadError,BadZipFile) as exc:
         raise ValidationError('invalid document or page render') from exc
-    normalize=lambda t:''.join(t.split())
-    for text in (doc_text,pdf_text):
-        text=normalize(text);cursor=0
-        for block in payload['blocks']:
-            parts=[block['text']]+[str(cell) for row in block.get('table',[]) for cell in row]
-            for part in parts:
-                position=text.find(normalize(part),cursor)
-                require(position>=0,'output block/cell correspondence or order mismatch')
-                cursor=position+len(normalize(part))
+    parts=expected_parts(payload)
+    for text in (doc_text,pdf_text):check_ordered_text(text,parts)
     return True
 
 def register_render(c,render):

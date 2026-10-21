@@ -7,6 +7,7 @@ from .contracts import canonical,digest,uid
 from .validation import require,validate_payload,ValidationError
 from .storage import atomic_write
 from .docx_builder import build_docx,DOCUMENT_FONT
+from .bibliography import expected_parts,check_ordered_text
 
 def freeze_manuscript(manuscript,source_ref):
     validate_payload('integrated_manuscript',manuscript)
@@ -48,10 +49,7 @@ def publish(frozen,output_dir,renderer='word',project_root=None):
     atomic_write(output_dir/'frozen.json',canonical(frozen))
     docx=build_docx(frozen['manuscript'],output_dir/'book.docx',project_root)
     rendered=render_docx(docx,output_dir/'render',renderer)
-    normalize=lambda text:''.join(text.split())
-    actual=normalize(rendered['extracted_text'])
-    missing=[b['id'] for b in frozen['manuscript']['blocks'] if any(normalize(part) not in actual for part in [b['text']]+[str(cell) for row in b.get('table',[]) for cell in row])]
-    require(not missing,'PDF text correspondence missing blocks: '+','.join(missing))
+    check_ordered_text(rendered['extracted_text'],expected_parts(frozen['manuscript']))
     result=dict(rendered,docx_path=str(docx.resolve()),docx_hash=digest(docx.read_bytes()),source_ref=frozen['source_ref'],
                 frozen_hash=frozen['frozen_hash'],template_version='1.1',font=DOCUMENT_FONT,content_correspondence='text_blocks_checked',visual_status='pending')
     atomic_write(output_dir/'render-result.json',canonical(result))
