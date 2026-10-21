@@ -8,7 +8,7 @@
 
 역할별 기본 지침은 버전과 해시를 가진 파일로 관리한다. 실제 Subagent를 시작할 때 해당 지침이 적용되었는지 실행 기록에 남긴다. 역할 이름만 `writer`로 지정하고 기본 지침 전달을 생략하지 않는다. 설치 환경이 지원하는 Custom Agent 구성 방식을 확인한다. [출처 S1](07_DECISIONS_AND_SOURCES.md)
 
-이 문서는 Agent 설정 파일 자체가 아니라 Codex가 구현할 설정의 계약이다.
+이 문서는 Agent 설정 파일 자체가 아니라 Claude Code 플러그인(`agents/*.md`, `workflow/roles/*.md`)으로 구현한 설정의 계약이다.
 
 ## 2. 공통 기본 지침
 
@@ -48,7 +48,7 @@
 | Integrator | 조사 요청 사용 | 요약·전역 색인·분할된 전체 원문 검토 범위 | 통합 후보·변경 요청 제출 공간 |
 | Publisher | 출판을 위한 임의 웹 탐색 없음 | 동결 원고·확보된 자산·템플릿 | 출판 작업 제출 공간 |
 
-이 표는 **희망하는 운영 정책**이다. 실제로 도구 노출을 줄일 수 있는 항목은 실행 환경에서 제한한다. 제한할 수 없으면 정책과 탐지 수준임을 환경 보고서에 표시한다. 단순한 문장 지시를 기술적으로 강제된 접근 제어라고 표현하지 않는다. [출처 S1](07_DECISIONS_AND_SOURCES.md)
+이 표의 웹 조사 열과 Bash·서브에이전트 생성 금지는 플러그인 `agents/*.md`의 `tools` allowlist로 Claude Code가 적용한다. 읽기·쓰기 범위는 정책과 Coordinator 탐지 수준이다. 단순한 문장 지시를 기술적으로 강제된 접근 제어라고 표현하지 않는다.
 
 Fact Checker는 새로 찾은 자료를 Research Asset 규격으로 등록 요청해야 한다. 원고에 직접 출처 없는 수정문을 덮어쓰지 않는다. Research Asset Skill은 이 등록 표준을 공유할 수 있지만 별도의 Fact Checking Skill을 만들지는 않는다.
 
@@ -85,7 +85,7 @@ Fact Checker는 새로 찾은 자료를 Research Asset 규격으로 등록 요�
 
 ### 5.4 개별 결과 구조
 
-완성 형태를 설명하는 축약 예시는 [interview_record.json](examples/interview_record.json)에 있다. Codex에 이전 대화가 없어도 이 예시와 아래 계약으로 구현할 수 있어야 한다.
+완성 형태를 설명하는 축약 예시는 [interview_record.json](examples/interview_record.json)에 있다. 구현 세션에 이전 대화가 없어도 이 예시와 아래 계약으로 구현할 수 있어야 한다.
 
 사용자가 제공한 기본 구조를 유지한다. `schema_version`, `interview_id`, `persona_id`, `data_type`, `persona_assumptions`, `transcript`, `findings`, `open_questions`를 포함한다. `data_type`은 `simulated_interview`다.
 

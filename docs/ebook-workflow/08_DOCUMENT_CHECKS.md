@@ -1,5 +1,6 @@
 # 문서 패키지 검사 기록
 
+> 기록 보존 문서: 당시 Codex 환경에서 수행한 조사·구현·검증 기록이며 사실 보존을 위해 문구를 바꾸지 않았다. 현재 실행 환경은 Claude Code이고 최신 절차는 루트 README와 `plugins/ebook-workflow/WORKFLOW.md`를 따른다.
 > 이 문서는 0.1.0 시점의 기록이다. 2026-10-15의 전체 8개·Writer 4개 변경 및 이후 검증은 [14_CONCURRENCY_UPDATE.md](14_CONCURRENCY_UPDATE.md)를 따른다.
 
 검사일: 2026-10-14 · 대상: 요구사항 문서와 정적 예시 데이터

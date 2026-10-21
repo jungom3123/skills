@@ -1,9 +1,9 @@
 # 전자책 멀티에이전트 제작 시스템
-## Codex 구현용 요구사항 패키지 · v1.1
+## Claude Code 구현용 요구사항 패키지 · v1.1
 
 작성일: 2026-10-14 · 언어: 한국어 · 상태: 구현 인계용 명세, 제품 구현 전
 
-이 패키지는 **프로젝트 폴더에서 실행·복구할 수 있는 전자책 제작 워크플로**를 Codex가 만들기 위한 문서입니다. 이번 산출물은 요구사항, 설계 계약, 구현 인계 지침과 예시 데이터입니다. 실제 에이전트 설정, Skill 파일, 실행 프로그램, 전자책은 아직 만들지 않았습니다.
+이 패키지는 **프로젝트 폴더에서 실행·복구할 수 있는 전자책 제작 워크플로**를 Claude Code가 만들기 위한 문서입니다. 이번 산출물은 요구사항, 설계 계약, 구현 인계 지침과 예시 데이터입니다. 실제 에이전트 설정, Skill 파일, 실행 프로그램, 전자책은 아직 만들지 않았습니다.
 
 ## 먼저 읽을 문서
 
@@ -14,16 +14,16 @@
 | [03_CONTEXT_AND_ARTIFACT_CONTRACTS.md](03_CONTEXT_AND_ARTIFACT_CONTRACTS.md) | 전체 원고 대신 어떤 요약을 누구에게 전달하는가? |
 | [04_AGENT_AND_SKILL_SPECS.md](04_AGENT_AND_SKILL_SPECS.md) | 각 역할의 책임·입출력·도구 사용·두 Skill의 경계는 무엇인가? |
 | [05_QUALITY_AND_ACCEPTANCE.md](05_QUALITY_AND_ACCEPTANCE.md) | 사실·실용성·저자 관점·소설의 일관성과 시스템 동작을 어떻게 검증하는가? |
-| [06_CODEX_HANDOFF.md](06_CODEX_HANDOFF.md) | Codex에 어떤 지시를 주고 어떤 순서로 구현시키는가? |
+| [06_CLAUDE_HANDOFF.md](06_CLAUDE_HANDOFF.md) | Claude Code에 어떤 지시를 주고 어떤 순서로 구현시키는가? |
 | [07_DECISIONS_AND_SOURCES.md](07_DECISIONS_AND_SOURCES.md) | 사용자가 확정한 것, 위임된 기본값, 확인한 기술 근거는 무엇인가? |
 
 예시 데이터는 [examples/book_brief.json](examples/book_brief.json), [examples/policy_baseline.json](examples/policy_baseline.json), [examples/handoff_scenario.json](examples/handoff_scenario.json), [examples/interview_record.json](examples/interview_record.json)에 있습니다. **실행 설정이나 이미 완료된 제작 결과가 아니라 계약을 설명하는 예시**입니다. 마지막 문서 검사는 [08_DOCUMENT_CHECKS.md](08_DOCUMENT_CHECKS.md)에 기록합니다.
 
 ## 사용 방법
 
-이 폴더 전체를 구현 대상 프로젝트의 `docs/ebook-workflow/`로 복사합니다. 파일끼리의 상대 경로를 유지합니다. Codex에는 `06_CODEX_HANDOFF.md`의 실행 지시문을 전달합니다. PRD만 단독으로 전달하기보다 이 패키지를 함께 제공해야 요약 전달, 동시 쓰기, 재시도 규칙이 빠지지 않습니다.
+이 폴더 전체를 구현 대상 프로젝트의 `docs/ebook-workflow/`로 복사합니다. 파일끼리의 상대 경로를 유지합니다. Claude Code에는 `06_CLAUDE_HANDOFF.md`의 실행 지시문을 전달합니다. PRD만 단독으로 전달하기보다 이 패키지를 함께 제공해야 요약 전달, 동시 쓰기, 재시도 규칙이 빠지지 않습니다.
 
-기존 `AGENTS.md`와 실행 환경 설정은 보존합니다. 이 패키지는 상위 지침을 대체하거나 권한을 확대하는 문서가 아닙니다. 프로젝트 지침 사이에 실제 충돌이 발견되면 Codex가 그 문구와 영향을 먼저 보고하도록 합니다.
+기존 `CLAUDE.md`와 실행 환경 설정은 보존합니다. 이 패키지는 상위 지침을 대체하거나 권한을 확대하는 문서가 아닙니다. 프로젝트 지침 사이에 실제 충돌이 발견되면 Claude Code가 그 문구와 영향을 먼저 보고하도록 합니다.
 
 ## 핵심 결정
 
@@ -35,6 +35,6 @@
 
 ## 문서 해석 순서
 
-사용자의 최신 명시적 요구사항이 가장 우선합니다. 이 패키지 내부에서는 PRD의 요구사항 ID가 제품 범위를 정하고, 설계·계약·QA 문서가 세부 동작을 정합니다. `policy_baseline.json`의 값은 위임받아 정한 초기 기본값이며 표준이나 정확성 보장이 아닙니다. 기술 문서와 실제 Codex 환경이 다르면 런타임의 검증 결과를 근거로 호환성 결정을 기록합니다.
+사용자의 최신 명시적 요구사항이 가장 우선합니다. 이 패키지 내부에서는 PRD의 요구사항 ID가 제품 범위를 정하고, 설계·계약·QA 문서가 세부 동작을 정합니다. `policy_baseline.json`의 값은 위임받아 정한 초기 기본값이며 표준이나 정확성 보장이 아닙니다. 기술 문서와 실제 Claude Code 환경이 다르면 런타임의 검증 결과를 근거로 호환성 결정을 기록합니다.
 
 **문서 검사 통과와 제품 시험 통과는 다릅니다.** 제품의 실행·복구·PDF/DOCX 생성 시험은 구현 후에 별도로 수행해야 합니다.

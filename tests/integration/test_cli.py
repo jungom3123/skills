@@ -15,6 +15,14 @@ class CLITests(unittest.TestCase):
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertEqual(json.loads(result.stdout.decode('utf-8'))['brief']['topic'],data['topic'])
 
+    def test_preflight_describes_the_claude_code_host(self):
+        import os
+        result=subprocess.run([sys.executable,str(ROOT/'plugins/ebook-workflow/scripts/ebook_workflow.py'),'preflight','--project-root',str(ROOT/'tmp')],capture_output=True,encoding='utf-8',timeout=20,env=os.environ|{'PYTHONIOENCODING':'utf-8','CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS':'8'})
+        self.assertEqual(result.returncode,0,result.stderr);data=json.loads(result.stdout)
+        self.assertEqual(data['host_adapter'],'Claude Code Agent tool required; not callable from Python')
+        self.assertEqual(data['max_concurrent_subagents_env'],8)
+        self.assertNotIn('Codex',json.dumps(data))
+
     def test_start_status_pause_resume_from_new_processes(self):
         script=ROOT/'plugins/ebook-workflow/scripts/ebook_workflow.py'
         with tempfile.TemporaryDirectory() as d:

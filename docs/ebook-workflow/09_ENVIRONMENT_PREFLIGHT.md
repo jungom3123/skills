@@ -1,5 +1,6 @@
 # M0 환경 점검 — 2026-10-14
 
+> 기록 보존 문서: 당시 Codex 환경에서 수행한 조사·구현·검증 기록이며 사실 보존을 위해 문구를 바꾸지 않았다. 현재 실행 환경은 Claude Code이고 최신 절차는 루트 README와 `plugins/ebook-workflow/WORKFLOW.md`를 따른다.
 > 이 문서는 0.1.0 시점의 기록이다. 2026-10-15의 전체 8개·Writer 4개 변경 및 이후 검증은 [14_CONCURRENCY_UPDATE.md](14_CONCURRENCY_UPDATE.md)를 따른다.
 
 상태: **읽기 전용 환경 조사 완료, 구현 계획 검토 대기**. 실제 제품 및 수용 시험은 아직 실행하지 않았다. 날짜 기준은 Asia/Seoul이다.

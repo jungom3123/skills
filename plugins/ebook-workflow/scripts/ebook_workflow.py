@@ -1,6 +1,7 @@
-"""JSON CLI for the Codex Orchestrator. No model calls are hidden here."""
+"""JSON CLI for the Claude Code Orchestrator session. No model calls are hidden here."""
 import argparse
 import importlib.util
+import os
 import json
 import shutil
 import sys
@@ -21,8 +22,10 @@ def preflight(root):
             'libraries':{m:importlib.util.find_spec(m) is not None for m in ('docx','pypdf')},
             'poppler':shutil.which('pdftoppm'),'libreoffice':shutil.which('soffice'),
             'word_candidate':Path('C:/Program Files/Microsoft Office/root/Office16/WINWORD.EXE').exists(),
-            'host_adapter':'Codex collaboration tools required; not callable from Python',
-            'context_isolation':'unverified_until_live_test','role_file_access':'policy_and_detection',
+            'host_adapter':'Claude Code Agent tool required; not callable from Python',
+            'max_concurrent_subagents_env':int(os.environ['CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS']) if os.environ.get('CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS','').isdigit() else None,
+            'subagent_spawn_depth_env':int(os.environ['CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH']) if os.environ.get('CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH','').isdigit() else None,
+            'context_isolation':'fresh_subagent_context_by_default; never fork','role_file_access':'tool_allowlist_per_agent_plus_coordinator_detection',
             'monetary_cost':'unknown','global_settings_modified':False}
 
 def execute(command,root,data):

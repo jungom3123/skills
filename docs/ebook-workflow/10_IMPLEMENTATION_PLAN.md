@@ -1,5 +1,6 @@
 # Ebook Workflow Implementation Plan
 
+> 기록 보존 문서: 당시 Codex 환경에서 수행한 조사·구현·검증 기록이며 사실 보존을 위해 문구를 바꾸지 않았다. 현재 실행 환경은 Claude Code이고 최신 절차는 루트 README와 `plugins/ebook-workflow/WORKFLOW.md`를 따른다.
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 별도 책 제작 폴더에서 실제 Subagent로 전자책을 만들고 복구·검토·출판할 수 있는 재사용 가능한 로컬 플러그인을 구현한다.
@@ -8,7 +9,7 @@
 
 **Tech Stack:** Python 3.10+ 표준 라이브러리, unittest, JSON/JSONL/Markdown, Codex 세션 collaboration 도구, 로컬 플러그인 manifest. 출판에는 번들 python-docx/pypdf/Poppler와 검증을 통과한 DOCX 변환 경로를 사용한다. 개발 검증 인터프리터는 번들 Python 3.12.14다.
 
-**Spec:** [01_PRD.md](01_PRD.md), [02_ARCHITECTURE_AND_STATE.md](02_ARCHITECTURE_AND_STATE.md), [03_CONTEXT_AND_ARTIFACT_CONTRACTS.md](03_CONTEXT_AND_ARTIFACT_CONTRACTS.md), [04_AGENT_AND_SKILL_SPECS.md](04_AGENT_AND_SKILL_SPECS.md), [05_QUALITY_AND_ACCEPTANCE.md](05_QUALITY_AND_ACCEPTANCE.md), [06_CODEX_HANDOFF.md](06_CODEX_HANDOFF.md).
+**Spec:** [01_PRD.md](01_PRD.md), [02_ARCHITECTURE_AND_STATE.md](02_ARCHITECTURE_AND_STATE.md), [03_CONTEXT_AND_ARTIFACT_CONTRACTS.md](03_CONTEXT_AND_ARTIFACT_CONTRACTS.md), [04_AGENT_AND_SKILL_SPECS.md](04_AGENT_AND_SKILL_SPECS.md), [05_QUALITY_AND_ACCEPTANCE.md](05_QUALITY_AND_ACCEPTANCE.md), [06_CLAUDE_HANDOFF.md](06_CLAUDE_HANDOFF.md).
 
 작성: 2026-10-14, Asia/Seoul. **상태: approved / Native implementation in progress**. 사용자가 계획과 Native 수행 방식을 승인했다. 아래는 승인된 목표이며 완료 판정은 별도 실행 증거와 수용 시험표를 따른다. 제품 선택은 제공된 명세를 따른다. 원본 명세를 재작성하지 않는다.
 

@@ -1,5 +1,6 @@
 # 구현 및 검증 보고서
 
+> 기록 보존 문서: 당시 Codex 환경에서 수행한 조사·구현·검증 기록이며 사실 보존을 위해 문구를 바꾸지 않았다. 현재 실행 환경은 Claude Code이고 최신 절차는 루트 README와 `plugins/ebook-workflow/WORKFLOW.md`를 따른다.
 > 이 문서는 0.1.0 시점의 기록이다. 2026-10-15의 전체 8개·Writer 4개 변경 및 이후 검증은 [14_CONCURRENCY_UPDATE.md](14_CONCURRENCY_UPDATE.md)를 따른다.
 
 > 이후 Word 사용자 세션의 변환 확인과 개발 검사 추가는 [15_TOOLING_AND_WORD_VALIDATION.md](15_TOOLING_AND_WORD_VALIDATION.md)에 기록한다. 아래 과거 환경 차단 기록은 당시 증거로 보존한다.

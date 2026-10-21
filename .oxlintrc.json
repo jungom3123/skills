@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "ignorePatterns": [
-    ".agent/**", ".agents/**", ".claude/**", ".codex/**",
+    ".agent/**", ".agents/**", ".claude/**", ".claude-plugin/**",
     ".continue/**", ".cursor/**", ".gemini/**", ".opencode/**",
     ".pi/**", ".roo/**", ".windsurf/**", ".superpowers/**",
     ".workflow/**", "tools/oxlint/anti-slop/**", "node_modules/**",

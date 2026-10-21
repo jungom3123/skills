@@ -2,6 +2,7 @@
 
 ## 2026-10-21
 
+- Claude Code 플러그인으로 전환했다. `.claude-plugin/plugin.json`과 루트 `.claude-plugin/marketplace.json`, 역할별 서브에이전트 정의 `agents/*.md`(도구 allowlist로 웹 조사·Bash·재위임 제한), `.claude/settings.json`(동시 서브에이전트 8·재위임 깊이 1), `requirements.txt`, 저장소 `CLAUDE.md`를 추가했다. dispatch 결과의 spawn 계약을 Agent 도구(`ebook-workflow:<역할>`, 새 컨텍스트, 백그라운드)로 바꾸고 preflight가 서브에이전트 env를 보고한다. Codex 전용 설정·매니페스트·마켓플레이스 파일을 제거하고 운영 문서를 Claude Code 기준으로 고쳤다. 과거 검증 기록(07~10, 13~15, evidence)은 안내문만 추가하고 보존했다.
 - 0.2.0: Coordinator가 모든 산출물 ID를 `<TYPE>-<SCOPE>[-<QUALIFIER>][-<nnn>]` 규칙으로 배정하고 다른 ID의 제출을 거부한다. 페르소나·장 ID 형식(PERSONA-nn, CHnn)을 계약으로 고정했다. 기존 책 폴더는 변경하지 않는다.
 - 설계 단계를 Book Bible → 장별 blueprint(병렬) → dependency plan → 목차 편집 QA로 나누고, Bible에 독자 여정·voice·장별 outline을, blueprint에 키워드·hook/beats/payoff 스토리라인·CHnn-Snn 절 설계를 요구한다. 조사는 장별로 배정하고 Writer는 자기 장 자료만 받는다.
 - 원고의 절 제목이 blueprint 절과 일치해야 하고 본문에 URL·출처 문구를 쓸 수 없다. 장 편집 QA에 voice_match·storyline_followed·examples_before_rules·reader_flow·hook_payoff, 최종 검토·release에 voice_match·reader_flow를 필수 규칙으로 추가했다. Architect·Writer·Editor 지침을 책다운 글쓰기 규칙으로 재작성했다.

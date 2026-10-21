@@ -62,8 +62,8 @@ def prepare_dispatch(c,task_id,host_child_capacity=None):
             task.update(dispatch_state='intent',lease_id=uid('LEASE'),packet_path=path,packet_hash=digest(raw),instruction_hash=packet['instruction_hash'],reserved_at=now(),dispatch_limits=slots,dispatch_policy_hash=c.state['policy_hash'])
             c.state['usage']['attempts']+=1
         return {'task_id':task_id,'lease_id':task['lease_id'],'packet':packet,'packet_path':str(c.root/task['packet_path']),
-                'packet_hash':task['packet_hash'],'spawn':{'task_name':task_id.lower().replace('-','_'),'fork_turns':'none'},
-                'host_call_required':'collaboration.spawn_agent','host_capacity':host_child_capacity,
+                'packet_hash':task['packet_hash'],'spawn':{'subagent_type':'ebook-workflow:'+task['role'],'context':'fresh','background':True},
+                'host_call_required':'Agent','host_capacity':host_child_capacity,
                 'dispatch_limits':task.get('dispatch_limits')}
 
 def record_spawn(c,task_id,agent_id):

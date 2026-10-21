@@ -1,0 +1,4 @@
+# Publishing and document-regression dependencies (the core coordinator needs only the standard library).
+python-docx>=1.1
+pypdf>=4.0
+Pillow>=10.0

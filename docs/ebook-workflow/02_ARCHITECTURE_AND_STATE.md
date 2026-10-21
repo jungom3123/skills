@@ -19,8 +19,8 @@ Context Router는 Coordinator 내부 모듈이다. 관련 요약·근거를 선�
 ```text
 project/
   docs/ebook-workflow/             # 이 요구사항 패키지
-  .codex/                         # 환경이 지원하는 프로젝트 역할 설정
-  .agents/skills/                  # 환경에서 확인한 Skill 탐색 경로를 사용
+  .claude/settings.json           # 동시 서브에이전트·재위임 깊이 env
+  .claude-plugin/marketplace.json # 로컬 플러그인 마켓플레이스 목록
   workflow/
     roles/                        # 역할별 기본 지침의 원본
     policies/                     # QA·예산·재시도·맥락 정책
@@ -65,7 +65,7 @@ project/
 
 프로젝트 단위 잠금으로 활성 제작 실행을 하나만 허용한다. 이 실행의 Coordinator가 전역 세마포어, 즉 남은 작업 자리 수를 관리한다. 전체 최대 여덟 자리이며 Writer는 그중 최대 네 자리만 사용한다. 모든 Subagent는 이 경로로 생성·종료되어야 한다. Subagent의 임의 재위임은 금지한다.
 
-Codex의 공개 문서는 `agents.max_concurrent_threads_per_session`을 동시 열린 자식 스레드 제한으로 설명한다. 작업 종료 후 스레드를 정리하지 않으면 슬롯이 남아 있지 않을 수 있으므로 실행 종료와 스레드 정리를 모두 확인한다. 이 키의 설치 환경 지원 여부는 preflight에서 확인한다. [출처 S2](07_DECISIONS_AND_SOURCES.md)
+Claude Code는 동시 서브에이전트 수를 env `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`(기본 20)로 제한하고 초과하면 생성이 실패한다. 프로젝트 `.claude/settings.json`은 8로 둔다. 백그라운드 서브에이전트의 완료 알림을 받아 `record-terminal`을 기록하기 전에는 슬롯을 반환하지 않는다. env 값은 preflight가 보고한다.
 
 강한 선행 관계가 모두 준비되고, 자원 여유가 있으며, 입력 버전이 유효한 작업만 `ready`가 된다. 빈자리가 생기면 즉시 다음 준비 작업을 배정한다. 10개 인터뷰를 반드시 8·2의 고정 배치로 기다릴 필요는 없다. Writer 상한이 찼다면 준비된 다른 역할을 배정한다.
 
@@ -154,7 +154,7 @@ Integrator의 편집이 내용·수치·의미·설정을 바꾸면 새 장 버�
 
 ## 11. 환경 점검과 통제 수준
 
-현재 Codex 문서상 Custom Agent는 역할 지침을 가질 수 있지만 부모 권한을 상속한다. 역할 파일에 읽기 전용이라고 써도 독립된 읽기 전용 샌드박스가 생기는 것은 아니다. [출처 S1](07_DECISIONS_AND_SOURCES.md)
+Claude Code 플러그인의 `agents/*.md`는 `tools` allowlist로 역할별 도구(웹 조사·Bash·서브에이전트 생성)를 실제로 제한한다. 파일 쓰기 범위는 제한하지 못하므로 제출 공간 밖의 변경은 Coordinator의 경로·해시 검증으로 탐지한다. 서브에이전트는 기본적으로 새 컨텍스트에서 시작하며 fork(대화 상속) 서브에이전트는 이 워크플로에서 쓰지 않는다.
 
 preflight는 역할 로딩, 지원 도구 차단, 파일 경계, 독립 맥락, 스레드 정리, 전체 8개·Writer 4개 제한, 렌더 도구와 사용량 가시성을 확인한다. 각 항목을 `enforced`, `policy_and_detection`, `unsupported`, `unverified`로 기록한다.
 

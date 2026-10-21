@@ -79,7 +79,8 @@ class DispatchTests(unittest.TestCase):
             for i in range(3):
                 t=c.issue(f'TASK{i}','writer',['chapter_draft'])
                 e=prepare_dispatch(c,t['task_id'],3)
-                self.assertEqual(e['spawn']['fork_turns'],'none')
+                self.assertEqual(e['spawn'],{'subagent_type':'ebook-workflow:writer','context':'fresh','background':True})
+                self.assertEqual(e['host_call_required'],'Agent')
                 self.assertIn('instruction_hash',e['packet'])
                 record_spawn(c,t['task_id'],f'agent-{i}')
             extra=c.issue('EXTRA','writer',['chapter_draft'])

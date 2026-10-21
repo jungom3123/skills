@@ -1,14 +1,14 @@
 # 전자책 제작 워크플로
 
-Codex Orchestrator와 실제 Subagent가 로컬 파일로 협업하는 개발 중인 플러그인이다. 코드 실행 시험과 실제 호스트 시험은 분리하며, 제품 수용 상태는 개발 프로젝트의 `docs/ebook-workflow/11_ACCEPTANCE_MATRIX.json`에서 확인한다. 패키지가 만들어졌다는 사실은 출판까지 검증됐다는 뜻이 아니다.
+Claude Code 주 세션(Orchestrator)과 역할별 서브에이전트가 로컬 파일로 협업하는 플러그인이다. 코드 실행 시험과 실제 호스트 시험은 분리하며, 제품 수용 상태는 개발 프로젝트의 `docs/ebook-workflow/11_ACCEPTANCE_MATRIX.json`에서 확인한다. 패키지가 만들어졌다는 사실은 출판까지 검증됐다는 뜻이 아니다.
 
 ## 시작
 
-Codex에 다음처럼 요청한다.
+Claude Code 세션에 다음처럼 요청한다.
 
 > ebook-workflow의 Interview Skill과 WORKFLOW.md를 사용해 전자책을 제작해줘. 제작 폴더는 내가 지정한 별도 폴더를 사용해. 독자는 입문자, 주제는 독서 메모, 목표는 메모에서 질문 하나 만들기, 분량은 공백 포함 12,000자야.
 
-설치 전 소스에서도 이 폴더의 `WORKFLOW.md`와 `scripts/ebook_workflow.py`를 명시해 실행할 수 있다. Python 3.10 이상이 필요하다. 출판에는 python-docx, pypdf, Pillow, Poppler 및 사용 가능한 DOCX 변환기가 추가로 필요하다. Codex 번들 의존성은 호스트에서 발견한 경로를 사용하고 전역 Python에 자동 설치하지 않는다.
+설치 전 소스에서도 이 폴더의 `WORKFLOW.md`와 `scripts/ebook_workflow.py`를 명시해 실행할 수 있다. Python 3.10 이상이 필요하다. 출판에는 python-docx, pypdf, Pillow, Poppler 및 사용 가능한 DOCX 변환기가 추가로 필요하다. 출판 의존성은 저장소 `requirements.txt`로 가상환경에 설치하며 전역 Python에 자동 설치하지 않는다.
 
 0.1.3부터 DOCX의 본문·제목·목차·표·각주는 **Pretendard**를 사용한다. 한글·영문·숫자 글꼴을 지정하고 테마 글꼴의 덮어쓰기를 제거했다. Word/LibreOffice가 사용할 수 있도록 Pretendard 데스크톱 TTF/OTF를 설치해야 한다. 웹용 WOFF/WOFF2를 Word에 직접 지정하지 않는다. 제공된 웹폰트와 이 사용자 환경의 설치 TTF는 같은 1.3.9 버전이다.
 
@@ -43,11 +43,11 @@ python 'scripts/ebook_workflow.py' next --project-root 'C:/Books/my-book'
 
 동시 실행 정책은 **전체 Subagent 최대 8개·Writer 최대 4개**이며 주 Orchestrator는 제외한다. 예를 들어 Writer 4개+다른 역할 4개 또는 비Writer 8개를 허용한다. 실제 동시 수는 호스트의 자식 가용량이 더 작으면 그 한도로 제한한다. Writer 상한과 호스트 상한을 모두 검사하며, 예약과 중단 확인 전 작업도 센다.
 
-개발 프로젝트의 `.codex/config.toml`은 `agents.max_concurrent_threads_per_session=8`을 지정한다. 다른 책 제작 프로젝트에서는 해당 호스트 설정을 별도로 확인한다. 실행 중인 채팅의 슬롯이나 스레드 생성 오류가 이 파일 변경으로 즉시 해소된다고 가정하지 않는다. 전역 권한·모델 설정은 변경하지 않는다.
+개발 프로젝트의 `.claude/settings.json`은 env `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=8`, `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`을 지정한다. 다른 책 제작 폴더에서는 그 폴더의 설정을 별도로 확인한다. 실행 중인 세션의 `Concurrent subagent limit reached` 오류가 설정 변경으로 즉시 해소된다고 가정하지 않는다. 전역 권한·모델 설정은 변경하지 않는다.
 
-주 Agent가 `next` → `dispatch` → 실제 호스트 spawn → `record-spawn` → 실제 완료 관측 → `record-terminal` → `submit` 순서로 진행한다. Python CLI 자체가 Agent를 실행하지 않는다. 단계 전환은 `advance`가 검증한다. 모든 payload는 JSON 파일이나 stdin으로 전달하며 명령 문자열에 원고를 끼워 넣지 않는다.
+주 세션이 `next` → `dispatch` → Agent 도구 호출(`subagent_type: ebook-workflow:<역할>`, 새 컨텍스트, 백그라운드) → `record-spawn` → 완료 알림 관측 → `record-terminal` → `submit` 순서로 진행한다. Python CLI 자체가 서브에이전트를 실행하지 않는다. 단계 전환은 `advance`가 검증한다. 모든 payload는 JSON 파일이나 stdin으로 전달하며 명령 문자열에 원고를 끼워 넣지 않는다.
 
-새 Codex 세션은 제작 폴더의 journal로 복구한다. `status`에서 phase, tasks, failures, decisions를 확인한다. 배정 직후 세션이 중단됐다면 호스트 목록을 확인하고 기존 Agent를 연결한다. spawn 자체가 일어나지 않았음이 확인된 경우에만 `reconcile`로 intent를 해제한다. 시간 초과만으로 살아 있는 Agent의 슬롯을 재사용하지 않는다.
+새 Claude Code 세션은 제작 폴더의 journal로 복구한다. `status`에서 phase, tasks, failures, decisions를 확인한다. 배정 직후 세션이 중단됐다면 호스트 목록을 확인하고 기존 Agent를 연결한다. spawn 자체가 일어나지 않았음이 확인된 경우에만 `reconcile`로 intent를 해제한다. 시간 초과만으로 살아 있는 Agent의 슬롯을 재사용하지 않는다.
 
 `pause`는 신규 배정을 멈춘다. 이미 실행 중인 모델은 호스트에서 interrupt하고 종료를 확인해야 한다. JSON 오류는 stderr와 종료 코드 2로 반환된다. 실패한 명령 뒤에 다음 단계를 자동 실행하지 않는다.
 

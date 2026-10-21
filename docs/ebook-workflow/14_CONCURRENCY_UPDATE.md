@@ -1,5 +1,6 @@
 # 동시 실행 상한 변경 — 2026-10-15
 
+> 기록 보존 문서: 당시 Codex 환경에서 수행한 조사·구현·검증 기록이며 사실 보존을 위해 문구를 바꾸지 않았다. 현재 실행 환경은 Claude Code이고 최신 절차는 루트 README와 `plugins/ebook-workflow/WORKFLOW.md`를 따른다.
 사용자 요청에 따라 플러그인 0.1.1은 **전체 Subagent 최대 8개, 그중 Writer 최대 4개**를 허용한다. 주 Orchestrator는 제외하며 다른 역할에 고정된 4개 제한은 없다. Writer 4개+다른 역할 4개 또는 비Writer 8개가 가능하다.
 
 ## 적용 범위

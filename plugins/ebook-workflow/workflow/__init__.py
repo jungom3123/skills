@@ -1,1 +1,1 @@
-"""Local ebook workflow; host model calls are made by Codex, never emulated."""
+"""Local ebook workflow; model calls are made by the Claude Code session and its subagents, never emulated."""
