@@ -67,7 +67,7 @@
 ### 3.4 사실 확인 (fact-checker, 장마다 1회, 병렬 가능)
 - 대상: 숫자, 날짜, 인명, 기관, 법·규제, 통계, 이미지 마커의 차트 데이터만. 설명·비유·톤은 대상 아님.
 - 출력: `factcheck/chNN.md`(장별) → 메인이 `factcheck.md`로 합쳐 표 제시.
-- 표 열: `ID | 위치 | 원문 | 판정(맞음/고쳐야 함/확인 불가) | 근거 URL | 수정안`.
+- 표 열: `ID | 절 | 마커 | 원문 | 판정(맞음/고쳐야 함/확인 불가) | 근거 제목 | 근거 URL | 수정안` (합친 `factcheck.md`는 `반영` 열 추가).
 - 사용자가 승인한 항목만 메인이 Edit로 원문 구간만 정확히 치환. 근거 URL은 해당 절의 refs 블록에 추가. 차트 데이터 수정은 마커의 `데이터:` 부분에 반영.
 - 사실 확인 중 문장을 다시 쓰지 않는다.
 
@@ -83,7 +83,7 @@
 
 ### 3.6 Word 조립 (메인이 스크립트 실행)
 - `build_docx.py <책 폴더> --final` → `output/<slug>.docx`.
-- `--final`은 미해결 마커, 이미지 0개인 장, 누락 파일이 있으면 실패하고 목록을 출력한다.
+- `--final`은 미해결 마커, 이미지 0개인 장, 누락 파일·요약, 미체크 절, Word 미지원 그림이 있으면 실패하고 목록을 출력한다.
 - PDF/페이지 이미지 검토: 비목표(v1 미구현).
 
 ### 3.7 이어하기
@@ -138,7 +138,7 @@
 **questions.md**: `| Q | 질문 | 반영 절 | 방식(본문/박스) | 상태(대기/반영) |`
 
 **images.md**: `| ID | 파일 | 캡션 | 출처 | 라이선스 | 상태(완료/교체요청/삭제/건너뜀) |`
-캡션 출력 형식: `캡션 — 출처`(자체 제작은 `출처: 자체 제작`, Commons는 `작성자, 라이선스, Wikimedia Commons`).
+캡션 출력 형식: `캡션 — 출처`(자체 제작은 `캡션 — 자체 제작`, Commons는 `캡션 — 작성자, Wikimedia Commons, 라이선스`).
 
 ## 5. 플러그인 저장소 구조
 
@@ -164,10 +164,10 @@ workflow-revision/
 | `agents/writer.md` | 아래 writer 규칙. tools: `Read, Write, Glob, Grep, WebSearch, WebFetch` |
 | `agents/fact-checker.md` | 확인 대상 추출·검증·장별 보고. tools: `Read, Write, Glob, Grep, WebSearch, WebFetch` |
 | `agents/illustrator.md` | 장별 이미지 제작·라이선스 확인. tools: `Read, Write, Glob, Grep, Bash, WebSearch, WebFetch`. Bash는 플러그인 `scripts/`의 두 스크립트 실행에만 사용 |
-| `scripts/bookfmt.py` | 공용 파서(outline, 마커, refs, images.md, 요약) + CLI `next`(첫 미체크 절), `check-section <id>`, `status` |
+| `scripts/bookfmt.py` | 공용 파서(outline, 마커, refs, images.md, 요약) + CLI `next`(첫 미체크 절), `check-section <id> [--revise]`(revise는 분량 상한 생략), `mark`, `status`(`outline_errors` 포함), `markers` |
 | `scripts/build_docx.py` | md → docx. `--draft`/`--final`/`--check`(의존성·폰트 점검) |
-| `scripts/render_charts.py` | `images/src/<id>.py`를 Pretendard·한글 설정이 적용된 상태로 `runpy` 실행, 변수 `OUT`(PNG 경로) 주입, `--only <id>` |
-| `scripts/fetch_commons.py` | Commons API `search <query>`, `get "File:…" --id <id>` → 다운로드 + 라이선스 JSON 출력, 허용 목록 밖이면 종료코드 2. stdlib `urllib`, User-Agent 필수 |
+| `scripts/render_charts.py` | `images/src/<id>.py`를 차트마다 격리 모드(`-I`) 별도 프로세스·60초 제한으로 Pretendard·한글 설정 후 실행, 변수 `OUT`(PNG 경로) 주입, `--only <id>` |
+| `scripts/fetch_commons.py` | Commons API `search <query>`, `get "File:…" --id <id>` → 다운로드 + 라이선스 JSON 출력, 허용 목록 밖(또는 작성자 없는 CC BY 계열)이면 종료코드 3, 실패 출력에 `reason`. 20MB 제한, Wikimedia 미디어 호스트만. stdlib `urllib`, User-Agent 필수 |
 | `requirements.txt` | python-docx, matplotlib, Pillow, pytest |
 
 **writer 규칙 (agents/writer.md 핵심)**
@@ -194,7 +194,7 @@ workflow-revision/
 - Windows 10, Python 3.11 이상(3.12 권장), Pretendard 폰트 시스템 설치(Word 렌더링·matplotlib 공용).
 - venv는 플러그인 캐시 밖 사용자 영역에 둔다(재설치 시 삭제 방지):
 ```
-py -3.12 -m venv %USERPROFILE%\.ebook-study\venv
+py -3 -m venv %USERPROFILE%\.ebook-study\venv
 %USERPROFILE%\.ebook-study\venv\Scripts\pip install -r plugins\ebook-study\requirements.txt
 %USERPROFILE%\.ebook-study\venv\Scripts\python plugins\ebook-study\scripts\build_docx.py --check
 claude plugin marketplace add C:\Users\Administrator\Desktop\c\workflow-revision

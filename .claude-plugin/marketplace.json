@@ -1,0 +1,13 @@
+{
+  "name": "ebook-study-dev",
+  "description": "Local development marketplace for the light, study-style ebook plugin.",
+  "owner": {"name": "jungom3123"},
+  "plugins": [
+    {
+      "name": "ebook-study",
+      "source": "./plugins/ebook-study",
+      "description": "학습형 가벼운 전자책 제작 (목차 → 절마다 순서대로 설명 → 질문 일괄 반영 → 사실 확인 → 이미지 → Word)",
+      "version": "0.1.0"
+    }
+  ]
+}

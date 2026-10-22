@@ -1,0 +1,8 @@
+{
+  "name": "ebook-study",
+  "version": "0.1.0",
+  "description": "Study-style ebook writing: outline, one section per writer call, batched reader questions, light fact check, images and Word assembly.",
+  "author": {"name": "jungom3123"},
+  "repository": "https://github.com/jungom3123/ebook-study",
+  "keywords": ["ebook", "writing", "study", "korean"]
+}
