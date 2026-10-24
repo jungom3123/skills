@@ -1,0 +1,8 @@
+# Only these skills are versioned here; other installed skills stay local.
+/*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/launch-check/
+!/design-check/
+__pycache__/
