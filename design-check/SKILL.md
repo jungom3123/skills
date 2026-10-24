@@ -1,9 +1,9 @@
 ---
 name: design-check
-description: 웹페이지 디자인 4개 항목을 점검(AUDIT)하거나 고친다(APPLY) — ① 유저 플로우 순서가 명확히 보이는지, ② 아이콘 뒤 파스텔 톤 배경 타일 제거, ③ 아이콘을 듀오톤 스타일로 통일, ④ 아일랜드 UI(떠 있는 둥근 카드·플로팅 내비) 걷어내기. "디자인 점검", "디자인 체크리스트", "아이콘 파스텔 배경 빼줘", "듀오톤 아이콘", "아일랜드 UI 걷어내", "카드가 떠 있는 느낌 없애줘", "플로우 순서 잘 보이게" 같은 요청이나, 랜딩·서비스 페이지의 디자인을 출시 전에 다듬을 때 이 스킬을 사용한다. 출시 전 기능·SEO 점검은 launch-check 스킬과 함께 쓴다.
+description: 웹페이지 디자인 12개 항목을 점검(AUDIT)하거나 고친다(APPLY) — ① 유저 플로우 순서가 명확히 보이는지, ② 아이콘 뒤 파스텔 톤 배경 타일 제거, ③ 아이콘을 듀오톤 스타일로 통일, ④ 아일랜드 UI(떠 있는 둥근 카드·플로팅 내비) 걷어내기, ⑤ 텍스트 색 대비(WCAG), ⑥ 모바일 터치 영역 44px, ⑦ 타이포(글자 크기 단계·본문 크기·줄 길이), ⑧ 강조색 개수, ⑨ radius·그림자 단계, ⑩ 포커스 표시, ⑪ 이미지 크기 미지정(CLS), ⑫ 한 화면 CTA 중복. "디자인 점검", "디자인 체크리스트", "아이콘 파스텔 배경 빼줘", "듀오톤 아이콘", "아일랜드 UI 걷어내", "카드가 떠 있는 느낌 없애줘", "플로우 순서 잘 보이게", "색 대비", "터치 영역", "타이포 점검", "포커스 링", "CLS", "CTA 중복" 같은 요청이나, 랜딩·서비스 페이지의 디자인을 출시 전에 다듬을 때 이 스킬을 사용한다. 출시 전 기능·SEO 점검은 launch-check 스킬과 함께 쓴다.
 ---
 
-# 디자인 점검 (4항목)
+# 디자인 점검 (12항목)
 
 점검 대상은 렌더링된 페이지와 그 소스 코드 둘 다다. 색·모양·배치는 렌더링 결과로 판정하고, 수정은 소스에서 한다.
 
@@ -37,7 +37,11 @@ async ([src, url]) => {
 }
 ```
 
-스크립트 검증용 샘플은 `tests/bad.html`(4개 항목 모두 위반), `tests/good.html`(모두 통과)에 있다.
+결과의 `sampling.truncated`가 true면(요소가 많아 일부 검사는 페이지 전체에서 균등 표집) 보고에 그 사실과 `sampled` 내용을 적는다.
+
+스크립트 검증용 샘플은 `tests/bad.html`(12개 항목 모두 위반), `tests/good.html`(모두 통과)에 있다. 스크립트가 길어 `aside repl "..."` 인자로 직접 넣으면 Windows 인자 길이 제한에 걸린다 — 같은 출처에 파일로 복사해 두고 페이지 안에서 `fetch`로 읽어 `eval`한다.
+
+⑩은 `el.focus()`를 호출했다가 원래 포커스·스크롤로 되돌리고, ⑥은 `innerWidth < 768`일 때만 동작한다(데스크톱은 `skipped`).
 
 브라우저를 쓸 수 없으면 소스 정적 검사(아래 "소스에서 찾기")만 하고, 판정 신뢰도가 낮다고 명시한다.
 
@@ -100,6 +104,64 @@ async ([src, url]) => {
 - 남는 카드는 그림자를 없애고 radius를 줄인다(≤ 8px 또는 기존 토큰의 작은 값). 테두리로 경계를 준다.
 - 하단 고정 CTA는 가장자리에 붙은 전체 폭 바로 바꾼다(launch-check의 "모바일 하단 고정 CTA" 항목은 유지된다).
 
+### ⑤ 텍스트 색 대비
+
+`design:accessibility-review` 스킬과 겹치는 항목이다. design-check는 수치로 잴 수 있는 부분(`5_contrast`)만 맡는다.
+
+판정: `5_contrast.fails`가 0이면 PASS. `items`는 나쁜 순이며 일반 글자 4.5:1, 큰 글자(≥24px, 또는 ≥18.66px+굵기 700) 3:1이 기준이다. `unknown`은 배경 이미지·그라데이션 위 글자라 못 잰 것 — 스크린샷으로 판정한다. `unknown`이 `checked`의 30% 이상이면 PASS가 아니라 MANUAL/WARN으로 보고한다. (oklch·color-mix 같은 색은 캔버스로 변환해 잰다.)
+
+수정: 글자색을 기존 토큰 중 더 진한 값으로 올린다(예: gray-400 → gray-600). 새 색을 만들지 않는다. 브랜드색 위 흰 글자가 모자라면 배경 토큰을 한 단계 진하게 쓴다.
+
+### ⑥ 터치 영역 (모바일만)
+
+판정: `6_touchTargets.small`(너비 또는 높이 < 44px)과 `tooClose`(서로 8px 미만) 둘 다 비어야 PASS. 문장 속 인라인 링크는 제외된다. 데스크톱 결과는 `skipped`.
+
+수정: `min-height: 44px; min-width: 44px`와 padding으로 키운다(보이는 크기를 못 키우면 padding으로 클릭 영역만 확장). 인접 타깃은 `gap: 8px` 이상.
+
+### ⑦ 타이포그래피
+
+판정 (`7_typography`):
+- `steps` > 4 → FAIL (글자 크기 단계 4개 이하). `sizes`에서 어떤 크기가 몰려 있는지 본다.
+- `longHeadings`가 있으면 FAIL (h1–h3가 3줄 이상).
+- `smallBody.count` > 0 → FAIL (p/li 16px 미만).
+- `longLines`가 있으면 FAIL (한글 한 줄 > 45자, 영문 > 75자 — 추정치).
+
+수정: 흩어진 크기를 기존 토큰으로 ≤4단 스케일에 맞춘다. 본문은 16px 이상. 한글 본문 폭은 `max-width: 40em` 안팎(한 줄 35~45자). 제목은 문구를 줄이거나 폭을 넓혀 2줄 안으로.
+
+### ⑧ 강조색 개수
+
+판정: `8_colorCount.accentCount` ≤ 2면 PASS. `palette`(상위 12색)를 DESIGN.md/토큰과 대조해 토큰에 없는 색도 같이 보고한다.
+
+수정: 튀는 강조색을 브랜드 토큰 1~2개로 흡수한다. 상태색(에러 빨강 등)은 의미가 있을 때만 남긴다.
+
+### ⑨ radius·그림자 단계
+
+판정: `9_radiusShadow.radiusSteps` ≤ 3(pill 제외), `shadowSteps` ≤ 2면 PASS.
+
+수정: radius를 기존 토큰의 3단 이내(예: 4/8/pill)로, 그림자는 2종 이내로 정리한다. ④와 같이 하면 그림자는 대부분 사라진다.
+
+### ⑩ 포커스 표시
+
+`design:accessibility-review`와 겹치는 항목이며 design-check는 자동 측정 가능한 부분만 본다.
+
+판정 (`10_focus`): `suppressedRules`(`:focus`에서 outline을 끄거나 투명으로 만들고 대체 없음)와 `noIndicator`(실제 포커스해도 보이는 변화 없음)가 모두 비어야 PASS. `tested === 0`이면 MANUAL. `docFocused: false`면 창 포커스가 없어 결과가 틀릴 수 있다. input/select/textarea는 부작용 때문에 실제 포커스는 안 하고 CSSOM 스캔만 한다(`formControlsSkipped`).
+
+주의: ⑩은 다른 측정 후 **마지막에** 돌리고, 뷰포트를 바꾸거나 스크린샷을 찍기 전에 페이지를 새로고침한다. 직전에 마우스 클릭이 있었으면 프로그램 포커스가 `:focus-visible`을 건너뛰어 가짜 `noIndicator`가 나올 수 있다.
+
+수정: `:focus-visible { outline: 2px solid <brand>; outline-offset: 2px }`. 대체 표시 없이 outline을 지우지 않는다. 마우스 클릭에서 링이 거슬리면 `:focus:not(:focus-visible)`에서만 끈다.
+
+### ⑪ 이미지 크기 미지정 (CLS)
+
+판정: `11_cls.unsizedCount`가 0이면 PASS. 이건 위험 신호일 뿐이고 실제 CLS 수치는 Lighthouse로 재야 한다.
+
+수정: `<img width height>` 속성을 넣거나 CSS `aspect-ratio`를 준다.
+
+### ⑫ 한 화면 CTA 중복
+
+판정: `12_ctaDuplication.bands`가 비어야 PASS. 한 화면 높이 구간(band)에 같은 스타일의 CTA가 3개 이상이면 FAIL.
+
+수정: 화면당 primary 1개만 남기고 나머지는 secondary(외곽선) 또는 텍스트 링크 스타일로 낮춘다.
+
 ## 소스에서 찾기
 
 스크립트 결과의 요소 라벨(태그·클래스·텍스트)로 소스를 grep한다. 자주 쓰는 패턴:
@@ -110,6 +172,14 @@ async ([src, url]) => {
 | ③ 아이콘 세트 | `from ['"](lucide-react\|@heroicons\|react-icons\|@phosphor-icons)`, `class="(fa\|bi\|ri\|ph)[ -]`, 이모지 문자 |
 | ④ 플로팅 바 | `(fixed\|sticky)` + `(top-[1-9]\|inset-x-[1-9]\|mx-\|mt-)` + `rounded-(xl\|2xl\|3xl\|full)` + `shadow` |
 | ④ 아일랜드 카드 | `rounded-(2xl\|3xl\|\[2[0-9]px\])` + `shadow-(md\|lg\|xl\|2xl)`, CSS `border-radius: (1[6-9]\|[2-9]\d)px` + `box-shadow` |
+| ⑤ 낮은 대비 | `text-gray-(300\|400)`, `text-slate-(300\|400)`, CSS `color: #(b\|c\|d)[0-9a-f]{2,5}` |
+| ⑥ 작은 타깃 | `(h\|w)-([1-9]\|10)` 버튼, `p-0` 아이콘 버튼, `gap-[0-1]` |
+| ⑦ 타이포 | `text-(xs\|sm)` (본문), `font-size: 1[0-5]px`, `text-\[\d+px\]` |
+| ⑧ 색 | `(bg\|text\|border)-(red\|green\|purple\|orange\|pink\|teal)-\d`, 토큰 밖 `#[0-9a-f]{6}` |
+| ⑨ radius·그림자 | `rounded-` 종류 수, `shadow-` 종류 수, `border-radius:`/`box-shadow:` 값 |
+| ⑩ 포커스 | `outline-none`, `outline:\s*(none\|0)`, `:focus\s*\{` |
+| ⑪ CLS | `<img` 중 `width=`/`height=` 없는 것, `<iframe`, `<video` |
+| ⑫ CTA | 같은 `bg-` 클래스의 `<button`/`<a` 반복 |
 | ① 순서 뒤집기 | `order-\d`, `flex-row-reverse`, `flex-col-reverse`, `grid-flow-dense`, CSS `order:` |
 
 ## 보고
@@ -122,12 +192,20 @@ async ([src, url]) => {
 | ② | 아이콘 파스텔 배경 | | | 타일 n개 (위치) |
 | ③ | 듀오톤 통일 | | | 세트/톤 분포, 이모지 |
 | ④ | 아일랜드 UI | | | 플로팅 바, 떠 있는 카드 n개 |
+| ⑤ | 색 대비 | | | 실패 n개 (최저 비율), unknown n |
+| ⑥ | 터치 영역 | | | 작은 타깃 n, 8px 미만 간격 n (데스크톱은 -) |
+| ⑦ | 타이포 | | | 크기 단계 n, 긴 제목, 16px 미만 본문, 긴 줄 |
+| ⑧ | 강조색 개수 | | | 색상 계열 n, 토큰 밖 색 |
+| ⑨ | radius·그림자 | | | radius n단, 그림자 n종 |
+| ⑩ | 포커스 | | | 억제 규칙, 표시 없는 요소 n |
+| ⑪ | CLS 위험 | | | 크기 미지정 미디어 n (Lighthouse 미확인) |
+| ⑫ | CTA 중복 | | | 같은 스타일 CTA 3개 이상인 구간 |
 
 ## 고칠 것 (우선순위순)
 1. <파일:줄> — 무엇을 어떻게
 ## 확인 못 한 것
 ```
 
-우선순위: ① 플로우(전환에 직결) > ④ 아일랜드(전체 인상) > ② 파스텔 타일 > ③ 아이콘 통일. 단 ②와 ③은 같은 아이콘을 건드리므로 한 번에 수정한다.
+우선순위: ① 플로우(전환에 직결) > ⑤ 색 대비 > ⑩ 포커스(접근성) > ④ 아일랜드(전체 인상) > ② 파스텔 타일 > ③ 아이콘 통일 > ⑥ 터치 영역 > ⑦ 타이포 > ⑫ CTA 중복 > ⑧ 강조색 > ⑨ radius·그림자 > ⑪ CLS. 단 ②와 ③은 같은 아이콘을 건드리므로 한 번에 수정한다. ⑤·⑩은 `design:accessibility-review`와 겹치므로 전체 접근성 리뷰는 그쪽에 맡기고 여기서는 수치 항목만 다룬다.
 
-APPLY 후에는 같은 두 뷰포트에서 스크린샷과 스크립트를 다시 돌려 수치(`count`, `nonDuotone`, `floatingBars`, `inOrder`)가 바뀐 것을 보고에 넣는다.
+APPLY 후에는 같은 두 뷰포트에서 스크린샷과 스크립트를 다시 돌려 수치(`count`, `nonDuotone`, `floatingBars`, `inOrder`, `fails`, `steps`, `accentCount`, `noIndicator` 등)가 바뀐 것을 보고에 넣는다.

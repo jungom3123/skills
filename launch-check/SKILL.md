@@ -1,11 +1,11 @@
 ---
 name: launch-check
-description: 웹사이트 출시 전 19개 항목 점검(첫 화면 CTA, 모바일 하단 고정 CTA, 고객 후기, FAQ 5개, 답변 소요 시간 안내, 감사 페이지, OG 태그, 고유 title, meta description, 내부 링크, 브레드크럼, 404, 이미지 alt, robots.txt, JSON-LD, 개인정보 처리방침, sitemap.xml, 파비콘, 이미지 최적화·속도). 사용자가 "출시 전 점검", "런칭 체크리스트", "배포 전에 사이트 확인", "SEO 점검", "OG 태그 있는지 봐줘", "사이트 오픈 전에 빠진 거 없는지" 등을 말하거나, 랜딩·홈페이지를 배포/공개하기 직전이라면 이 스킬을 사용한다. 로컬 빌드 폴더나 배포된 URL 모두 지원.
+description: 웹사이트 출시 전 24개 항목 점검(첫 화면 CTA, 모바일 하단 고정 CTA, 고객 후기, FAQ 5개, 답변 소요 시간 안내, 감사 페이지, OG 태그, 고유 title, meta description, 내부 링크, 브레드크럼, 404, 이미지 alt, robots.txt, JSON-LD, 개인정보 처리방침, sitemap.xml, 파비콘, 이미지 최적화·속도, canonical·noindex, 폼 검증·스팸 방지·동의, HTTPS·리다이렉트, 기본 메타(lang·viewport·theme-color), mixed content). 사용자가 "출시 전 점검", "런칭 체크리스트", "배포 전에 사이트 확인", "SEO 점검", "OG 태그 있는지 봐줘", "사이트 오픈 전에 빠진 거 없는지" 등을 말하거나, 랜딩·홈페이지를 배포/공개하기 직전이라면 이 스킬을 사용한다. 로컬 빌드 폴더나 배포된 URL 모두 지원.
 ---
 
 # 출시 전 웹사이트 점검
 
-정적 검사 스크립트로 17개 항목을 자동 판정하고, 브라우저가 있어야 알 수 있는 항목(첫 화면 CTA, 모바일 고정 CTA, 실제 속도)은 브라우저로 직접 확인한다. 결과는 항목별 ✅/❌/⚠️ 표와 수정 우선순위로 보고한다.
+정적 검사 스크립트로 24개 항목을 자동 판정하고, 브라우저가 있어야 알 수 있는 항목(첫 화면 CTA, 모바일 고정 CTA, 실제 속도)은 브라우저로 직접 확인한다. 결과는 항목별 ✅/❌/⚠️ 표와 수정 우선순위로 보고한다.
 
 ## 1. 점검 대상 정하기
 
@@ -72,13 +72,13 @@ python ~/.claude/skills/launch-check/scripts/launch_check.py <폴더 또는 URL>
 
 ## 전체 결과
 | # | 항목 | 결과 | 근거 |
-(19행 전체)
+(24행 전체)
 
 ## 확인 못 한 것
 - <MANUAL로 남은 항목과 이유>
 ```
 
-우선순위 기준: 검색·공유를 막는 것(robots.txt 전체 차단, title/OG 누락, 깨진 링크) > 전환을 막는 것(CTA, 감사 페이지, 문의 안내) > 법적 의무(개인정보 처리방침) > 품질 개선(alt, 이미지 최적화, 브레드크럼).
+우선순위 기준: 검색·공유를 막는 것(robots.txt 전체 차단, noindex/canonical 오류, https 미적용, title/OG 누락, 깨진 링크) > 전환을 막는 것(CTA, 감사 페이지, 문의 안내) > 법적 의무(개인정보 처리방침, 폼 동의 체크박스) > 품질 개선(alt, 이미지 최적화, 브레드크럼).
 
 사용자가 수정까지 요청하면 FAIL부터 고치고, 고친 뒤 스크립트를 다시 돌려 결과가 바뀐 것을 확인한다.
 
@@ -105,3 +105,8 @@ python ~/.claude/skills/launch-check/scripts/launch_check.py <폴더 또는 URL>
 | 17 | sitemap.xml | 존재, 절대 URL |
 | 18 | 파비콘 | `<link rel=icon>` 또는 /favicon.ico |
 | 19 | 이미지·속도 | WebP/AVIF, 첫 이미지 외 lazy, 200KB 이하, LCP < 2.5s |
+| 20 | canonical·noindex | 콘텐츠 페이지에 noindex 없음(감사·404는 제외), 페이지별 절대 URL canonical, 전부 한 URL로 모이지 않음 |
+| 21 | 폼 검증·스팸 방지·동의 | required 필드, 개인정보 동의 체크박스+문구, 허니팟 또는 캡차, 오류 메시지(빈 값 제출로 브라우저 확인) |
+| 22 | HTTPS·리다이렉트 | URL 모드 전용. http→https, 리다이렉트 2단계 이하, www/non-www 한쪽으로 통일 |
+| 23 | 기본 메타 | `<html lang="ko">`, viewport 필수, theme-color 권장 |
+| 24 | mixed content | https 페이지에서 http:// 이미지·스크립트·CSS·iframe·미디어 없음, og:image도 https |

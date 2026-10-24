@@ -35,6 +35,20 @@ RESPONSE_TIME = re.compile(
     r"|(당일\s*(답변|회신|연락))", re.I)
 THANKS_PATH = re.compile(r"thank|thanks|감사|complete|success|submitted|done", re.I)
 PRIVACY = re.compile(r"개인정보|privacy", re.I)
+CONSENT = re.compile(r"개인정보|동의|privacy|consent", re.I)
+HONEYPOT = re.compile(r"(?:^|[^a-z])(hp|honeypot|bot-?field|gotcha|website)(?:[^a-z]|$)", re.I)
+CAPTCHA = re.compile(r"recaptcha|turnstile|hcaptcha|h-captcha", re.I)
+CSS_HTTP = re.compile(r"(?:url\(\s*['\"]?|@import\s+['\"])(http://[^)'\"\s]+)", re.I)
+SEARCH_NAMES = {"q", "s", "query", "keyword", "search"}
+TWO_PART_TLD = {"co.kr", "or.kr", "ne.kr", "co.uk", "com.au", "co.jp", "co.nz", "com.br"}
+
+
+def hdrs(h):
+    """Lowercased header dict; repeated headers are joined (e.g. several X-Robots-Tag lines)."""
+    d = {}
+    for k, v in h.items():
+        d[k.lower()] = d.get(k.lower(), "") + (", " if k.lower() in d else "") + v
+    return d
 BAD_ALT = re.compile(r"^(image|img|photo|picture|이미지|사진|그림|logo|untitled|banner|icon)\d*$|\.(jpe?g|png|gif|webp|svg)$|^(img|dsc|image)[_-]?\d+", re.I)
 
 
@@ -61,11 +75,56 @@ class Page(HTMLParser):
         self.text = []
         self.has_nav = False
         self.classes = []
+        self.lang = None
+        self.canonical = None
+        self.form_info = []      # dict(consent_box, required, honeypot, text) per <form>
+        self._form = None
+        self.captcha = False
+        self.err_ui = False      # role=alert / aria-live / aria-describedby
+        self.mixed = []          # http:// subresource URLs
+        self.headers = {}        # lowercased response headers (URL mode)
+
+    def _mixed(self, tag, a):
+        rel = a.get("rel", "").lower()
+        urls = []
+        if tag in ("img", "script", "iframe", "source", "video", "audio", "embed"):
+            urls.append(a.get("src", ""))
+        if tag in ("img", "source"):
+            urls += [x.split()[0] for x in a.get("srcset", "").split(",") if x.strip()]
+        if tag == "video":
+            urls.append(a.get("poster", ""))
+        if tag == "link" and re.search(r"stylesheet|icon|preload", rel):
+            urls.append(a.get("href", ""))
+        if tag == "form":
+            urls.append(a.get("action", ""))
+        if tag == "object":
+            urls.append(a.get("data", ""))
+        if tag == "track" or (tag == "input" and a.get("type", "").lower() == "image"):
+            urls.append(a.get("src", ""))
+        if tag == "image":  # svg <image>
+            urls += [a.get("href", ""), a.get("xlink:href", "")]
+        urls += CSS_HTTP.findall(a.get("style", ""))
+        self.mixed += [u for u in urls if u.lower().startswith("http://")]
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
         if a.get("class"):
             self.classes.append(a["class"])
+        self._mixed(tag, a)
+        if tag == "html":
+            self.lang = a.get("lang", "")
+        if CAPTCHA.search(a.get("class", "")) or (tag == "script" and CAPTCHA.search(a.get("src", ""))):
+            self.captcha = True
+        if a.get("role", "").lower() == "alert" or "aria-live" in a or "aria-describedby" in a:
+            self.err_ui = True
+        f = self._form
+        if f is not None and tag in ("input", "textarea", "select"):
+            ty = a.get("type", "").lower()
+            if ty not in ("hidden", "submit", "button", "checkbox", "radio", "image", "reset", "file"):
+                f["text_inputs"].append((ty, a.get("name", "").lower()))
+            f["consent_box"] |= ty == "checkbox"
+            f["required"] |= "required" in a or a.get("aria-required", "").lower() == "true"
+            f["honeypot"] |= bool(HONEYPOT.search(a.get("name", "") + " " + a.get("id", "")))
         cls_label = (a.get("class", "") + " " + a.get("aria-label", "") + " " + a.get("id", "")).lower()
         if "breadcrumb" in cls_label or "빵부스러기" in cls_label or a.get("typeof", "").lower() == "breadcrumblist":
             self.breadcrumb_markup = True
@@ -81,6 +140,8 @@ class Page(HTMLParser):
                 self.icons.append(a.get("href", ""))
             if "stylesheet" in rel:
                 self.stylesheets.append(a.get("href", ""))
+            if "canonical" in rel:
+                self.canonical = a.get("href", "")
         elif tag == "a":
             self._a = [a.get("href", ""), []]
         elif tag == "picture":
@@ -104,6 +165,10 @@ class Page(HTMLParser):
             self._in, self._buf = "style", []
         elif tag == "form":
             self.forms.append(a.get("action", ""))
+            self._form = {"search": a.get("role", "").lower() == "search" or a.get("method", "").lower() == "get", "text_inputs": [],
+                          "consent_box": False, "required": False, "text": [],
+                          "honeypot": "netlify-honeypot" in a or "data-netlify-honeypot" in a}
+            self.form_info.append(self._form)
         elif tag == "input" and a.get("type", "").lower() == "hidden" and re.search(r"next|redirect|return|success", a.get("name", ""), re.I):
             self.hidden_redirects.append(a.get("value", ""))
         elif tag == "details":
@@ -127,6 +192,8 @@ class Page(HTMLParser):
         elif tag == "a" and self._a:
             self.links.append((self._a[0], " ".join(self._a[1]).strip()))
             self._a = None
+        elif tag == "form":
+            self._form = None
         elif tag == "picture" and self._in_picture:
             self._in_picture -= 1
             self._picture_webp = 0
@@ -141,6 +208,8 @@ class Page(HTMLParser):
             self._a[1].append(data.strip())
         if data.strip():
             self.text.append(data.strip())
+            if self._form is not None:
+                self._form["text"].append(data.strip())
 
 
 def parse(html):
@@ -150,6 +219,7 @@ def parse(html):
     except Exception:
         pass
     p.body_text = " ".join(p.text)
+    p.mixed += [u for c in p.inline_css for u in CSS_HTTP.findall(c)]
     p.jsonld, p.jsonld_errors = [], 0
     for raw in p.jsonld_raw:
         try:
@@ -249,6 +319,7 @@ class RemoteSite:
         self.origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(start))
         self.pages, self.css = {}, ""
         self._status = {}
+        self.last_headers = {}
         queue, seen = [self.base], {self.norm(self.base)}
         while queue and len(self.pages) < max_pages:
             url = queue.pop(0)
@@ -258,6 +329,7 @@ class RemoteSite:
                     self.error = f"{url} -> HTTP {status} {body[:200] if status == 0 else ''}"
                 continue
             p = parse(body)
+            p.headers = self.last_headers
             self.pages[self.norm(url)] = p
             for href in [h for h, _ in p.links] + p.hidden_redirects:  # thank-you pages are often only a form redirect target
                 r = self.resolve(url, href)
@@ -275,9 +347,11 @@ class RemoteSite:
         req = urllib.request.Request(url, headers={"User-Agent": UA}, method=method)
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
+                self.last_headers = hdrs(r.headers)
                 body = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace") if method == "GET" else ""
                 return r.status, body, r.headers.get("Content-Type", "")
         except urllib.error.HTTPError as e:
+            self.last_headers = hdrs(e.headers)
             body = e.read(500_000).decode("utf-8", "replace") if method == "GET" else ""
             return e.code, body, e.headers.get("Content-Type", "")
         except Exception as e:
@@ -318,6 +392,36 @@ class RemoteSite:
         styled = bool(p.stylesheets or p.inline_css)
         return ("PASS" if styled and (p.has_nav or p.links) else "WARN",
                 f"HTTP 404 반환 — 스타일시트 {'O' if styled else 'X'}, 홈/내비 링크 {'O' if (p.has_nav or p.links) else 'X'} (디자인 일치는 브라우저로 확인)")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None  # surfaces 3xx as HTTPError so we can read Location
+
+
+_opener = urllib.request.build_opener(_NoRedirect)
+
+
+def hop(url):
+    """One request without following redirects -> (status, Location or None). status 0 = network/DNS error."""
+    try:
+        with _opener.open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=15) as r:
+            return r.status, None
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location")
+    except Exception:
+        return 0, None
+
+
+def chain(url, max=10):
+    """Follow redirects by hand -> ([url, hop1, ...], last status)."""
+    hops, st = [url], 0
+    for _ in range(max):
+        st, loc = hop(hops[-1])
+        if st not in (301, 302, 303, 307, 308) or not loc:
+            break
+        hops.append(urllib.parse.urljoin(hops[-1], loc))
+    return hops, st
 
 
 # ---------- checks ----------
@@ -517,6 +621,100 @@ def run_checks(site):
                 big.append(f"{os.path.basename(im['src'])} {size // 1024}KB")
     ev = ([f"WebP/AVIF 아닌 이미지 {len(legacy)}개: {short(legacy, 4)}"] if legacy else []) + ([f"loading=lazy 없는 이미지(첫 이미지 제외) {eager}개"] if eager else []) + ([f"200KB 초과: {short(big, 4)}"] if big else [])
     R.append((19, "이미지 최적화·로딩 속도", "WARN" if ev else "PASS", ("; ".join(ev) or "정적 검사 통과") + " → 실제 속도는 Lighthouse/PageSpeed Insights로 확인(LCP<2.5s 목표)"))
+
+    # 20. canonical / noindex
+    cp = {k: p for k, p in content_pages.items() if not THANKS_PATH.search(k)}  # noindex is right on thank-you/404
+    noidx = [k for k, p in cp.items() if re.search(r"noindex|\bnone\b", p.meta.get("robots", "") + " " + p.meta.get("googlebot", "") + " " + p.headers.get("x-robots-tag", ""), re.I)]
+    cans = {k: p.canonical for k, p in cp.items() if p.canonical}
+    no_can = [k for k, p in cp.items() if not p.canonical]
+    rel_can = [k for k, c in cans.items() if not re.match(r"^https?://", c)]
+    ref = site.origin.split("://")[-1] if isinstance(site, RemoteSite) else (Counter(urllib.parse.urlparse(c).netloc for c in cans.values()).most_common(1) or [("",)])[0][0]
+    other = [k for k, c in cans.items() if k not in rel_can and urllib.parse.urlparse(c).netloc.removeprefix("www.") != ref.removeprefix("www.")]
+    same = len(cans) > 1 and len({c.split("#")[0].rstrip("/") for c in cans.values()}) == 1
+    bad = (["noindex(색인 제외): " + short(noidx)] if noidx else []) + (["모든 페이지 canonical이 하나로 — 나머지 페이지가 색인에서 빠짐"] if same else [])
+    warn = ([f"canonical 없음: {short(no_can)}"] if no_can else []) + ([f"상대 경로 canonical: {short(rel_can)}"] if rel_can else []) + ([f"다른 호스트로 canonical: {short(other)}"] if other else [])
+    R.append((20, "canonical·noindex", "FAIL" if bad else ("WARN" if warn else "PASS"),
+              "; ".join(bad + warn) or f"{len(cp)}개 페이지 noindex 없음, canonical 정상 (감사·404 페이지 제외)"))
+
+    # 21. form validation / spam / consent
+    def is_search(f):
+        return f["search"] or (bool(f["text_inputs"]) and all(t == "search" or n in SEARCH_NAMES for t, n in f["text_inputs"]))
+    fl = [(k, f) for k, p in pages.items() for f in p.form_info if not is_search(f)]
+    if not fl:
+        R.append((21, "폼 검증·스팸 방지·동의", "WARN", "폼 없음(외부 폼·JS 렌더링이면 MANUAL)"))
+    else:
+        no_consent = [k for k, f in fl if not (f["consent_box"] and CONSENT.search(" ".join(f["text"])))]
+        no_req = [k for k, f in fl if not f["required"]]
+        captcha = any(p.captcha for p in pages.values() if p.form_info)
+        no_spam = [] if captcha else [k for k, f in fl if not f["honeypot"]]
+        err_ui = any(p.err_ui for p in pages.values() if p.form_info)
+        ev = ([f"동의 체크박스·문구 없음(개인정보보호법상 수집·이용 동의 필요): {short(no_consent)}"] if no_consent else []) \
+            + ([f"required 필드 없음: {short(no_req)}"] if no_req else []) \
+            + ([f"허니팟·캡차 없음: {short(no_spam)}"] if no_spam else []) \
+            + ([] if err_ui else ["오류 UI(role=alert/aria-live/aria-describedby) 정적 감지 안 됨 — 오류 메시지는 빈 값 제출로 브라우저에서 확인"])
+        R.append((21, "폼 검증·스팸 방지·동의", "FAIL" if no_consent else ("WARN" if no_req or no_spam else "PASS"),
+                  "; ".join(ev) or f"폼 {len(fl)}개 모두 required·동의·스팸 방지 있음"))
+
+    # 22. HTTPS / redirects (URL mode only)
+    if not isinstance(site, RemoteSite):
+        R.append((22, "HTTPS·리다이렉트", "MANUAL", "배포 후 URL 모드로 확인"))
+    else:
+        u = urllib.parse.urlparse(site.base)
+        bad, warn = [], []
+        hops, _ = chain(site.base)
+        final_host = urllib.parse.urlparse(hops[-1]).netloc
+        if u.scheme != "https":
+            bad.append("시작 URL이 https 아님")
+        else:
+            h, hst = chain(f"http://{u.netloc}/")
+            if hst == 0:
+                warn.append("http:// 접속 불가 — 80포트 닫힘이면 정상일 수 있음")
+            elif 300 <= hst < 400 and len(h) <= 10:
+                bad.append(f"Location 없는 리다이렉트(HTTP {hst}): {' → '.join(h)}")
+            elif 300 <= hst < 400:
+                bad.append(f"리다이렉트가 10단계 넘게 이어짐(루프 의심): {' → '.join(h[:4])} …")
+            elif not h[-1].startswith("https://"):
+                bad.append(f"http:// 접속이 https로 끝나지 않음: {' → '.join(h)}")
+            elif len(h) - 1 > 2:
+                warn.append(f"리다이렉트 {len(h) - 1}단계: {' → '.join(h)}")
+        host = u.hostname or ""
+        if re.match(r"^[\d.:]+$|^localhost$", host):
+            warn.append("IP/localhost라 www 대체 호스트 검사 생략")
+        elif host.startswith("www.") or host.count(".") == 1 or (host.count(".") == 2 and host.split(".", 1)[1] in TWO_PART_TLD):  # other subdomains: skip
+            alt = host[4:] if host.startswith("www.") else "www." + host
+            ah, st = chain(f"{u.scheme}://{u.netloc.lower().replace(host, alt, 1)}/")
+            if st == 0 and len(ah) == 1:
+                warn.append(f"{alt} 접속 불가 — www 버전 DNS 없음 — 의도한 것인지 확인")
+            elif urllib.parse.urlparse(ah[-1]).netloc != final_host:
+                warn.append(f"www/non-www 통일 안 됨: {alt} → {urllib.parse.urlparse(ah[-1]).netloc} (기준 {final_host})")
+        R.append((22, "HTTPS·리다이렉트", "FAIL" if bad else ("WARN" if warn else "PASS"), "; ".join(bad + warn) or f"http→https 정상, www 통일됨 ({final_host})"))
+
+    # 23. basic meta
+    no_lang = [k for k, p in pages.items() if not p.lang]
+    odd_lang = [k for k, p in pages.items() if p.lang and not p.lang.lower().startswith("ko")]
+    no_vp = [k for k, p in pages.items() if not p.meta.get("viewport")]
+    no_tc = [k for k, p in pages.items() if not p.meta.get("theme-color")]
+    bad = ([f"<html lang> 없음: {short(no_lang)}"] if no_lang else []) + ([f"viewport 없음(모바일 깨짐): {short(no_vp)}"] if no_vp else [])
+    warn = ([f"lang={pages[odd_lang[0]].lang} — 한국어 사이트라면 lang=ko: {short(odd_lang)}"] if odd_lang else []) + ([f"theme-color 없음: {short(no_tc)}"] if no_tc else [])
+    R.append((23, "기본 메타(lang·viewport·theme-color)", "FAIL" if bad else ("WARN" if warn else "PASS"), "; ".join(bad + warn) or f"{len(pages)}개 페이지 모두 있음"))
+
+    # 24. mixed content
+    mixed = {k: p.mixed for k, p in pages.items() if p.mixed}
+    og_http = [k for k, p in pages.items() if p.meta.get("og:image", "").lower().startswith("http://")]
+    urls = [x for v in mixed.values() for x in v] + CSS_HTTP.findall(site.css)
+    if site.css and CSS_HTTP.search(site.css):
+        mixed["(외부 CSS)"] = []
+    if mixed and isinstance(site, RemoteSite) and not site.origin.startswith("https"):
+        st, ev = "WARN", f"http:// 리소스 {len(urls)}개: {short(urls, 3)} — 시작 URL이 http라 차단 여부 판정 보류(22번 참조)"
+    elif mixed:
+        st = "FAIL"
+        ev = f"http:// 리소스 {len(urls)}개({len(mixed)}곳): {short(urls, 3)}" + (" — https 배포 시 차단됨" if isinstance(site, LocalSite) else " — 브라우저가 차단")
+    else:
+        st, ev = "PASS", "img/script/css/iframe/media에 http:// 리소스 없음"
+    if og_http:
+        ev += f"; og:image가 http://: {short(og_http)}"
+        st = "WARN" if st == "PASS" else st
+    R.append((24, "mixed content", st, ev))
     return R
 
 
