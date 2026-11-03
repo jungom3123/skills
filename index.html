@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개선점 보드</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #666; --line: #e3e3e3; --head: #f6f6f6; --accent: #1f5fd1;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --fg: #ececec; --muted: #a0a0a0; --line: #2e2e2e; --head: #1f1f1f; --accent: #7aa7ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+  header { padding: 20px 16px 12px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .hint { margin: 0; color: var(--muted); }
+  .hint b { color: var(--fg); }
+  kbd { font: 13px ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--fg); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--head); font-size: 13px; color: var(--muted); font-weight: 600; }
+  th.c, td.c { width: 96px; text-align: center; }
+  .title { font-weight: 600; }
+  .detail { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .done .title { text-decoration: line-through; color: var(--muted); }
+  .tag { font-size: 12px; color: var(--accent); margin-left: 6px; font-weight: 600; }
+  label.box { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; margin: -12px 0; }
+  input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .empty { padding: 40px 16px; color: var(--muted); }
+  @media (max-width: 560px) { th.c, td.c { width: 64px; } th, td { padding: 10px 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>개선점 보드 <span id="count" class="hint"></span></h1>
+  <p class="hint">체크한 뒤 Claude Code에 <kbd>구현 승인</kbd> 또는 <kbd>추가 설명</kbd>을 입력하세요. <b>체크한 항목만</b> 처리됩니다.</p>
+</header>
+<table>
+  <thead><tr><th>개선점</th><th class="c">구현 승인</th><th class="c">추가 설명</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p id="empty" class="empty" hidden>아직 항목이 없습니다. Claude Code에서 <kbd>/review-board:analyze</kbd>를 실행하세요.</p>
+<script>
+const rows = document.getElementById('rows');
+
+function box(item, key, label) {
+  const l = document.createElement('label');
+  l.className = 'box';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = !!item[key];
+  cb.disabled = key === 'approve' && item.status === 'done';
+  cb.setAttribute('aria-label', `${item.title} ${label}`);
+  cb.onchange = async () => {
+    let ok = false;
+    try {
+      ok = (await fetch(`/api/items/${item.id}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ [key]: cb.checked })
+      })).ok;
+    } catch {}
+    if (!ok) { cb.checked = !cb.checked; alert('저장하지 못했습니다. 서버가 켜져 있는지 확인하세요.'); }
+    load();
+  };
+  l.append(cb);
+  return l;
+}
+
+async function load() {
+  let items = [];
+  try { items = (await (await fetch('/api/items')).json()).items || []; } catch {}
+  rows.replaceChildren(...items.map(item => {
+    const tr = document.createElement('tr');
+    if (item.status === 'done') tr.className = 'done';
+    const td = document.createElement('td');
+    const t = document.createElement('div');
+    t.className = 'title';
+    t.textContent = item.title;
+    if (item.status === 'done') t.insertAdjacentHTML('beforeend', '<span class="tag">완료</span>');
+    const d = document.createElement('div');
+    d.className = 'detail';
+    d.textContent = item.detail || '';
+    td.append(t, d);
+    const a = document.createElement('td'); a.className = 'c'; a.append(box(item, 'approve', '구현 승인'));
+    const e = document.createElement('td'); e.className = 'c'; e.append(box(item, 'explain', '추가 설명'));
+    tr.append(td, a, e);
+    return tr;
+  }));
+  document.getElementById('empty').hidden = items.length > 0;
+  const n = k => items.filter(i => i[k]).length;
+  document.getElementById('count').textContent = items.length ? `· ${items.length}개 · 승인 ${n('approve')} · 설명 ${n('explain')}` : '';
+}
+
+load();
+// Claude updates items.json after work; refresh when the user comes back to this tab.
+addEventListener('focus', load);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "review-board-local",
+  "owner": { "name": "local" },
+  "plugins": [{ "name": "review-board", "source": "./" }]
+}
