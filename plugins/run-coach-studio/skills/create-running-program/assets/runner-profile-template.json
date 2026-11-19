@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "locale": "ko-KR",
+  "timezone": "Asia/Seoul",
+  "units": {"distance": "km", "weight": "kg"},
+  "age_band": null,
+  "goal": {"type": null, "distance": null, "event_date": null, "target_time": null},
+  "plan": {"start_date": null, "weeks": null},
+  "recent_training": {
+    "weekly_runs": null,
+    "weekly_distance": null,
+    "weekly_duration_min": null,
+    "longest_run": null,
+    "typical_rpe": null,
+    "interruption_days": null
+  },
+  "safety_screen": {
+    "known_relevant_condition": "unknown",
+    "medical_activity_restriction": "unknown",
+    "exercise_chest_pressure": "unknown",
+    "fainting_or_near_fainting": "unknown",
+    "unusual_severe_breathlessness": "unknown",
+    "palpitations_with_dizziness": "unknown",
+    "fever_or_systemic_illness": "unknown",
+    "recent_surgery_or_hospitalization": "unknown",
+    "current_pain_or_injury": "unknown",
+    "gait_change": "unknown",
+    "unable_to_bear_weight": "unknown",
+    "pregnancy_or_postpartum_restriction": "not_applicable"
+  },
+  "availability": {"days": [], "max_minutes_by_day": {}, "fixed_rest_days": []},
+  "environment": {"terrain": [], "equipment": [], "climate_notes": null},
+  "recovery": {"sleep_hours": null, "sleep_quality": null, "fatigue_0_10": null, "stress_0_10": null},
+  "nutrition": {"allergies": [], "dietary_restrictions": [], "preferences": []},
+  "performance_anchors": {"recent_result": null, "heart_rate_source": null},
+  "assumptions": []
+}

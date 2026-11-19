@@ -1,0 +1,4 @@
+interface:
+  display_name: "개인 맞춤 러닝 프로그램"
+  short_description: "안전한 러닝 계획과 Excel·PDF 산출물을 생성합니다"
+  default_prompt: "$create-running-program을 사용해 내 상태와 목표에 맞는 러닝 계획을 Excel과 PDF로 만들어 주세요."
