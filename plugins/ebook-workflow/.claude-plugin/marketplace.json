@@ -1,0 +1,13 @@
+{
+  "name": "ebook-workflow-dev",
+  "description": "Local development marketplace for the ebook production workflow plugin.",
+  "owner": {"name": "jungom3123"},
+  "plugins": [
+    {
+      "name": "ebook-workflow",
+      "source": "./plugins/ebook-workflow",
+      "description": "전자책 멀티에이전트 제작 워크플로 (Interview·Research Asset 스킬, 역할별 서브에이전트, 로컬 Coordinator)",
+      "version": "0.2.0"
+    }
+  ]
+}

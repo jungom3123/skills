@@ -1,0 +1,2 @@
+# Preserve the exact upstream snapshot bytes for provenance and future merges.
+tools/oxlint/anti-slop/** -text

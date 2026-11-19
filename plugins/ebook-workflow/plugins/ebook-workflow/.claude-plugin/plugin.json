@@ -1,0 +1,8 @@
+{
+  "name": "ebook-workflow",
+  "version": "0.2.0",
+  "description": "Local, versioned ebook production with Claude Code subagents, explicit quality gates and a Python coordinator.",
+  "author": {"name": "jungom3123"},
+  "repository": "https://github.com/jungom3123/ebook-workflow",
+  "keywords": ["ebook", "writing", "multi-agent", "korean"]
+}

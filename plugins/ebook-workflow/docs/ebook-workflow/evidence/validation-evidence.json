@@ -1,0 +1,45 @@
+{
+  "validation_type": "actual product execution with fictional content",
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "book_id": "BOOK-LIVE-DESK-NOTES",
+  "status": "stopped_at_first_runtime_blocker",
+  "phase": "interview",
+  "counts": {
+    "persona_sets_accepted": 1,
+    "personas": 10,
+    "interview_records_accepted": 0,
+    "qa_reports_accepted": 0,
+    "syntheses_accepted": 0,
+    "actual_workers_spawned": 1
+  },
+  "host_evidence": {
+    "isolation": "fork_turns none",
+    "concurrent_worker_limit": 1,
+    "worker_id": "/root/skill_baseline/personas",
+    "observed_terminal_status": "completed",
+    "packet_id": "PACKET-fdc20b5a7fc74597a93c42667326509b",
+    "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-fdc20b5a7fc74597a93c42667326509b.json",
+    "packet_hash": "f3c44135929b1a35154956fd7cf12efc9bd0455b5f3c5843992556257c0aedd0",
+    "attempt_id": "ATTEMPT-a0c2257a710440eca6bea96e296ec64a"
+  },
+  "phase_gate": {
+    "persona_design_to_interview": "passed via actual advance command",
+    "interview_to_synthesis": "not_run"
+  },
+  "blocker": {
+    "operation": "next",
+    "task_issued_before_print_failure": "INT-PERSONA-DESK-01-Q",
+    "dispatch_state": null,
+    "error": "'cp949' codec can't encode character '\\u2014' in position 861: illegal multibyte sequence",
+    "observed_exec_exit_code": 1,
+    "result_file_written_before_failure": "next-int-q.json",
+    "reproduction_powershell": "& 'C:\\Users\\pwns3\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\plugins\\ebook-workflow\\scripts\\ebook_workflow.py' next --project-root 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews' --output 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\next-int-q.json'"
+  },
+  "scope": {
+    "rendering": "not_attempted",
+    "product_code_modified": false,
+    "git_modified": false,
+    "notion_modified": false,
+    "later_stages": "not_attempted"
+  }
+}

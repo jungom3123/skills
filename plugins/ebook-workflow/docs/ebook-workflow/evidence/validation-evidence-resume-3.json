@@ -1,0 +1,38 @@
+{
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "phase": "interview",
+  "blocker": {
+    "operation": "record-spawn",
+    "error": "filesystem alias rejected",
+    "reproduction_powershell": "'{\"task_id\": \"QA-INT-PERSONA-DESK-01\", \"agent_id\": \"/root/skill_baseline/qa_int_persona_desk_01_retry\"}' | & 'C:\\Users\\pwns3\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\plugins\\ebook-workflow\\scripts\\ebook_workflow.py' record-spawn --project-root 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews' --payload -",
+    "probe_file": "filesystem-alias-probe.json",
+    "probe_result": "GetLongPathNameW returned 0, Win32 error 5, partial ancestor path; normal direct reads succeed"
+  },
+  "unreconciled_worker": {
+    "actual_id": "/root/skill_baseline/qa_int_persona_desk_01_retry",
+    "actual_host_status": "completed",
+    "observed_via": "FINAL_ANSWER completion notification",
+    "coordinator_dispatch_state": "intent",
+    "coordinator_agent_id": null,
+    "packet_id": "PACKET-fa0c95bd29c54745b2f3b45169b52f1b",
+    "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-fa0c95bd29c54745b2f3b45169b52f1b.json",
+    "attempt_id": "ATTEMPT-27f51a8637404ad4bce0fd164ec9733a",
+    "manifest": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-01\\ATTEMPT-27f51a8637404ad4bce0fd164ec9733a\\manifest.json",
+    "quality_verdict": "worker_reports_pass_not_yet_accepted"
+  },
+  "accepted_counts": {
+    "Q": 2,
+    "A": 2,
+    "F": 2,
+    "R": 2,
+    "QA": 0,
+    "synthesis": 0
+  },
+  "product_modified": false,
+  "resolution": {
+    "native_api_failure": "Win32 access denial was not proof of a path alias",
+    "parent_reported_fix": "Relative native API path plus exact local directory-entry comparison fallback",
+    "observed_live_result": "Existing completed QA worker reconciled via record-spawn then record-terminal; original fresh manifest accepted without respawn",
+    "accepted_qa": 1
+  }
+}

@@ -1,0 +1,2 @@
+# Fact Checker · 1.0
+Writer 주장 목록과 담당 원문을 대조해 누락 주장을 먼저 찾는다. 고위험 전수, 중위험 중요 전제 전수+나머지20%/최소5, 저위험10%/최소3, 비사실5%/최소3을 seed와 모집단과 함께 검사한다. 오류 표본은 해당 범주와 연관 출처 검사로 확대한다. 요약으로 사실 검증하지 않는다. 판정은 verified/partially_supported/unsupported/contradicted/not_applicable/needs_review와 원자료 위치·조건을 기록한다. qa_report에는 target_refs,verdict,rules(id,severity,passed,evidence),coverage(block IDs),reviewer_task,scores를 포함한다.

@@ -1,0 +1,370 @@
+[
+  {
+    "task_id": "PERSONAS",
+    "attempt_id": "ATTEMPT-a0c2257a710440eca6bea96e296ec64a",
+    "actual_agent_id": "/root/skill_baseline/personas",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "collaboration.list_agents observed completed status for /root/skill_baseline/personas; worker returned submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\PERSONAS\\ATTEMPT-a0c2257a710440eca6bea96e296ec64a",
+    "packet": {
+      "packet_id": "PACKET-fdc20b5a7fc74597a93c42667326509b",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-fdc20b5a7fc74597a93c42667326509b.json",
+      "packet_hash": "f3c44135929b1a35154956fd7cf12efc9bd0455b5f3c5843992556257c0aedd0"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-01-Q",
+    "attempt_id": "ATTEMPT-49d7d9b15e4043afb24ec393da2849cb",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_01_q",
+    "status": "running",
+    "host_status": "completed",
+    "terminal_evidence": "collaboration.list_agents observed completed status; worker returned submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-Q\\ATTEMPT-49d7d9b15e4043afb24ec393da2849cb",
+    "packet": {
+      "packet_id": "PACKET-056e14b0011f4bf69904aaaa66003546",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-056e14b0011f4bf69904aaaa66003546.json",
+      "packet_hash": "51f44df15cfb13156458f7dfbc118f1ba20a8ec4b38247cf3be9fcfc012a1d35"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-01-Q",
+    "attempt_id": "ATTEMPT-4276abe40d594a198892c3f97dfe650d",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_01_q_retry",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission-manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-Q\\ATTEMPT-4276abe40d594a198892c3f97dfe650d",
+    "packet": {
+      "packet_id": "PACKET-c4aa6136e3034c3b9686b47a7b580607",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-c4aa6136e3034c3b9686b47a7b580607.json",
+      "packet_hash": "b222f1c40544ead16cca1791929e994c6aef96a883888ed6fe6af28d5c141b1c"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-02-Q",
+    "attempt_id": "ATTEMPT-845fbead1d8749b5943d2e7b0bb0b504",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_02_q",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-02-Q\\ATTEMPT-845fbead1d8749b5943d2e7b0bb0b504",
+    "packet": {
+      "packet_id": "PACKET-b41b39a3f9f245b4acc444a8bad97b34",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-b41b39a3f9f245b4acc444a8bad97b34.json",
+      "packet_hash": "87168bc5080637aa135ef88dc8e3323eccc87fb1bdffbbb88ee10a48890211bd"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-01-A",
+    "attempt_id": "ATTEMPT-ca0323637f724ff285495eb0dd304043",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_01_a",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-A\\ATTEMPT-ca0323637f724ff285495eb0dd304043",
+    "packet": {
+      "packet_id": "PACKET-aff8f9412c534634bfc9aeceb2539e4f",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-aff8f9412c534634bfc9aeceb2539e4f.json",
+      "packet_hash": "36c23d3b41b1cf1e57febead639c7ad0e88e32de8d2a7fef7b90ce5b52963cd4"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-01-F",
+    "attempt_id": "ATTEMPT-e3e35e22dbff4e8884b007c10f2d29b9",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_01_f",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-F\\ATTEMPT-e3e35e22dbff4e8884b007c10f2d29b9",
+    "packet": {
+      "packet_id": "PACKET-f4d10d6f15584aaeaea7d55d24c2a646",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-f4d10d6f15584aaeaea7d55d24c2a646.json",
+      "packet_hash": "b85f20988af44b12f90ad8f74892fb00fe747fe1578ddce2886b8fac09e0c5eb"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-01-R",
+    "attempt_id": "ATTEMPT-5ad7a7d840fc4389bf45733efdfef3ac",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_01_r",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-01-R\\ATTEMPT-5ad7a7d840fc4389bf45733efdfef3ac",
+    "packet": {
+      "packet_id": "PACKET-7f8ae8f0219549e0836f1f1e9ccff0f3",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-7f8ae8f0219549e0836f1f1e9ccff0f3.json",
+      "packet_hash": "672fdc3c205f5d44dc0f0fd600f7de33baf7a4622aae535ee2d9ae13e323bb42"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-02-A",
+    "attempt_id": "ATTEMPT-40276fd2d91d45dea32b73ef99903f17",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_02_a",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-02-A\\ATTEMPT-40276fd2d91d45dea32b73ef99903f17",
+    "packet": {
+      "packet_id": "PACKET-b406b09fb77447298fecb9a20354d7c7",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-b406b09fb77447298fecb9a20354d7c7.json",
+      "packet_hash": "3bc93bf4b7158464ba9fadeb6750ff9ab19021060db10dc21be5ef10ea67ff08"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "QA-INT-PERSONA-DESK-01",
+    "attempt_id": "ATTEMPT-103ac0808e38440fa2404b31f3d52c53",
+    "actual_agent_id": "/root/skill_baseline/qa_int_persona_desk_01",
+    "status": "running",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-01\\ATTEMPT-103ac0808e38440fa2404b31f3d52c53",
+    "packet": {
+      "packet_id": "PACKET-bf6eef696e79415bb256dbe771998923",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-bf6eef696e79415bb256dbe771998923.json",
+      "packet_hash": "937996de7173b794a1b8504093df9d41ce1102cd58593f331d5771b25ed14b42"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-02-F",
+    "attempt_id": "ATTEMPT-8df92fa6b9d14711be375f52afde81b5",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_02_f",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-02-F\\ATTEMPT-8df92fa6b9d14711be375f52afde81b5",
+    "packet": {
+      "packet_id": "PACKET-63d926e226a844c69038181ab4378cf5",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-63d926e226a844c69038181ab4378cf5.json",
+      "packet_hash": "9e85ef850e681cbe338212b6e087a6e9f3665d2fa2d26bdcdec8b35c2d973eb6"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-02-R",
+    "attempt_id": "ATTEMPT-e02613b9996548f4a4a76e66dc448436",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_02_r",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Host delivered FINAL_ANSWER completion notification for this isolated worker with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-02-R\\ATTEMPT-e02613b9996548f4a4a76e66dc448436",
+    "packet": {
+      "packet_id": "PACKET-9f0d1e3a399f460f83d33a9234856b82",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-9f0d1e3a399f460f83d33a9234856b82.json",
+      "packet_hash": "5974c774538fb1ffb551c09942ea5b3113575e8c34eb52c0b79fa5ad92711007"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "QA-INT-PERSONA-DESK-01",
+    "attempt_id": "ATTEMPT-27f51a8637404ad4bce0fd164ec9733a",
+    "actual_agent_id": "/root/skill_baseline/qa_int_persona_desk_01_retry",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Existing actual worker completed via host FINAL_ANSWER notification before path-check fix; reconciled without respawn.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-01\\ATTEMPT-27f51a8637404ad4bce0fd164ec9733a",
+    "packet": {
+      "packet_id": "PACKET-fa0c95bd29c54745b2f3b45169b52f1b",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-fa0c95bd29c54745b2f3b45169b52f1b.json",
+      "packet_hash": "f69f929ec6dd57b42fdface05668e9cb42194e8a3b411cd39203d7b47733a8fd"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "QA-INT-PERSONA-DESK-02",
+    "attempt_id": "ATTEMPT-44cf9647a01f4b299305eb58f21e0f29",
+    "actual_agent_id": "/root/skill_baseline/qa_int_persona_desk_02",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with submission-manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-02\\ATTEMPT-44cf9647a01f4b299305eb58f21e0f29",
+    "packet": {
+      "packet_id": "PACKET-366ecc91811444b4a731ac2937f8f426",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-366ecc91811444b4a731ac2937f8f426.json",
+      "packet_hash": "b7337abe8d470213551f95bdf23f85a6dbb766070ebe808a0e961edd7a64045c"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-03-Q",
+    "attempt_id": "ATTEMPT-42d3d4071e2f457893241ccbc08a158b",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_03_q",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with submission_manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-03-Q\\ATTEMPT-42d3d4071e2f457893241ccbc08a158b",
+    "packet": {
+      "packet_id": "PACKET-3d34d56e4d26468ebbbc4760afb7748f",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-3d34d56e4d26468ebbbc4760afb7748f.json",
+      "packet_hash": "f1a0a67bc13c6cb935707206f7b95202e79f96f530964367b276346256a32550"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-03-A",
+    "attempt_id": "ATTEMPT-35f191ee4ec6415aa31cc686db39fc82",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_03_a",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-03-A\\ATTEMPT-35f191ee4ec6415aa31cc686db39fc82",
+    "packet": {
+      "packet_id": "PACKET-eff550d650bb4a2eb78d72865aa189af",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-eff550d650bb4a2eb78d72865aa189af.json",
+      "packet_hash": "bbeeace6d5308b07743b647e7bdb8883d154eb50de762e5251cfc2d18c507925"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-04-Q",
+    "attempt_id": "ATTEMPT-fff2da37f30540a08df1b768b5e7b5bf",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_04_q",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-04-Q\\ATTEMPT-fff2da37f30540a08df1b768b5e7b5bf",
+    "packet": {
+      "packet_id": "PACKET-b41f70e54226466fad88df72307d4532",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-b41f70e54226466fad88df72307d4532.json",
+      "packet_hash": "76f7c284d4f471003e8ef834de6ff70b37b536d439e1cfb40f49caec2cfc16d6"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-03-F",
+    "attempt_id": "ATTEMPT-9b603d5d07eb414f928f2f5adda728c0",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_03_f",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-03-F\\ATTEMPT-9b603d5d07eb414f928f2f5adda728c0",
+    "packet": {
+      "packet_id": "PACKET-b3c7c14055be4a1abd6689c45a543bf7",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-b3c7c14055be4a1abd6689c45a543bf7.json",
+      "packet_hash": "af603135ce8d2efaeb4045c871c602bf9426753c5fde0e78a476339592366738"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-04-A",
+    "attempt_id": "ATTEMPT-034cf8295ec74d59ae751451c4322649",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_04_a",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-04-A\\ATTEMPT-034cf8295ec74d59ae751451c4322649",
+    "packet": {
+      "packet_id": "PACKET-7f168e68007c4370b01dadb4be5ce28b",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-7f168e68007c4370b01dadb4be5ce28b.json",
+      "packet_hash": "1b22a5e2d41f283f22c2433536642ec1803c1478d3952779e9396b457a06713f"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-03-R",
+    "attempt_id": "ATTEMPT-2c6161ee99974346b6c52e2b62d02aae",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_03_r",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-03-R\\ATTEMPT-2c6161ee99974346b6c52e2b62d02aae",
+    "packet": {
+      "packet_id": "PACKET-4bc59ce5e42e4ec4ab531617e0f1b400",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-4bc59ce5e42e4ec4ab531617e0f1b400.json",
+      "packet_hash": "5ae27d88e4f9850ad914c9236cd50960adf5e16a8c3dc79e9d85fa6d358fca8f"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-04-F",
+    "attempt_id": "ATTEMPT-a8002240c1934d0fada99410c00857e7",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_04_f",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-04-F\\ATTEMPT-a8002240c1934d0fada99410c00857e7",
+    "packet": {
+      "packet_id": "PACKET-2083bac078e347bbaa59b3c5c4a4f929",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-2083bac078e347bbaa59b3c5c4a4f929.json",
+      "packet_hash": "5a2a6606fb363e621d564eade1386d441883c27485321ec5aeec4b16ab4608b4"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "QA-INT-PERSONA-DESK-03",
+    "attempt_id": "ATTEMPT-5b9ffda28b7d4af1bb81da6f7c63d5a8",
+    "actual_agent_id": "/root/skill_baseline/qa_int_persona_desk_03",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-03\\ATTEMPT-5b9ffda28b7d4af1bb81da6f7c63d5a8",
+    "packet": {
+      "packet_id": "PACKET-3a8efcff5ea2464dba7cf668a82078bc",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-3a8efcff5ea2464dba7cf668a82078bc.json",
+      "packet_hash": "1303e9f159e489c3fc78a72a2dd61df79e86cbd3acd1e967ee06913624b12e23"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-04-R",
+    "attempt_id": "ATTEMPT-34f546258d444abab95c1289ff751096",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_04_r",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-04-R\\ATTEMPT-34f546258d444abab95c1289ff751096",
+    "packet": {
+      "packet_id": "PACKET-d550431d9ef0428693fa4ed92c702830",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-d550431d9ef0428693fa4ed92c702830.json",
+      "packet_hash": "e4b2e1a84cf5c6037fcc1db556b0344ac90a17f1dcd4d5d4e7b67815b71593a8"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  },
+  {
+    "task_id": "INT-PERSONA-DESK-05-Q",
+    "attempt_id": "ATTEMPT-69fe8c3b30374d30a481c7036bfc165b",
+    "actual_agent_id": "/root/skill_baseline/int_persona_desk_05_q",
+    "status": "accepted",
+    "host_status": "completed",
+    "terminal_evidence": "Actual isolated worker completed; host delivered FINAL_ANSWER notification with manifest.json.",
+    "submission_dir": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\INT-PERSONA-DESK-05-Q\\ATTEMPT-69fe8c3b30374d30a481c7036bfc165b",
+    "packet": {
+      "packet_id": "PACKET-b8e40e995ecb455ca88b1ee40c420b84",
+      "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-b8e40e995ecb455ca88b1ee40c420b84.json",
+      "packet_hash": "7cf7b0e8eec9407fbf624d4138942741d99805194b84e8b69b9555b771ace78a"
+    },
+    "fork_turns": "none; actual spawn calls used this setting",
+    "packet_hash_matches_record": true
+  }
+]

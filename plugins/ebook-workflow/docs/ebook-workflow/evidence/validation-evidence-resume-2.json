@@ -1,0 +1,62 @@
+{
+  "run_id": "RUN-d39595d3dc394342b04c364abbf8f5ce",
+  "phase": "interview",
+  "status": "stopped_at_product_contract_defect",
+  "blocker": {
+    "operation": "submit",
+    "error": "QA target outside task inputs",
+    "observed_exec_exit_code": 1,
+    "task_id": "QA-INT-PERSONA-DESK-01",
+    "agent_id": "/root/skill_baseline/qa_int_persona_desk_01",
+    "packet_path": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\context\\PACKET-bf6eef696e79415bb256dbe771998923.json",
+    "manifest": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-01\\ATTEMPT-103ac0808e38440fa2404b31f3d52c53\\manifest.json",
+    "report": "C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-01\\ATTEMPT-103ac0808e38440fa2404b31f3d52c53\\qa_report.json",
+    "target_refs_actual": [
+      "ART-3f6341b3f2f0469ca63128857827fdf4@1"
+    ],
+    "target_refs_authorized": [
+      {
+        "artifact_id": "ART-3f6341b3f2f0469ca63128857827fdf4",
+        "content_hash": "6de35afaa613d17e0451d98866bd524bbcc67d62bfd745c734fb2a5ffb7a2114",
+        "version": 1
+      }
+    ],
+    "output_schemas": {
+      "qa_report": {
+        "required_fields": [
+          "schema_version",
+          "target_refs",
+          "verdict",
+          "rules",
+          "coverage",
+          "reviewer_task"
+        ],
+        "schema_version": "1.0"
+      }
+    },
+    "rules_actual_type": "dict",
+    "scores_actual_type": {
+      "persona_consistency": "dict",
+      "simulation_labels": "dict",
+      "domain_coverage": "dict",
+      "independence": "dict",
+      "summary_fidelity": "dict",
+      "unverified_preserved": "dict",
+      "practical_sequence_and_recovery": "dict"
+    },
+    "reproduction_powershell": "& 'C:\\Users\\pwns3\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\plugins\\ebook-workflow\\scripts\\ebook_workflow.py' submit --project-root 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews' --payload 'C:\\Users\\pwns3\\Desktop\\vibe coding\\write-workflow\\tmp\\live-ten-interviews\\books\\BOOK-LIVE-DESK-NOTES\\submissions\\RUN-d39595d3dc394342b04c364abbf8f5ce\\QA-INT-PERSONA-DESK-01\\ATTEMPT-103ac0808e38440fa2404b31f3d52c53\\manifest.json'"
+  },
+  "counts": {
+    "accepted_stages": {
+      "Q": 2,
+      "A": 2,
+      "F": 2,
+      "R": 2
+    },
+    "accepted_qa": 0,
+    "accepted_synthesis": 0
+  },
+  "active_workers": [],
+  "product_modified": false,
+  "reconciled_after_blocker": "PERSONA-02-R host completion recorded and submission accepted; no new dispatches"
+}

@@ -1,0 +1,321 @@
+{
+  "generated_at": "2026-10-14T16:07:52.409442+00:00",
+  "kind": "automated_program_tests",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "fast": true,
+  "tests_run": 64,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 64,
+  "tests": [
+    {
+      "test": "tests.integration.test_cli.CLITests.test_start_status_pause_resume_from_new_processes",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_cli.CLITests.test_unicode_output_is_utf8_even_under_legacy_console_encoding",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_crash.CrashTests.test_cross_process_lock",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_crash.CrashTests.test_process_exit_after_commit_before_index_replays",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_crash.CrashTests.test_process_exit_before_journal_commit_keeps_old_state",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_capacity_and_terminal_confirmation",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_eight_total_slots_with_only_four_writers",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_existing_policy_snapshot_can_remain_stricter",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_larger_host_does_not_expand_eight_slot_policy",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_missing_host_capacity_is_not_assumed",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_saturated_writer_quota_does_not_block_ready_editor",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_unbound_intent_reserves_writer_slot_and_retries_are_idempotent",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_dispatch.DispatchTests.test_unknown_agent_and_missing_role_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_flow.FlowTests.test_initial_work_is_persona_design_and_phase_cannot_skip",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_flow.FlowTests.test_quality_retries_get_new_attempt_then_block",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_flow.FlowTests.test_writer_can_request_missing_context_without_fabricating_draft",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_parallel_submissions.ParallelSubmissionTests.test_four_processes_submit_separate_files_single_registrar_accepts",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_duplicate_submission_is_idempotent_and_recovery_ignores_index",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_fact_checker_cannot_be_assigned_manuscript_writes",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_hash_mismatch_not_registered",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_legacy_run_recovers_pinned_policy_without_restarting",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_old_attempt_and_cancelled_task_are_not_accepted",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_second_active_run_and_lock_are_blocked",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_tamper_is_detected_before_next_commit",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_uncommitted_artifact_is_orphan_not_accepted",
+      "status": "passed"
+    },
+    {
+      "test": "tests.integration.test_storage.StorageTests.test_unsafe_paths_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_claim_cache.ClaimCacheTests.test_only_same_claim_conditions_time_and_source_can_reuse",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_contracts.ContractTests.test_explicit_fiction_and_no_inherited_content",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_contracts.ContractTests.test_four_inputs_normalize_and_isolate_books",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_contracts.ContractTests.test_invalid_length_and_empty_input_are_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_contracts.ContractTests.test_partial_example_is_not_a_submission",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_document_elements.DocumentElementTests.test_links_footnotes_table_text_and_toc_survive_docx",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_document_elements.DocumentElementTests.test_ragged_table_rejected_instead_of_losing_cells",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_integration.IntegrationTests.test_missing_reordered_and_modified_blocks_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_materials.MaterialTests.test_invented_author_experience_not_accepted",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_materials.MaterialTests.test_source_copy_isolated_and_tamper_detected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_operations.OperationTests.test_search_budget_rejects_overrun_before_reservation",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_operations.OperationTests.test_unspawned_intent_requires_host_absence_evidence",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_packaging.PackagingTests.test_package_contains_two_skills_and_no_runtime_data",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_coverage_requires_all_blocks_on_exact_version",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_high_average_does_not_override_blocker",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_incomplete_interview_not_counted",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_interview_cannot_cite_nonexistent_answer",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_sampling_small_populations_and_reproducible_seed",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_search_summary_cannot_verify_claim",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_quality.QualityTests.test_simulated_effect_cannot_be_promoted_to_verified_fact",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_release.ReleaseTests.test_arbitrary_bytes_are_not_documents_even_with_matching_hashes",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_release.ReleaseTests.test_auto_approval_and_wrong_hash_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_release.ReleaseTests.test_every_page_must_have_visual_review",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_release.ReleaseTests.test_missing_renderer_fails_instead_of_fake_pdf",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_editor_can_receive_unapproved_handoff_for_review",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_equivalence_reuse_tracks_subsequent_source_revision",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_handoff_requires_fact_and_editor_qa_on_same_source",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_live_submission_without_host_evidence_is_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_retry_refreshes_new_version_and_invalidates_old_outputs",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_updated_input_replans_existing_review_task",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_windows_short_alias_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_review_regressions.ReviewRegressionTests.test_writer_revision_invalidates_review_and_preserves_artifact_identity",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_routing.RoutingTests.test_actual_dependency_waits_and_branching_is_parallel",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_routing.RoutingTests.test_budget_does_not_silently_truncate_and_source_anchor_must_exist",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_routing.RoutingTests.test_budget_reserves_qa_and_inflight_work",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_routing.RoutingTests.test_retry_limits_same_cause_alternating_and_permanent",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_routing.RoutingTests.test_selective_fields_do_not_nest_previous_summaries",
+      "status": "passed"
+    },
+    {
+      "test": "tests.unit.test_routing.RoutingTests.test_transitive_impact_includes_consumed_weak_link",
+      "status": "passed"
+    }
+  ],
+  "excluded": [
+    "tests.integration.test_simulated_flow.SimulatedFlowTests.test_explicit_pipeline_reaches_publication_but_never_human_completion"
+  ],
+  "source_sha256_at_start": {
+    "plugins/ebook-workflow/plugin.json": "e1d2d01cf3d4f4ab270bfd429e4d2f450f8340ac88b52e55249282539e337c2e",
+    "plugins/ebook-workflow/README.md": "e6160cd4504d5308f67dc608f95e1b07b234b489c15f2a884c85857003dac80d",
+    "plugins/ebook-workflow/WORKFLOW.md": "2f6233a39d9886a68fe66420432e203a7ba5d92304f89c0211ffe4844a2033fb",
+    "plugins/ebook-workflow/.codex-plugin/plugin.json": "5b1296274cb0f93db396b62a78643bbb816380c77409abf8099acacb48c2b2d6",
+    "plugins/ebook-workflow/scripts/ebook_workflow.py": "e63f4003f2133ea83394e3429fe6631ba7e640c944f08743ff9abb9c626bf5a8",
+    "plugins/ebook-workflow/scripts/render_with_word.ps1": "19441dc844647330437d24476c1e97f026f6d9b96563571433ac9bf7dad141eb",
+    "plugins/ebook-workflow/workflow/__init__.py": "57f2a0e2fff388ec2634adfac129467f60bee20e6570e3e488c5b71eb9c551d8",
+    "plugins/ebook-workflow/skills/interview/SKILL.md": "497cb904ae0c56865a68f8d4ed0f5e01ef390d3034ede506d677eda7791c9bb3",
+    "plugins/ebook-workflow/skills/research-asset/SKILL.md": "a8fee57e6eb36ff818fb004f5b238423d2fa2c9b768d1e4eb14a702b0db25335",
+    "plugins/ebook-workflow/workflow/policies/baseline.json": "33c2d8e08c334f0be31de8113ca91bb5a6832d9368fdcb9dbada6aa2f6e5656b",
+    "plugins/ebook-workflow/workflow/roles/architect.md": "9269b16a2415e242f4846a7d0aef4c25f14af125136652991215f7c4ea6bbe09",
+    "plugins/ebook-workflow/workflow/roles/common.md": "3289de8af60aa043f9f8c0387a731fb7190359b7455b5bcd662e603f09c1038b",
+    "plugins/ebook-workflow/workflow/roles/editor.md": "1e1a3ff12d03b9274ddb42db3e2a63c957fdea04d58968e0e545c68ac81d23fd",
+    "plugins/ebook-workflow/workflow/roles/fact-checker.md": "73b2865db50483e6ced6264ed2a2a8a5d419f7b1b57c0077f4cb142de40937df",
+    "plugins/ebook-workflow/workflow/roles/integrator.md": "f8ab32d2358c9df10a2106893832a76bbd6e6a9eb025b773a44bfeefe158012a",
+    "plugins/ebook-workflow/workflow/roles/interview.md": "861102e223669473f8a2762f666a717ea1789148e1b680476adbcaaad6a86677",
+    "plugins/ebook-workflow/workflow/roles/orchestrator.md": "5666847fea81725503d92ea3a23a5294d7a33a2451937d0c898fd0d4a40aade7",
+    "plugins/ebook-workflow/workflow/roles/publisher.md": "2f8df6cb354df8f02327fb3872a0637301e77d8df0fa169d2eb3a0fe42d3f67a",
+    "plugins/ebook-workflow/workflow/roles/research.md": "e45bbe3087f8377ce6c2e944a6c1f4a29b48598f90b55964ee2b951a72addd7c",
+    "plugins/ebook-workflow/workflow/roles/writer.md": "e0dcaf158ecf895e2998e81f8204dffcc717ddb2ec47361cc1b1f90deb5a3fff",
+    "plugins/ebook-workflow/workflow/runtime/brief.py": "b3fc19972987e664fd9f4c31566fa2fd907ef5d0bed0f548ebc1cfd3e2b81537",
+    "plugins/ebook-workflow/workflow/runtime/budget.py": "d50cd45177fb21763b079699415ebfcb1414d90085a8380b9af17e3e76340af4",
+    "plugins/ebook-workflow/workflow/runtime/claim_cache.py": "e6a401afa1840c14b2bcfa659eb32bd24e98b192172b35eb6b61862c4e9e528b",
+    "plugins/ebook-workflow/workflow/runtime/context.py": "d95f303ab99b8a8f7df4c912254e3b7885c0cc7f512fee7fc3dcf04a1b949ee5",
+    "plugins/ebook-workflow/workflow/runtime/contracts.py": "24a868af828efdbc4f0590b122d27866f48b57d25600c5df90d560caa84c38c0",
+    "plugins/ebook-workflow/workflow/runtime/coordinator.py": "98d225035ad39f950f20c1576d0193cd90fcc5d97f71a7fa72d95b57996ba76c",
+    "plugins/ebook-workflow/workflow/runtime/dispatch.py": "bbb947b8f68c408d2a8943aff130477f0ee1d5ef732d67c520b9af7dc25b270b",
+    "plugins/ebook-workflow/workflow/runtime/docx_builder.py": "6100188a22faf444d57ed90b9110cba4b7e90ad1d1d098484ed54ee4983c80dc",
+    "plugins/ebook-workflow/workflow/runtime/flow.py": "9b53a1f613a790a4c9a87792ad4d5cb11dd2e9e1ad18794281b0a693b8402fdf",
+    "plugins/ebook-workflow/workflow/runtime/impact.py": "17bc6437ee3c123223709528bd456ebb4f3b995b66b07a07eb79c0e91673e397",
+    "plugins/ebook-workflow/workflow/runtime/integration.py": "774ad17a6bfa5bf6f73865b3c124090b93c9a0d9f7402411c55f891266d923db",
+    "plugins/ebook-workflow/workflow/runtime/interview.py": "614567c6cf4f988837d134988ec045b7360d4001234f7ce2d932f7c66f08d2f5",
+    "plugins/ebook-workflow/workflow/runtime/materials.py": "f8585242ab5c52e94b3fd1f388db60f3fc39ffe9dcc71e9d6b107a85a754a103",
+    "plugins/ebook-workflow/workflow/runtime/policy.py": "8c52d98c05f9626a9caeda99be0fb1a82408abaa37495e3f359b9ca72cb664eb",
+    "plugins/ebook-workflow/workflow/runtime/publishing.py": "7b7d65c013b5056ccf64dc1e65ac8ff1a7f75a55c1ee24d5ef34f25a89837822",
+    "plugins/ebook-workflow/workflow/runtime/quality.py": "df260717e8ecf5865e8aa9d42c90f65243572f4ff8ed7d6788ac2909f72ff87b",
+    "plugins/ebook-workflow/workflow/runtime/release.py": "b1e3b078871eb428a969c63a20fd874862187f07333237a63c6984641716609b",
+    "plugins/ebook-workflow/workflow/runtime/research.py": "f3ae0a5dc4ccd76fac9f3e9cab496708d2fb0ee22def1a6030775ade5924ebe7",
+    "plugins/ebook-workflow/workflow/runtime/retry.py": "1d27c011dda3fcb28b8de4562754065c2f396693b0f8a4f87a0c514a1284b3a4",
+    "plugins/ebook-workflow/workflow/runtime/scheduler.py": "7ef758346103789c63c465b075798ba9d79fa37f98bf1d6c5815c07a00e76d77",
+    "plugins/ebook-workflow/workflow/runtime/storage.py": "0610fe2c4dd6571a1c338149b5d0d0d75b8977005a7c3f52ef4c102b20952481",
+    "plugins/ebook-workflow/workflow/runtime/validation.py": "b470ba1208f85b1242c3b8746bc935a8c591b4d22f973874b8edaeedcf4f8266",
+    "plugins/ebook-workflow/workflow/runtime/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "limitations": [
+    "Fake-host flow tests are simulated, not actual subagents.",
+    "DOCX XML checks are not rendered-page visual QA."
+  ]
+}
