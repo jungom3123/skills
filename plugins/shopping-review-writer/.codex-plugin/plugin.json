@@ -1,0 +1,25 @@
+{
+  "name": "shopping-review-writer",
+  "version": "0.2.1",
+  "description": "상품 URL과 실제 사용 경험을 엮어 정보가 충분한 쇼핑몰 맞춤 한국어 구매 후기를 작성합니다.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "쇼핑 리뷰 작성기",
+    "shortDescription": "실제 경험으로 쇼핑몰 맞춤 구매 후기를 작성합니다.",
+    "longDescription": "상품 설명 URL, 실제 사용 경험, 구매 쇼핑몰을 받아 다섯 가지 평점과 내용이 충분한 붙여넣기용 후기를 작성합니다. 일반 브라우저와 공개된 공식 대체 자료를 순서대로 확인하고, 플랫폼 규정과 독자 맥락에 맞추되 입력에 없는 경험이나 효능은 만들지 않습니다.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "Web",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "상품 URL과 실제 사용 경험으로 구매 후기를 써줘.",
+      "쿠팡에 올릴 리뷰를 내 경험만 바탕으로 작성해줘.",
+      "무신사에 맞는 사이즈·착용감 중심 후기를 써줘."
+    ]
+  }
+}

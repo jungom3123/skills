@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anti-AI-Slop Writing"
+  short_description: "사람이 직접 쓴 듯한 문장 규칙과 금지 표현 적용"
+  default_prompt: "Use $anti-ai-slop-writing to rewrite this text in a specific, natural voice."
