@@ -1,0 +1,7 @@
+interface:
+  display_name: "언어 공부 단어장"
+  short_description: "문장 속 표현을 골라 배우고 Notion에 기록합니다"
+  default_prompt: "Use $study-language-vocabulary to let me choose vocabulary from this sentence and save it to Notion."
+
+policy:
+  allow_implicit_invocation: true
