@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tech Discovery Radar"
+  short_description: "코드 근거로 몰랐던 기술과 개선 기회를 발굴하고 우선순위를 정리합니다"
+  default_prompt: "Use $tech-discovery-radar to inspect this project and write a prioritized Korean technology discovery report without implementing changes."
