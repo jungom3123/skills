@@ -1,0 +1,95 @@
+{
+  "name": "jungom3123-skills",
+  "owner": { "name": "jungom3123" },
+  "metadata": {
+    "description": "jungom3123의 Claude Code 스킬과 플러그인 모음",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "metaprompt",
+      "description": "Anthropic 메타프롬프트로 프롬프트 템플릿을 쓰고 테스트까지 진행",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/metaprompt"]
+    },
+    {
+      "name": "prompt-refit",
+      "description": "CLAUDE.md·서브에이전트·스킬을 최신 Claude 프롬프팅 문서에 맞춰 점검하고 수정",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/prompt-refit"]
+    },
+    {
+      "name": "web-check-skills",
+      "description": "웹사이트 출시 전 점검(launch-check)과 디자인 점검(design-check)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/web-check-skills/design-check", "./plugins/web-check-skills/launch-check"]
+    },
+    {
+      "name": "kor-gov-brief-skill",
+      "description": "정부 R&D 설명회 발표자료 분석 기반 16:9 발표자료 디자인 규칙",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/kor-gov-brief-skill/skills/rnd-reference-deck-style"]
+    },
+    {
+      "name": "tech-discovery-radar",
+      "description": "근거 기반 기술 탐색과 한국어 로드맵 작성 (원래 Codex용)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/tech-discovery-radar/skills/tech-discovery-radar"]
+    },
+    {
+      "name": "open-workflow",
+      "description": "요구사항 대화, 구현, 독립 리뷰, QA로 프로젝트를 관리하는 워크플로 (원래 Codex용)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/open-workflow"]
+    },
+    {
+      "name": "work-manual-builder",
+      "description": "인터뷰로 직원의 암묵지를 재현 가능한 업무 매뉴얼(SOP)로 정리 (원래 Codex용)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/work-manual-builder"]
+    },
+    {
+      "name": "review-board",
+      "description": "코드를 6개 관점에서 분석해 개선점 보드를 열고 체크한 항목을 처리",
+      "source": "./plugins/review-board"
+    },
+    {
+      "name": "ebook-study",
+      "description": "처음 배우는 사람을 위한 설명형 공부책(.docx) 제작",
+      "source": "./plugins/ebook-study/plugins/ebook-study"
+    },
+    {
+      "name": "ebook-workflow",
+      "description": "서브에이전트와 품질 게이트로 진행하는 로컬 전자책 제작 워크플로",
+      "source": "./plugins/ebook-workflow/plugins/ebook-workflow"
+    },
+    {
+      "name": "language-vocabulary",
+      "description": "외국어 문장에서 단어를 골라 설명하고 Notion 단어장에 저장 (원래 Codex용)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/language-vocabulary/skills/study-language-vocabulary"]
+    },
+    {
+      "name": "run-coach-studio",
+      "description": "현재 상태와 목표에 맞춘 개인 러닝 훈련 계획 작성 (원래 Codex용)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/run-coach-studio/skills/create-running-program"]
+    },
+    {
+      "name": "shopping-review-writer",
+      "description": "상품 페이지와 실제 사용 경험으로 쇼핑몰별 한국어 구매 후기 작성 (원래 Codex용)",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/shopping-review-writer/skills/write-shopping-review", "./plugins/shopping-review-writer/skills/anti-ai-slop-writing"]
+    }
+  ]
+}
