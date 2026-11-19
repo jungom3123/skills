@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-fictional-docs_only",
+  "spec_revision": 1,
+  "qa_mode": "cli",
+  "request": {
+    "purpose": "FICTIONAL fixture demonstrating v2 docs_only",
+    "audience": "Contract readers",
+    "scope": [
+      "Greeting documentation"
+    ],
+    "out_of_scope": [],
+    "constraints": [
+      "FICTIONAL records; no actual consent, review or QA execution"
+    ],
+    "questions": [
+      {
+        "id": "Q-001",
+        "question": "완료 기준은 무엇인가요?",
+        "answer": "FICTIONAL example answer",
+        "blocking": true
+      }
+    ],
+    "approval": {
+      "approved": true,
+      "actor": "user",
+      "spec_revision": 1,
+      "reference": "FICTIONAL user consent for contract illustration only",
+      "implementation_revision": 1,
+      "docs_revision": 1
+    }
+  },
+  "actors": [
+    {
+      "actor_id": "master-1",
+      "role": "master"
+    },
+    {
+      "actor_id": "planner-1",
+      "role": "planner"
+    },
+    {
+      "actor_id": "wiki_writer-1",
+      "role": "wiki_writer"
+    },
+    {
+      "actor_id": "seed-1",
+      "role": "seed"
+    },
+    {
+      "actor_id": "user-1",
+      "role": "user"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "FICTIONAL greeting example",
+      "criteria": [
+        {
+          "id": "AC-001",
+          "description": "Documentation explains greeting and empty input"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TODO-001",
+      "title": "FICTIONAL document correction",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "criteria_ids": [
+        "AC-001"
+      ],
+      "depends_on": [],
+      "owner": "wiki_writer-1",
+      "allowed_paths": [
+        "docs/"
+      ],
+      "status": "done",
+      "evidence_ids": [
+        "EV-doc",
+        "EV-doc-verification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-doc",
+      "kind": "document",
+      "collected_by": "wiki_writer-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "path": "greeting.md",
+      "sha256": "1fb167a9dbeddb9f7d756a2b783fa05cfd1864b1a5daffa0bf0fa8702d2218e6"
+    },
+    {
+      "id": "EV-doc-verification",
+      "kind": "document",
+      "collected_by": "wiki_writer-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "execution": {
+        "action": "FICTIONAL read rendered document and check both input cases",
+        "expected": "Both behaviors described accurately",
+        "actual": "FICTIONAL: both cases described accurately",
+        "outcome": "passed"
+      }
+    }
+  ],
+  "reviews": [],
+  "qa_scenarios": [],
+  "documentation": {
+    "author": "wiki_writer-1",
+    "evidence_ids": [
+      "EV-doc"
+    ],
+    "verification": {
+      "spec_revision": 1,
+      "docs_revision": 1,
+      "evidence_ids": [
+        "EV-doc-verification"
+      ]
+    }
+  },
+  "retry_policy": {
+    "max_same_failure": 2,
+    "max_task_failures": 3
+  },
+  "attempts": [],
+  "escalations": [],
+  "seed": {
+    "status": "no_change",
+    "summary": "FICTIONAL example; no new rule adopted",
+    "proposal_paths": [],
+    "applied_rules": []
+  },
+  "acceptance": {
+    "approved": true,
+    "actor": "user",
+    "spec_revision": 1,
+    "reference": "FICTIONAL user consent for contract illustration only",
+    "implementation_revision": 1,
+    "docs_revision": 1
+  },
+  "change_type": "docs_only",
+  "implementation_revision": 1,
+  "docs_revision": 1,
+  "finding_closures": []
+}

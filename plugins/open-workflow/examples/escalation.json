@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "message_id": "MSG-0002",
+  "run_id": "RUN-fictional-demo",
+  "type": "escalation",
+  "sender": {
+    "actor_id": "worker-1",
+    "role": "worker"
+  },
+  "recipient": {
+    "actor_id": "master-1",
+    "role": "master"
+  },
+  "timestamp": "2026-09-21T09:30:00+09:00",
+  "correlation_id": "TODO-001",
+  "causation_id": "MSG-0001",
+  "spec_revision": 1,
+  "artifact_revision": 1,
+  "payload": {
+    "task_id": "TODO-001",
+    "summary": "가상 예시: 테스트 계정 접근 권한 부족으로 중단",
+    "artifact_refs": [
+      "evidence/permission.log"
+    ],
+    "details": {
+      "reason": "permission_denied",
+      "attempts": 1,
+      "failure_signature": "qa-account-403",
+      "impact": "QA 실행 불가",
+      "required_permission": "테스트 계정 접근",
+      "options": [
+        "승인된 다른 테스트 계정",
+        "사용자에게 권한 요청",
+        "보류"
+      ],
+      "recommendation": "ask_user",
+      "resume_gate": "qa"
+    }
+  }
+}

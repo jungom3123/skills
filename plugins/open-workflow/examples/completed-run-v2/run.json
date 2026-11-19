@@ -1,0 +1,300 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-fictional-behavior",
+  "spec_revision": 1,
+  "qa_mode": "cli",
+  "request": {
+    "purpose": "FICTIONAL fixture demonstrating v2 behavior",
+    "audience": "Contract readers",
+    "scope": [
+      "Greeting behavior"
+    ],
+    "out_of_scope": [],
+    "constraints": [
+      "FICTIONAL records; no actual consent, review or QA execution"
+    ],
+    "questions": [
+      {
+        "id": "Q-001",
+        "question": "완료 기준은 무엇인가요?",
+        "answer": "FICTIONAL example answer",
+        "blocking": true
+      }
+    ],
+    "approval": {
+      "approved": true,
+      "actor": "user",
+      "spec_revision": 1,
+      "reference": "FICTIONAL user consent for contract illustration only",
+      "implementation_revision": 1,
+      "docs_revision": 1
+    }
+  },
+  "actors": [
+    {
+      "actor_id": "master-1",
+      "role": "master"
+    },
+    {
+      "actor_id": "planner-1",
+      "role": "planner"
+    },
+    {
+      "actor_id": "worker-1",
+      "role": "worker"
+    },
+    {
+      "actor_id": "code_reviewer-1",
+      "role": "code_reviewer"
+    },
+    {
+      "actor_id": "qa_planner-1",
+      "role": "qa_planner"
+    },
+    {
+      "actor_id": "qa_executor-1",
+      "role": "qa_executor"
+    },
+    {
+      "actor_id": "wiki_writer-1",
+      "role": "wiki_writer"
+    },
+    {
+      "actor_id": "seed-1",
+      "role": "seed"
+    },
+    {
+      "actor_id": "user-1",
+      "role": "user"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "FICTIONAL greeting example",
+      "criteria": [
+        {
+          "id": "AC-001",
+          "description": "Nonempty input returns greeting"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TODO-001",
+      "title": "FICTIONAL implementation",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "criteria_ids": [
+        "AC-001"
+      ],
+      "depends_on": [],
+      "owner": "worker-1",
+      "allowed_paths": [
+        "src/"
+      ],
+      "status": "done",
+      "evidence_ids": [
+        "EV-code",
+        "EV-test"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-code",
+      "kind": "code",
+      "collected_by": "worker-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "git_ref": "fictional-commit:greeting.py"
+    },
+    {
+      "id": "EV-test",
+      "kind": "test",
+      "collected_by": "worker-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "execution": {
+        "action": "FICTIONAL python -m unittest",
+        "expected": "2 tests pass",
+        "actual": "FICTIONAL: 2 tests passed",
+        "outcome": "passed"
+      }
+    },
+    {
+      "id": "EV-review",
+      "kind": "review",
+      "collected_by": "code_reviewer-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution"
+    },
+    {
+      "id": "EV-minor-verification",
+      "kind": "test",
+      "collected_by": "worker-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "execution": {
+        "action": "FICTIONAL inspect comment diff and rerun unit tests",
+        "expected": "Behavior unchanged; tests pass",
+        "actual": "FICTIONAL: comment only, tests pass",
+        "outcome": "passed"
+      }
+    },
+    {
+      "id": "EV-qa-1",
+      "kind": "qa_log",
+      "collected_by": "qa_executor-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "execution": {
+        "action": "FICTIONAL greet('Ada')",
+        "expected": "Hello, Ada",
+        "actual": "FICTIONAL: Hello, Ada",
+        "outcome": "passed"
+      }
+    },
+    {
+      "id": "EV-qa-2",
+      "kind": "qa_log",
+      "collected_by": "qa_executor-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "execution": {
+        "action": "FICTIONAL greet(' ')",
+        "expected": "ValueError: name required",
+        "actual": "FICTIONAL: ValueError: name required",
+        "outcome": "passed"
+      }
+    },
+    {
+      "id": "EV-doc",
+      "kind": "document",
+      "collected_by": "wiki_writer-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "path": "greeting.md",
+      "sha256": "1fb167a9dbeddb9f7d756a2b783fa05cfd1864b1a5daffa0bf0fa8702d2218e6"
+    },
+    {
+      "id": "EV-doc-verification",
+      "kind": "document",
+      "collected_by": "wiki_writer-1",
+      "observation": "FICTIONAL illustrative record, not evidence of actual agent execution",
+      "execution": {
+        "action": "FICTIONAL read rendered document and check both input cases",
+        "expected": "Both behaviors described accurately",
+        "actual": "FICTIONAL: both cases described accurately",
+        "outcome": "passed"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "REV-001",
+      "gate": "build",
+      "reviewer": "code_reviewer-1",
+      "readonly": true,
+      "decision": "approved_with_minor",
+      "spec_revision": 1,
+      "implementation_revision": 1,
+      "evidence_ids": [
+        "EV-review"
+      ],
+      "summary": "FICTIONAL readonly review: clarify error comment without changing behavior",
+      "findings": [
+        {
+          "id": "FIND-001",
+          "severity": "minor",
+          "summary": "FICTIONAL comment wording correction"
+        }
+      ]
+    }
+  ],
+  "qa_scenarios": [
+    {
+      "id": "QA-001",
+      "criteria_ids": [
+        "AC-001"
+      ],
+      "kind": "happy",
+      "steps": [
+        "FICTIONAL greet('Ada')"
+      ],
+      "expected": "Hello, Ada",
+      "result": "passed",
+      "executor": "qa_executor-1",
+      "evidence_ids": [
+        "EV-qa-1"
+      ],
+      "qa_revision": 1,
+      "result_spec_revision": 1,
+      "result_implementation_revision": 1,
+      "result_qa_revision": 1
+    },
+    {
+      "id": "QA-002",
+      "criteria_ids": [
+        "AC-001"
+      ],
+      "kind": "failure",
+      "steps": [
+        "FICTIONAL greet(' ')"
+      ],
+      "expected": "ValueError: name required",
+      "result": "passed",
+      "executor": "qa_executor-1",
+      "evidence_ids": [
+        "EV-qa-2"
+      ],
+      "qa_revision": 1,
+      "result_spec_revision": 1,
+      "result_implementation_revision": 1,
+      "result_qa_revision": 1
+    }
+  ],
+  "documentation": {
+    "author": "wiki_writer-1",
+    "evidence_ids": [
+      "EV-doc"
+    ],
+    "verification": {
+      "spec_revision": 1,
+      "docs_revision": 1,
+      "evidence_ids": [
+        "EV-doc-verification"
+      ]
+    }
+  },
+  "retry_policy": {
+    "max_same_failure": 2,
+    "max_task_failures": 3
+  },
+  "attempts": [],
+  "escalations": [],
+  "seed": {
+    "status": "no_change",
+    "summary": "FICTIONAL example; no new rule adopted",
+    "proposal_paths": [],
+    "applied_rules": []
+  },
+  "acceptance": {
+    "approved": true,
+    "actor": "user",
+    "spec_revision": 1,
+    "reference": "FICTIONAL user consent for contract illustration only",
+    "implementation_revision": 1,
+    "docs_revision": 1
+  },
+  "change_type": "behavior",
+  "implementation_revision": 1,
+  "docs_revision": 1,
+  "finding_closures": [
+    {
+      "finding_id": "FIND-001",
+      "author": "worker-1",
+      "spec_revision": 1,
+      "implementation_revision": 1,
+      "fix_summary": "FICTIONAL clarified comment; semantics preserved so implementation revision stays 1",
+      "verification_evidence_ids": [
+        "EV-minor-verification"
+      ]
+    }
+  ]
+}
