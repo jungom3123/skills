@@ -90,6 +90,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./plugins/shopping-review-writer/skills/write-shopping-review", "./plugins/shopping-review-writer/skills/anti-ai-slop-writing"]
+    },
+    {
+      "name": "visual-report",
+      "description": "화면이 바뀐 프론트엔드 커밋마다 as-is/to-be 사진 중심의 쉬운 PDF 보고서 작성",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/visual-report"]
     }
   ]
 }
