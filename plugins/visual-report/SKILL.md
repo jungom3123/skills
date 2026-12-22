@@ -32,7 +32,7 @@ python <이 스킬 폴더>/pixdiff.py before.png after.png [표시본 폴더]
 
 ## 2. 캡처
 
-- **브라우저**: 전역 지침대로 Aside 브라우저를 쓴다.
+- **브라우저**: 전역 지침의 브라우저 규칙을 따른다. 로그인이 필요 없는 화면은 Playwright로 찍는다.
 - **as-is는 수정 전에 찍는다.** 화면이 바뀔 작업이면 코드를 고치기 전에 바뀔 화면을 캡처해 둔다. 놓쳤으면 `git worktree add <임시 폴더> HEAD`로 이전 상태를 따로 띄워 찍고, 다 쓰면 worktree를 지운다.
 - **to-be는 같은 조건으로 찍는다.** 같은 URL, 같은 창 너비, 같은 스크롤 위치, 같은 데이터. 조건이 다르면 비교가 틀어진다.
 - **화면 크기**: 바뀐 화면에 따라 정한다. PC(1440px)는 기본이다. 휴대폰 화면에도 영향이 있으면(반응형 CSS, 모바일 레이아웃, 공통 스타일) 휴대폰(390px)도 찍는다.
@@ -61,7 +61,7 @@ python <이 스킬 폴더>/pixdiff.py before.png after.png [표시본 폴더]
 ## 4. PDF 만들기
 
 1. 보고서를 HTML 한 장으로 만든다. 사진은 로컬 파일 경로로 넣는다. A4 세로, `@page { size: A4; margin: 14mm }`, 사진 덩어리 안에서 쪽이 나뉘지 않게 `break-inside: avoid`를 준다.
-2. 헤드리스 Edge로 인쇄한다(파일 변환이므로 Aside가 아니어도 된다).
+2. 헤드리스 Edge로 인쇄한다.
    ```
    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="<출력.pdf>" "file:///<보고서.html>"
    ```

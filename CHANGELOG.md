@@ -3,6 +3,7 @@
 ## 2026-12-22
 - `web-check-skills`: 항상 읽히는 `design-check`·`launch-check` 설명을 줄임 (항목 목록은 본문에 이미 있음)
 - `prompt-refit`: 점검 범위에 `rules` 폴더, `DESIGN.md`, 직접 만든 플러그인을 넣고, 줄여 달라는 요청을 받았을 때의 기준을 추가
+- `visual-report`: 로그인이 필요 없는 화면은 Aside 대신 Playwright로 찍도록 전역 브라우저 규칙에 맞춤
 
 ## 2026-11-27
 - `visual-report`: 애매할 때 쓰는 픽셀 차이 기준을 5%에서 1%로 낮춤 (버튼 위치 이동이 0.96%로 측정되어 5%로는 놓침)
