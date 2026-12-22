@@ -158,7 +158,7 @@ workflow-revision/
 | 파일 | 책임 |
 |---|---|
 | `marketplace.json` | name `ebook-study-dev`, plugins[0] = `ebook-study`, source `./plugins/ebook-study` (ebook-workflow 형식 그대로) |
-| `plugin.json` | name `ebook-study`, version `0.1.0`, description, author `jungom3123`, keywords |
+| `plugin.json` | name `ebook-study`, version `0.1.1`, description, author `jungom3123`, keywords |
 | `skills/book/SKILL.md` | frontmatter `name: book`, `description`(트리거 문구 포함). 전체 흐름·체크포인트·이어하기 규칙. 단계별 세부는 `steps/*.md`를 필요할 때만 읽게 함. 스크립트 경로 = 스킬 기본 디렉터리 기준 `../../scripts` |
 | `steps/*.md` | 단계별 절차·출력 형식·실패 처리(3장 내용을 실행 지시로) |
 | `agents/writer.md` | 아래 writer 규칙. tools: `Read, Write, Glob, Grep, WebSearch, WebFetch` |

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-22
+
+- 0.1.1: 에이전트마다 모델과 effort를 지정했다. writer는 Opus `medium`, fact-checker와 illustrator는 Sonnet `medium`. 지정하지 않으면 대화 중인 모델과 effort(예: `xhigh`)를 그대로 물려받아 절마다 비용이 커진다.
+
 ## 2026-10-23
 
 - `ebook-study` 0.1.0 구현: 스킬 `book`(단계 문서 6개), 에이전트 writer·fact-checker·illustrator, 스크립트 `bookfmt`·`build_docx`·`render_charts`·`fetch_commons`, 테스트·샘플 책 픽스처, 마켓플레이스 `ebook-study-dev`.
