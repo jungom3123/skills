@@ -23,6 +23,20 @@ class CLITests(unittest.TestCase):
         self.assertEqual(data['max_concurrent_subagents_env'],8)
         self.assertNotIn('Codex',json.dumps(data))
 
+    def test_extra_context_request_still_honours_the_callers_token_cap(self):
+        import importlib.util
+        from tests.integration.test_storage import submit
+        from workflow.runtime.coordinator import Coordinator
+        from workflow.runtime.validation import ValidationError
+        spec=importlib.util.spec_from_file_location('ebook_workflow_cli',ROOT/'plugins/ebook-workflow/scripts/ebook_workflow.py');cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
+        with tempfile.TemporaryDirectory() as d:
+            c=Coordinator(d);c.start(brief());ref=c.accept(submit(c,c.issue('WRITE-1','writer',['chapter_draft'])))[0]
+            c.issue('EDIT-1','editor',['qa_report'],input_refs=[ref])
+            ask=lambda cap:cli.execute('request-context',d,{'task_id':'EDIT-1','ref':ref,'anchors':['CH01-B01'],'reason':'check','max_tokens':cap})
+            with self.assertRaisesRegex(ValidationError,'context budget exceeded'):ask(1)
+            self.assertFalse(ask(2000)['budget']['exceeded'])
+            with self.assertRaisesRegex(ValidationError,'context budget exceeded'):ask(1)
+
     def test_start_status_pause_resume_from_new_processes(self):
         script=ROOT/'plugins/ebook-workflow/scripts/ebook_workflow.py'
         with tempfile.TemporaryDirectory() as d:

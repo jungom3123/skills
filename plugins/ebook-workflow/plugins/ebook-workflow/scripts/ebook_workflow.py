@@ -60,10 +60,11 @@ def execute(command,root,data):
         cache_key=digest(canonical({'ref':data['ref'],'anchors':data['anchors']}))
         if cache_key in c.state.get('context_cache',{}):
             cached=c.state['context_cache'][cache_key]
-            check_budget({k:v for k,v in cached.items() if k!='budget'},data.get('max_tokens',2000))
+            require(not check_budget({k:v for k,v in cached.items() if k!='budget'},data.get('max_tokens',2000))['exceeded'],'context budget exceeded; request fewer anchors or raise max_tokens')
             return cached
         result={'ref':data['ref'],'blocks':source_slice(c.read(data['ref']),data['anchors']),'reason':data['reason']}
         result['budget']=check_budget(result,data.get('max_tokens',2000))
+        require(not result['budget']['exceeded'],'context budget exceeded; request fewer anchors or raise max_tokens')
         with c.transaction('context request'):
             c.state['decisions'].append({'context_request':data,'response':result})
             c.state.setdefault('context_cache',{})[cache_key]=result

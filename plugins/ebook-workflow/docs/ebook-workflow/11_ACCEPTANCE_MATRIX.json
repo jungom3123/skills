@@ -690,7 +690,8 @@
         {
           "kind": "automated",
           "tests": [
-            "tests.unit.test_routing.RoutingTests.test_budget_does_not_silently_truncate_and_source_anchor_must_exist"
+            "tests.unit.test_routing.RoutingTests.test_oversized_packet_is_recorded_not_blocked",
+            "tests.unit.test_routing.RoutingTests.test_source_anchor_must_exist"
           ],
           "reports": [
             "evidence/automated-tests.json",
@@ -1054,7 +1055,7 @@
         {
           "kind": "automated",
           "tests": [
-            "tests.unit.test_routing.RoutingTests.test_budget_reserves_qa_and_inflight_work"
+            "tests.unit.test_routing.RoutingTests.test_search_budget_reserves_qa_and_inflight_work"
           ],
           "reports": [
             "evidence/automated-tests.json",
@@ -1087,7 +1088,7 @@
           "kind": "automated",
           "tests": [
             "tests.unit.test_operations.OperationTests.test_search_budget_rejects_overrun_before_reservation",
-            "tests.unit.test_routing.RoutingTests.test_budget_reserves_qa_and_inflight_work"
+            "tests.unit.test_routing.RoutingTests.test_search_budget_reserves_qa_and_inflight_work"
           ],
           "reports": [
             "evidence/automated-tests.json",

@@ -6,8 +6,8 @@ def check_budget(value,maximum):
     import math
     # Heuristic plus 25% headroom. Not an upper bound or a real tokenizer count.
     estimate=math.ceil(len(canonical(value))/2);budgeted=math.ceil(estimate*1.25)
-    require(budgeted<=maximum,'context budget exceeded; select fields, split work, or record an explicit exception')
-    return {'estimated_tokens':estimate,'budgeted_tokens':budgeted,'method':'utf8_bytes_div2_with_25_percent_headroom','uncertainty':'model tokenizer unavailable; may overestimate or underestimate','measured_tokens':None,
+    # 2026-10-22 user decision: an oversized input is recorded, not blocked.
+    return {'exceeded':budgeted>maximum,'estimated_tokens':estimate,'budgeted_tokens':budgeted,'method':'utf8_bytes_div2_with_25_percent_headroom','uncertainty':'model tokenizer unavailable; may overestimate or underestimate','measured_tokens':None,
             'max_tokens':maximum,'scope':'project_managed_input_only','hidden_host_input':'unknown'}
 
 def select_handoffs(selections,source):
