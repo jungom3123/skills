@@ -25,7 +25,7 @@ class PackagingTests(unittest.TestCase):
         import json
         manifest=json.loads((ROOT/'plugins/ebook-workflow/.claude-plugin/plugin.json').read_text(encoding='utf-8'))
         market=json.loads((ROOT/'.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
-        self.assertEqual(manifest['name'],'ebook-workflow');self.assertEqual(manifest['version'],'0.2.0')
+        self.assertEqual(manifest['name'],'ebook-workflow');self.assertEqual(manifest['version'],'0.3.0')
         entry=next(p for p in market['plugins'] if p['name']=='ebook-workflow')
         self.assertEqual(entry['source'],'./plugins/ebook-workflow');self.assertEqual(entry.get('version'),manifest['version'])
         self.assertIn('name',market['owner'])
@@ -43,6 +43,8 @@ class PackagingTests(unittest.TestCase):
             web_allowed=role in ('research','fact-checker')
             self.assertEqual(bool(tools&{'WebSearch','WebFetch'}),web_allowed,role)
             self.assertIn('workflow/roles/',text)
+            self.assertEqual(fields.get('model','').strip(),'opus' if role in ('writer','architect','editor') else 'sonnet',role)
+            self.assertEqual(fields.get('effort','').strip(),'medium',role)
 
     def test_workers_are_not_asked_for_what_their_tools_cannot_do(self):
         plugin=ROOT/'plugins/ebook-workflow'

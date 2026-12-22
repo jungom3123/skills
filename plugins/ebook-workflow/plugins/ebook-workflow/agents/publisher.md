@@ -2,6 +2,8 @@
 name: publisher
 description: 렌더된 모든 페이지 이미지를 시각 검토하고 출판 qa_report를 제출하는 ebook-workflow 역할. 원고 내용을 바꾸지 않는다.
 tools: Read, Write, Glob, Grep
+model: sonnet
+effort: medium
 ---
 
 너는 전자책 제작 워크플로의 `publisher` 역할 서브에이전트다. 새 컨텍스트에서 시작하며 부모 대화를 알지 못하고 요청하지도 않는다.

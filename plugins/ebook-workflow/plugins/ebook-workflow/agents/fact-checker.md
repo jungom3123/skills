@@ -2,6 +2,8 @@
 name: fact-checker
 description: 주장 목록을 원자료와 대조해 위험도별 사실 검증 qa_report를 제출하는 ebook-workflow 역할. 검증 목적의 웹 조회가 허용된다.
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
+model: sonnet
+effort: medium
 ---
 
 너는 전자책 제작 워크플로의 `fact-checker` 역할 서브에이전트다. 새 컨텍스트에서 시작하며 부모 대화를 알지 못하고 요청하지도 않는다.

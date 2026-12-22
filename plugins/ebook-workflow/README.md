@@ -8,7 +8,7 @@
 - [요구사항 및 수용 시험](docs/ebook-workflow/11_ACCEPTANCE_MATRIX.json)
 - [원본 PRD](docs/ebook-workflow/01_PRD.md)
 
-현재 버전은 `0.2.0`이다. 동시 실행 상한은 **전체 Subagent 8개·Writer 4개**이고 주 Orchestrator(Claude Code 주 세션)는 제외한다. Claude Code의 동시 서브에이전트 한도(`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`)가 더 작으면 그 한도를 따른다. 실제 사용자 PowerShell에서 Word 변환을 검증했으며, 제한된 실행 계정에서는 기존 정책에 따라 여전히 차단될 수 있다. 실제 책 3종 출판과 실제 8개 동시 실행은 별도 미완료 항목이다.
+현재 버전은 `0.3.0`이다. 동시 실행 상한은 **전체 Subagent 8개·Writer 4개**이고 주 Orchestrator(Claude Code 주 세션)는 제외한다. Claude Code의 동시 서브에이전트 한도(`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`)가 더 작으면 그 한도를 따른다. 실제 사용자 PowerShell에서 Word 변환을 검증했으며, 제한된 실행 계정에서는 기존 정책에 따라 여전히 차단될 수 있다. 실제 책 3종 출판과 실제 8개 동시 실행은 별도 미완료 항목이다.
 
 전용 Skill은 Interview와 Research Asset 두 개다. 역할별 서브에이전트는 `plugins/ebook-workflow/agents/*.md`로 정의하며 도구 allowlist로 웹 조사(research·fact-checker만)·Bash·재위임을 제한한다. 역할 지침 원본은 `workflow/roles/*.md`이고 패킷에 해시와 함께 전달된다. 새 서버·계정·원격 상태 저장소를 요구하지 않는다.
 
