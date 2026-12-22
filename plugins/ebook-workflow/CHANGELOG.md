@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+- 제출 파일의 해시를 Coordinator가 계산한다. 서브에이전트에는 해시 도구가 없는데 `content_hash`를 적으라고 지시했고, 값이 틀리면 제출이 거부됐다. 같은 제출에 든 원고를 가리키는 요약의 `source_ref` 해시도 채운다. writer는 코드 파일 대신 패킷 `output_schemas`를 따르고, publisher 지침은 실제 역할인 페이지 검토로 고쳤다.
+
 ## 2026-10-21
 
 - Claude Code 플러그인으로 전환했다. `.claude-plugin/plugin.json`과 루트 `.claude-plugin/marketplace.json`, 역할별 서브에이전트 정의 `agents/*.md`(도구 allowlist로 웹 조사·Bash·재위임 제한), `.claude/settings.json`(동시 서브에이전트 8·재위임 깊이 1), `requirements.txt`, 저장소 `CLAUDE.md`를 추가했다. dispatch 결과의 spawn 계약을 Agent 도구(`ebook-workflow:<역할>`, 새 컨텍스트, 백그라운드)로 바꾸고 preflight가 서브에이전트 env를 보고한다. Codex 전용 설정·매니페스트·마켓플레이스 파일을 제거하고 운영 문서를 Claude Code 기준으로 고쳤다. 과거 검증 기록(07~10, 13~15, evidence)은 안내문만 추가하고 보존했다.

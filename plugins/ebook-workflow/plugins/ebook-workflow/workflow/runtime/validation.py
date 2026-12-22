@@ -38,14 +38,14 @@ def validate_submission(data):
     require(isinstance(data['files'],list) and data['files'], 'empty submission')
     seen=set()
     for item in data['files']:
-        fields(item, ('artifact_id','artifact_type','relative_path','content_hash','media_type'))
+        fields(item, ('artifact_id','artifact_type','relative_path','media_type'))
         identifier(item['artifact_id'])
         require(item['artifact_id'].lower() not in seen,'duplicate artifact id')
         seen.add(item['artifact_id'].lower())
         require(item['artifact_type'] in KINDS, 'unknown artifact type')
         text(item['relative_path'],'relative_path')
         require(item['media_type'] in ('application/json','text/markdown','text/plain'),'invalid media type')
-        validate_ref(dict(artifact_id=item['artifact_id'], version=1, content_hash=item['content_hash']))
+        if item.get('content_hash') is not None: validate_ref(dict(artifact_id=item['artifact_id'], version=1, content_hash=item['content_hash']))
     return data
 
 def payload_fields(kind):
@@ -64,6 +64,13 @@ def payload_fields(kind):
         'context_request':('requester_task','missing_information','why_needed','requested_refs_or_topics','blocking','max_scope','known_versions'),
         'change_request':('target_ref','reason','change_kind')}
     return ['schema_version']+list(required[kind])
+
+def output_schema(kind):
+    """What a worker must write. The Coordinator adds the hash of a draft submitted in the same manifest."""
+    schema=payload_schema(kind)
+    if kind=='handoff_summary':
+        ref=schema['properties']['source_ref'];ref['required']=['artifact_id','version'];ref['properties'].pop('content_hash')
+    return schema
 
 def payload_schema(kind):
     string={'type':'string'}

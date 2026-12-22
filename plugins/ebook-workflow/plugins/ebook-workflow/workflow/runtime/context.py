@@ -1,5 +1,5 @@
 from .contracts import canonical, digest, uid, artifact_ref
-from .validation import require,payload_schema,ValidationError
+from .validation import require,output_schema,payload_schema,ValidationError
 from .naming import reservations
 
 def check_budget(value,maximum):
@@ -67,7 +67,7 @@ def build_packet(c,task,role_text):
             'open_requests':task.get('request_refs',[]),'resolved_requests':details.get('resolved_requests',[]),
             'input_locations':[{'ref_id':f"{r['artifact_id']}@{r['version']}",'path':c.check_ref(r)['relative_path'],'kind':c.check_ref(r)['artifact_type']} for r in task['input_refs'] if c.check_ref(r)['artifact_type']!='handoff_summary' or task['role'] in ('editor','fact-checker')],
             'output_contract':task['output_types'],
-            'output_schemas':{kind:payload_schema(kind) for kind in task['output_types']},
+            'output_schemas':{kind:output_schema(kind) for kind in task['output_types']},
             'request_schemas':{kind:payload_schema(kind) for kind in ('context_request','change_request')},
             'output_targets':[dict(a,next_version=c.state['artifacts'][c.state['latest'][a['artifact_id']]]['version']+1 if a['artifact_id'] in c.state['latest'] else 1) for a in task.get('expected_artifacts',[])],
             'output_patterns':task.get('output_patterns',{}),

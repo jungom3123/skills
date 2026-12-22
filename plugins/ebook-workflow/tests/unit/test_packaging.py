@@ -43,3 +43,10 @@ class PackagingTests(unittest.TestCase):
             web_allowed=role in ('research','fact-checker')
             self.assertEqual(bool(tools&{'WebSearch','WebFetch'}),web_allowed,role)
             self.assertIn('workflow/roles/',text)
+
+    def test_workers_are_not_asked_for_what_their_tools_cannot_do(self):
+        plugin=ROOT/'plugins/ebook-workflow'
+        for path in [*(plugin/'agents').glob('*.md'),plugin/'workflow/roles/common.md']:
+            self.assertNotIn('content_hash(SHA-256)',path.read_text(encoding='utf-8'),path.name)
+        self.assertNotIn('validation.py',(plugin/'workflow/roles/writer.md').read_text(encoding='utf-8'))
+        self.assertNotIn('PDF를 생성',(plugin/'workflow/roles/publisher.md').read_text(encoding='utf-8'))

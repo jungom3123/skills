@@ -117,9 +117,23 @@ class Coordinator:
             task=self.state['tasks'][task_id]; task['status']='cancelled'
             task['cancel_requested']=True
 
+    def _fill_hashes(self,manifest):
+        """Workers have no hashing tool, so hash the files they list without a content_hash."""
+        task=self.state['tasks'].get(manifest['task_id']); require(task,'unknown task')
+        # A resend of an earlier attempt must hash that attempt's own files, so it stays a harmless duplicate.
+        attempt=next((a for a in task.get('attempt_history',[]) if a['attempt_id']==manifest['attempt_id']),task)
+        manifest=copy.deepcopy(manifest)
+        for item in manifest['files']:
+            if item.get('content_hash') is not None: continue
+            path=safe_path(self.root,attempt['submission_dir']+'/'+item['relative_path'])
+            require(path.is_file(),'missing submission file')
+            item['content_hash']=digest(path.read_bytes())
+        return manifest
+
     def accept(self,manifest):
         validate_submission(manifest)
         with self.transaction('accept submission'):
+            manifest=self._fill_hashes(manifest)
             existing=self.state['submissions'].get(manifest['submission_id'])
             if existing:
                 require(existing['manifest_hash']==digest(canonical(manifest)),'submission id collision')
@@ -153,8 +167,12 @@ class Coordinator:
                 require(path.is_file(),'missing submission file')
                 raw=path.read_bytes(); require(digest(raw)==item['content_hash'],'submitted hash mismatch')
                 require(item['media_type']=='application/json','v1 payloads must use JSON with stable block IDs')
-                payload=validate_payload(item['artifact_type'],json.loads(raw))
-                kind=item['artifact_type']
+                kind=item['artifact_type']; payload=json.loads(raw)
+                source=payload.get('source_ref') if kind=='handoff_summary' and isinstance(payload,dict) else None
+                if isinstance(source,dict) and source.get('content_hash') is None:
+                    draft=next((f for f in manifest['files'] if f['artifact_id']==source.get('artifact_id')),None)
+                    if draft: source['content_hash']=draft['content_hash']; raw=canonical(payload)
+                payload=validate_payload(kind,payload)
                 if kind in ('chapter_draft','integrated_manuscript'):
                     from .materials import validate_author_attribution
                     from .quality import lint_prose

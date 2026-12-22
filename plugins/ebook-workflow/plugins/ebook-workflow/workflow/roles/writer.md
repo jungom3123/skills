@@ -10,4 +10,4 @@
 - 출처의 제목·URL·"~에 따르면"식 안내 문구를 본문 문장에 쓰지 않는다. 출처는 블록의 citations와 links 필드에만 적고, 출처 링크의 links[].text는 citations의 문구와 같게 쓴다. 서술에 꼭 필요한 기관명·인물명은 문장 안에 쓸 수 있다. 출판 시 본문에는 번호만 남고 출처는 책 끝 부록으로 간다.
 - content_type은 external_fact / procedure / author_view / hypothetical_example 등 실제 성격대로 표시한다. 가상의 사례는 가상임을 장면 안에서 자연스럽게 드러낸다.
 
-필수 필드는 workflow/runtime/validation.py의 계약을 따른다.
+필수 필드는 패킷 output_schemas를 따른다.
