@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22
+- `web-check-skills`: 항상 읽히는 `design-check`·`launch-check` 설명을 줄임 (항목 목록은 본문에 이미 있음)
+
 ## 2026-11-27
 - `visual-report`: 애매할 때 쓰는 픽셀 차이 기준을 5%에서 1%로 낮춤 (버튼 위치 이동이 0.96%로 측정되어 5%로는 놓침)
 - `review-board`: plugin.json에 작성자 정보 추가
