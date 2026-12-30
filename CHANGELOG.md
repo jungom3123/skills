@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30
+- `meta-prompt-from-testerhoon` 스킬 추가: 잘 모르는 분야의 일을 조사부터 구현까지 AI 에이전트에게 맡길 프롬프트를 쓴다
+
 ## 2026-12-22
 - `web-check-skills`: 항상 읽히는 `design-check`·`launch-check` 설명을 줄임 (항목 목록은 본문에 이미 있음)
 - `prompt-refit`: 점검 범위에 `rules` 폴더, `DESIGN.md`, 직접 만든 플러그인을 넣고, 줄여 달라는 요청을 받았을 때의 기준을 추가

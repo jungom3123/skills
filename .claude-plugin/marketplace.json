@@ -97,6 +97,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./plugins/visual-report"]
+    },
+    {
+      "name": "meta-prompt-from-testerhoon",
+      "description": "잘 모르는 분야의 일을 조사부터 구현까지 AI 에이전트에게 맡길 프롬프트 작성",
+      "source": "./",
+      "strict": false,
+      "skills": ["./plugins/meta-prompt-from-testerhoon"]
     }
   ]
 }
